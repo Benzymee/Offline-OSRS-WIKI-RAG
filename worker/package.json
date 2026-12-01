@@ -1,1 +1,15 @@
-﻿{ "type": "module", "private": true }
+﻿{
+  "name": "osrs-wiki-search-worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "whoami": "wrangler whoami",
+    "test": "node test-local.mjs",
+    "tail": "wrangler tail"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}

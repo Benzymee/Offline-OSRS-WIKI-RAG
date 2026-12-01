@@ -26,11 +26,14 @@ Options: `limit` 1?50, `snippets=0` to skip article fetches, `titles=1` to searc
 ## Deploy
 
 ```powershell
-npm install -g wrangler
-wrangler login
 cd worker
-wrangler deploy
+npm install          # brings in wrangler from package.json
+npx wrangler login   # opens the browser once
+npm run deploy       # prints the workers.dev URL
 ```
+
+`npm run dev` serves locally on `:8787`, `npm test` runs the harness against the live data,
+`npm run tail` streams production logs.
 
 Wrangler prints the workers.dev URL. Put it in `openapi.json` (`servers[0].url`) and, if you want
 a custom domain, in `wrangler.toml` under `routes`.
