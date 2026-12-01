@@ -1,4 +1,4 @@
-# Offline OSRS Wiki ? Local RAG
+﻿# Offline OSRS Wiki ? Local RAG
 
 This folder provides a local **Retrieval-Augmented Generation
 (RAG)** knowledge base. Everything runs on this machine. Nothing is uploaded to
@@ -57,7 +57,7 @@ Run from this `rag/` folder. The corpus root defaults to the parent folder
 python rag_tool.py build
 
 # Ask a question; returns top-k chunks with sources
-python rag_tool.py query "What is Tutorial Island?" -k 5
+python rag_tool.py query "What are the requirements for Dragon Slayer?" -k 5
 
 # Machine-readable output
 python rag_tool.py query "How do I train combat?" --json
@@ -110,15 +110,16 @@ python rag_tool.py stats
 
 ## Outputs (in `rag/index/`)
 
-- `chunks.jsonl` â€” one JSON object per chunk: `id`, `source`, `title`,
+- `chunks.jsonl` Ã¢â‚¬â€ one JSON object per chunk: `id`, `source`, `title`,
   `heading`, `chunk_index`, `text`
-- `vectors.npy` â€” float32 `(num_chunks, dim)` L2-normalized embeddings
-- `meta.json` â€” backend, model, dim, counts, prefixes, creation time
-- `build_report.json` â€” full build stats, skipped files, timing
+- `vectors.npy` Ã¢â‚¬â€ float32 `(num_chunks, dim)` L2-normalized embeddings
+- `meta.json` Ã¢â‚¬â€ backend, model, dim, counts, prefixes, creation time
+- `build_report.json` Ã¢â‚¬â€ full build stats, skipped files, timing
 
 ## Rebuilding
 
 Re-run `python rag_tool.py build`. It rewrites `chunks.jsonl`, `vectors.npy`,
 `meta.json`, and `build_report.json`. New or edited documents are picked up on
 the next build; this `rag/` folder is excluded from ingestion.
+
 
