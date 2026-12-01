@@ -70,7 +70,8 @@ Note the coverage gap: the Markdown export behind the index is partial — it co
 
 ## One-call search worker
 
-`worker/` holds a small Cloudflare Worker that turns the site into a search API, so an agent can
+`worker/` holds a small Cloudflare Worker that turns the site into a search API, deployed at
+**https://osrs-wiki-search.ben-davis3-14.workers.dev**, so an agent can
 ask a question instead of fetching a 1.6 MB index first:
 
 ```text
@@ -79,7 +80,7 @@ GET /v1/page?slug=Runite_bar                 -> article as plain text
 ```
 
 Design, alternatives, costs and risks: `worker/SCOPE.md`. Deploy notes: `worker/README.md`.
-The worker is written and tested locally but not deployed ? it needs a Cloudflare login.
+It is live: `/v1/health` reports 36,786 articles, warm searches answer in 245?550 ms.
 
 ## Privacy
 

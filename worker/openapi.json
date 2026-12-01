@@ -7,8 +7,8 @@
   },
   "servers": [
     {
-      "url": "https://osrs-wiki-search.example.workers.dev",
-      "description": "Replace with the deployed worker URL"
+      "url": "https://osrs-wiki-search.ben-davis3-14.workers.dev",
+      "description": "Deployed worker"
     }
   ],
   "paths": {
@@ -22,14 +22,22 @@
             "in": "query",
             "required": true,
             "description": "Search text, for example \"rune scimitar\" or \"dragon slayer\"",
-            "schema": { "type": "string", "maxLength": 200 }
+            "schema": {
+              "type": "string",
+              "maxLength": 200
+            }
           },
           {
             "name": "limit",
             "in": "query",
             "required": false,
             "description": "Number of results, 1 to 50",
-            "schema": { "type": "integer", "minimum": 1, "maximum": 50, "default": 10 }
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 10
+            }
           }
         ],
         "responses": {
@@ -40,31 +48,60 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "query": { "type": "string" },
-                    "took_ms": { "type": "integer" },
-                    "count": { "type": "integer" },
-                    "attribution": { "type": "string" },
+                    "query": {
+                      "type": "string"
+                    },
+                    "took_ms": {
+                      "type": "integer"
+                    },
+                    "count": {
+                      "type": "integer"
+                    },
+                    "attribution": {
+                      "type": "string"
+                    },
                     "results": {
                       "type": "array",
                       "items": {
                         "type": "object",
                         "properties": {
-                          "title": { "type": "string" },
-                          "slug": { "type": "string" },
-                          "url": { "type": "string" },
-                          "snippet": { "type": "string" },
-                          "score": { "type": "number" }
+                          "title": {
+                            "type": "string"
+                          },
+                          "slug": {
+                            "type": "string"
+                          },
+                          "url": {
+                            "type": "string"
+                          },
+                          "snippet": {
+                            "type": "string"
+                          },
+                          "score": {
+                            "type": "number"
+                          }
                         },
-                        "required": ["title", "slug", "url", "snippet"]
+                        "required": [
+                          "title",
+                          "slug",
+                          "url",
+                          "snippet"
+                        ]
                       }
                     }
                   },
-                  "required": ["query", "count", "results"]
+                  "required": [
+                    "query",
+                    "count",
+                    "results"
+                  ]
                 }
               }
             }
           },
-          "400": { "description": "Missing or invalid query" }
+          "400": {
+            "description": "Missing or invalid query"
+          }
         }
       }
     },
@@ -78,15 +115,26 @@
             "in": "query",
             "required": true,
             "description": "Article slug from a search result, for example Rune_scimitar",
-            "schema": { "type": "string", "pattern": "^[A-Za-z0-9_.()+-]{1,200}$" }
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.()+-]{1,200}$"
+            }
           }
         ],
         "responses": {
           "200": {
             "description": "Article body as text",
-            "content": { "text/plain": { "schema": { "type": "string" } } }
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
           },
-          "404": { "description": "Unknown slug" }
+          "404": {
+            "description": "Unknown slug"
+          }
         }
       }
     }

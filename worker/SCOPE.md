@@ -61,17 +61,21 @@ than the free tier allows.
 Precomputed lowercase takes the file from 1.6 MB to ~2.3 MB raw, ~600 KB gzipped, fetched once
 per isolate and cached in module scope.
 
-### Measured (Node harness against the live Pages site)
+### Measured
 
-| Path | Latency |
+Deployed at `https://osrs-wiki-search.ben-davis3-14.workers.dev`:
+
+| Path | Live latency |
 |---|---|
-| cold search, 5 results with snippets (index fetch + 5 article fetches) | 590 ms |
-| warm search, 5 results | 15 ms |
-| warm search, `snippets=0` | 8 ms |
-| warm search, `limit=50` with 13 matches | 342 ms |
+| `/v1/health` after idle (index fetch, 2.4 MB) | 2.5 s |
+| `/v1/search`, `snippets=0` | 245?257 ms |
+| `/v1/search` with snippets, 5 results | 270?550 ms |
+| `/v1/page` | 365 ms |
 
-Snippet fetches run in parallel, so a reply waits on the slowest article, not the sum. With the
-Cache API in front, warm requests in production should sit in the same band.
+Local harness, same data, warm process: 15 ms for a search without snippets and 34?60 ms with
+them, which is the floor without network. The live figures are dominated by edge-to-Pages
+fetches and isolate recycling at low traffic; the Cache API absorbs repeats in a busy colo.
+Snippet fetches run in parallel, so a reply waits on the slowest article, not the sum.
 
 ### Ranking (MVP)
 
