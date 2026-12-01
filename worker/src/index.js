@@ -102,32 +102,41 @@ async function bodySearch(tokens, limit) {
     ...tokens.map(t => getShard(t[0])),
   ]);
 
-  // df from the posting length; rare terms carry more signal than "the" or "food"
   const terms = [];
   tokens.forEach((t, i) => {
     const posting = loaded[i] && loaded[i][t];
     if (posting) terms.push({ t, ids: posting.split(",").map(Number) });
   });
   if (!terms.length) return [];
-  terms.sort((a, b) => a.ids.length - b.ids.length);
+
+  // IDF: a term in 20 articles says more than one in 3000
   const weight = n => 1 / Math.log2(2 + n);
-
-  // candidates come from the rarest term, so a common word cannot flood the results
-  const rarest = terms[0];
-  const scores = new Map();
-  for (const id of rarest.ids) scores.set(id, weight(rarest.ids.length));
-
-  for (const term of terms.slice(1)) {
+  const tally = new Map();
+  for (const term of terms) {
     const w = weight(term.ids.length);
     for (const id of term.ids) {
-      if (scores.has(id)) scores.set(id, scores.get(id) + w);
+      const entry = tally.get(id);
+      if (entry) { entry.matched += 1; entry.score += w; }
+      else tally.set(id, { matched: 1, score: w });
     }
   }
 
-  return [...scores.entries()]
-    .sort((a, b) => b[1] - a[1] || a[0] - b[0])
-    .slice(0, limit)
-    .map(([id, sc]) => ({ slug: docs[id], score: Math.round(sc * 100) / 100, matched: "body" }));
+  // require every term first, then all-but-one, then whatever shares the rarest term
+  const full = terms.length;
+  let pool = [...tally.entries()].filter(([, e]) => e.matched === full);
+  if (!pool.length) pool = [...tally.entries()].filter(([, e]) => e.matched >= Math.max(1, full - 1));
+  if (!pool.length) pool = [...tally.entries()];
+
+  const titleOf = new Map((index.rows || []).map(([slug, , lower]) => [slug, lower]));
+  const ranked = pool.map(([id, e]) => {
+    const slug = docs[id];
+    const titleLower = titleOf.get(slug) || "";
+    const titleHits = tokens.filter(t => titleLower.includes(t)).length;
+    return { slug, score: e.score + titleHits * 0.6, matched: "body" };
+  });
+
+  ranked.sort((a, b) => b.score - a.score || a.slug.length - b.slug.length || a.slug.localeCompare(b.slug));
+  return ranked.slice(0, limit).map(r => ({ ...r, score: Math.round(r.score * 100) / 100 }));
 }
 
 function score(titleLower, tokens, queryLower) {

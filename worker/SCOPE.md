@@ -79,7 +79,10 @@ Cache API in front, warm requests in production should sit in the same band.
 2. Score: exact title match ≫ prefix match ≫ token-position match ≫ plain substring.
 3. Tie-break by shorter title, then alphabetical — stable and explainable.
 
-Body search is deliberately out of MVP scope; see Tier B.
+Titles are matched first (they are the strongest signal), then article text fills the remaining
+slots. Body search runs as an AND over folded query terms, ranked by inverse document frequency
+with a title-overlap boost, falling back to all-but-one and then to the rarest term alone, so a
+common word can never flood the results.
 
 ### Caching and limits
 
@@ -115,7 +118,7 @@ practice; the Cache API absorbs repeats.
 |---|---|---|
 | 1. MVP (this folder) | worker, index file, OpenAPI schema, deploy notes | `curl "…/v1/search?q=rune scimitar"` returns the article in < 400 ms cold, < 80 ms warm |
 | 2. Client wiring | ChatGPT Action from `openapi.json`; Claude connector or MCP wrapper | agent answers "where do I get runite bars" from one call |
-| 3. Body search (optional) | inverted index in R2, one object per token shard (~30 MB) | queries like "drop rate of dragon bones" find non-title matches |
+| 3. Body search | ? done as static shards under `docs/data/idx/` (12 MB, no R2 needed) | "where do I get runite bars" ranks **Runite bar**; "best food for bossing" ranks **Food/Fast foods** |
 | 4. Optional | Pagefind for humans on the static site | in-browser search without the worker |
 
 ### Effort
@@ -129,7 +132,7 @@ practice; the Cache API absorbs repeats.
 | Risk | Mitigation |
 |---|---|
 | 2.3 MB cold fetch on first request per isolate | gzip ~600 KB; keep-alive traffic keeps isolates warm; Cache API second layer |
-| Titles rarely contain the answer ("where do I get X") | Tier B body index; interim: `/v1/page` after a title hit |
+| Titles rarely contain the answer ("where do I get X") | body index shipped: `/data/idx/<letter>.json`, 12 MB total, fetched per first letter and cached |
 | Free tier CPU (10 ms) exceeded by scanning 36.8k titles | precomputed lowercase; scan is a tight `includes` loop; measure before launch, paid plan if needed |
 | Abuse of a public endpoint | rate limit rule, query length cap, `limit` clamp |
 | Cloudflare account lock-in | the worker is ~150 lines of fetch + string work; porting to Deno/Vercel is an hour |

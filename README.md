@@ -74,8 +74,8 @@ Note the coverage gap: the Markdown export behind the index is partial — it co
 ask a question instead of fetching a 1.6 MB index first:
 
 ```text
-GET /v1/search?q=rune scimitar&limit=5   -> titles, snippets, links
-GET /v1/page?slug=Rune_scimitar          -> article as plain text
+GET /v1/search?q=where do I get runite bars  -> matches titles, then article text
+GET /v1/page?slug=Runite_bar                 -> article as plain text
 ```
 
 Design, alternatives, costs and risks: `worker/SCOPE.md`. Deploy notes: `worker/README.md`.

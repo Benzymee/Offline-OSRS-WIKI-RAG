@@ -8,10 +8,20 @@ Design rationale, options considered, costs and risks: [SCOPE.md](SCOPE.md).
 ## Routes
 
 ```text
-GET /v1/search?q=rune scimitar&limit=5   JSON: title, slug, url, snippet, score
+GET /v1/search?q=rune scimitar&limit=5   JSON: title, slug, url, snippet, score, matched
 GET /v1/page?slug=Rune_scimitar          text/plain article body
-GET /v1/health                           index size and cache age
+GET /v1/health                           article count and cache age
 ```
+
+`/v1/search` answers from titles first and then from article text, so natural questions work:
+
+| Query | Top answer |
+|---|---|
+| `where do I get runite bars` | Money making guide ? **Runite bar** |
+| `best food for bossing` | **Food/Fast foods** |
+| `monkey madness requirements` | **Monkey Madness I** |
+
+Options: `limit` 1?50, `snippets=0` to skip article fetches, `titles=1` to search names only.
 
 ## Deploy
 
