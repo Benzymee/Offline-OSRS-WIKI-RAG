@@ -7,6 +7,7 @@ An offline copy of the Old School RuneScape Wiki in two shapes: a **browsable st
 | Cloud AI (Claude, ChatGPT, any agent) | `docs/` published on GitHub Pages | nothing local |
 | A browser | `docs/index.html` | nothing |
 | Local RAG with a local model | `rag/` | Python, torch, an embedding model |
+| One-call search for agents | `worker/` | a Cloudflare account to deploy |
 
 **Live site: [benzymee.github.io/Offline-OSRS-WIKI-RAG](https://benzymee.github.io/Offline-OSRS-WIKI-RAG/)**
 
@@ -66,6 +67,19 @@ python rag/rag_tool.py build --root C:\path\to\wiki-markdown --out rag/index
 `rag/README.md` documents the chunking, the English filter and the index format.
 
 Note the coverage gap: the Markdown export behind the index is partial — it covers digits, `_`, A and B only — which is why the site is built from the database instead.
+
+## One-call search worker
+
+`worker/` holds a small Cloudflare Worker that turns the site into a search API, so an agent can
+ask a question instead of fetching a 1.6 MB index first:
+
+```text
+GET /v1/search?q=rune scimitar&limit=5   -> titles, snippets, links
+GET /v1/page?slug=Rune_scimitar          -> article as plain text
+```
+
+Design, alternatives, costs and risks: `worker/SCOPE.md`. Deploy notes: `worker/README.md`.
+The worker is written and tested locally but not deployed ? it needs a Cloudflare login.
 
 ## Privacy
 

@@ -1,0 +1,94 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "OSRS wiki archive search",
+    "description": "Search an offline copy of the Old School RuneScape wiki and read article text. Wiki text is CC BY-NC-SA 3.0.",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://osrs-wiki-search.example.workers.dev",
+      "description": "Replace with the deployed worker URL"
+    }
+  ],
+  "paths": {
+    "/v1/search": {
+      "get": {
+        "operationId": "searchWiki",
+        "summary": "Search article titles and get snippets",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "description": "Search text, for example \"rune scimitar\" or \"dragon slayer\"",
+            "schema": { "type": "string", "maxLength": 200 }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Number of results, 1 to 50",
+            "schema": { "type": "integer", "minimum": 1, "maximum": 50, "default": 10 }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Matching articles",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "query": { "type": "string" },
+                    "took_ms": { "type": "integer" },
+                    "count": { "type": "integer" },
+                    "attribution": { "type": "string" },
+                    "results": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "title": { "type": "string" },
+                          "slug": { "type": "string" },
+                          "url": { "type": "string" },
+                          "snippet": { "type": "string" },
+                          "score": { "type": "number" }
+                        },
+                        "required": ["title", "slug", "url", "snippet"]
+                      }
+                    }
+                  },
+                  "required": ["query", "count", "results"]
+                }
+              }
+            }
+          },
+          "400": { "description": "Missing or invalid query" }
+        }
+      }
+    },
+    "/v1/page": {
+      "get": {
+        "operationId": "readWikiPage",
+        "summary": "Read an article as plain text",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "query",
+            "required": true,
+            "description": "Article slug from a search result, for example Rune_scimitar",
+            "schema": { "type": "string", "pattern": "^[A-Za-z0-9_.()+-]{1,200}$" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Article body as text",
+            "content": { "text/plain": { "schema": { "type": "string" } } }
+          },
+          "404": { "description": "Unknown slug" }
+        }
+      }
+    }
+  }
+}

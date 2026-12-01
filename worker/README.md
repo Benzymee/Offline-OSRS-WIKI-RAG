@@ -1,0 +1,56 @@
+# Wiki search worker
+
+A ~150-line Cloudflare Worker that answers wiki questions in one call. It reads the published
+Pages site, so nothing needs rebuilding when the wiki updates — the site stays the source of truth.
+
+Design rationale, options considered, costs and risks: [SCOPE.md](SCOPE.md).
+
+## Routes
+
+```text
+GET /v1/search?q=rune scimitar&limit=5   JSON: title, slug, url, snippet, score
+GET /v1/page?slug=Rune_scimitar          text/plain article body
+GET /v1/health                           index size and cache age
+```
+
+## Deploy
+
+```powershell
+npm install -g wrangler
+wrangler login
+cd worker
+wrangler deploy
+```
+
+Wrangler prints the workers.dev URL. Put it in `openapi.json` (`servers[0].url`) and, if you want
+a custom domain, in `wrangler.toml` under `routes`.
+
+First deploy is free tier: 100k requests/day, 10 ms CPU per request. The index is a single
+2.3 MB fetch (~600 KB gzipped) per cold isolate, then kept in memory.
+
+## Test
+
+```powershell
+curl "https://<worker>.workers.dev/v1/search?q=rune%20scimitar"
+curl "https://<worker>.workers.dev/v1/page?slug=Rune_scimitar"
+curl "https://<worker>.workers.dev/v1/health"
+```
+
+Locally, without deploying:
+
+```powershell
+node test-local.mjs http://localhost:8787   # after `wrangler dev`
+```
+
+## Wiring a cloud agent
+
+**ChatGPT**: create a custom GPT → Configure → Actions → import `openapi.json`, set the server
+URL, and it can call `searchWiki` and `readWikiPage`.
+
+**Claude / MCP clients**: wrap the two routes in a tiny MCP server, or use any HTTP-tool bridge
+pointed at the same OpenAPI schema.
+
+## Optional token
+
+Set `WORKER_TOKEN` in `wrangler.toml` to require `?token=` or an `x-api-key` header. Leave it
+unset for a public endpoint.
