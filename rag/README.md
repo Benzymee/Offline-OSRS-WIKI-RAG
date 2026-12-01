@@ -1,4 +1,4 @@
-﻿# BLACK LAPTOP â€” Local English-Only RAG
+# Offline OSRS Wiki ? Local RAG
 
 This folder provides a local **Retrieval-Augmented Generation
 (RAG)** knowledge base. Everything runs on this machine. Nothing is uploaded to
@@ -16,8 +16,8 @@ a similarity score.
 ### Ingested files
 
 Included extensions: `.md`, `.markdown`, `.mdx`, `.txt`, `.text`, `.rst`,
-`.adoc`, `.org`. Source markdown such as OSRS-Wiki, MARKDOWNS, TUTORIAL ISLAND,
-and RIP WIKI is picked up.
+The included index was built from an offline OSRS Wiki Markdown export.
+
 
 ### Excluded
 
