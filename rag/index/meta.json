@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "language": "english-only",
+  "root": "OSRS-Wiki",
+  "backend": "torch",
+  "model": "BAAI/bge-small-en-v1.5",
+  "model_name": "bge-small-en-v1.5",
+  "dim": 384,
+  "num_chunks": 24746,
+  "num_docs": 4113,
+  "max_chars": 1800,
+  "overlap": 150,
+  "doc_prefix": "",
+  "query_prefix": "Represent this sentence for searching relevant passages: ",
+  "created_unix": 1796084652
+}
