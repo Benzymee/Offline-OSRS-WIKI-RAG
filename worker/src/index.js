@@ -13,6 +13,8 @@
 
 const SITE = "https://benzymee.github.io/Offline-OSRS-WIKI-RAG";
 const INDEX_URL = `${SITE}/data/search.json`;
+const DOCIDS_URL = `${SITE}/data/docids.json`;
+const SHARD_URL = ch => `${SITE}/data/idx/${ch}.json`;
 const INDEX_TTL = 60 * 60 * 1000;      // in-memory copy
 const PAGE_TTL = 60 * 60;              // seconds, Cache API
 const MAX_LIMIT = 50;
@@ -21,6 +23,8 @@ const MAX_PAGE_CHARS = 60000;
 const SLUG_RE = /^[A-Za-z0-9_.()+-]{1,200}$/;
 
 let index = { rows: null, at: 0 };
+let docIds = { rows: null, at: 0 };
+const shards = new Map();
 
 async function getIndex() {
   if (index.rows && Date.now() - index.at < INDEX_TTL) return index.rows;
@@ -38,13 +42,83 @@ async function getIndex() {
   return rows;
 }
 
+const STOP = new Set(("a about above after again against all also am an and any are as at be " +
+  "because been before being below between both but by can could did do does doing down during " +
+  "each few for from further had has have having he her here hers herself him himself his how i " +
+  "if in into is it its itself just me more most my myself no nor not now of off on once only or " +
+  "other our ours ourselves out over own same she should so some such than that the their theirs " +
+  "them themselves then there these they this those through to too under until up very was we " +
+  "were what when where which while who whom why will with would you your yours yourself " +
+  "yourselves may must might shall one two three however get got give find make").split(" "));
+
 function tokenize(text) {
-  return text.toLowerCase().split(/[^a-z0-9]+/).filter(t => t.length > 0);
+  return text.toLowerCase().split(/[^a-z0-9]+/)
+    .filter(t => t.length >= 3 && t.length <= 24 && !STOP.has(t) && !/^[0-9]+$/.test(t));
+}
+
+async function cachedJson(url, store) {
+  const cache = caches.default;
+  const key = new Request(url);
+  let res = await cache.match(key);
+  if (!res) {
+    res = await fetch(url, { cf: { cacheTtl: 3600 } });
+    if (!res.ok) throw new Error(`${url} -> ${res.status}`);
+    res = new Response(res.body, res);
+    await cache.put(key, res.clone());
+  }
+  return res.json();
+}
+
+async function getDocIds() {
+  if (docIds.rows && Date.now() - docIds.at < INDEX_TTL) return docIds.rows;
+  const rows = await cachedJson(DOCIDS_URL, docIds);
+  docIds = { rows, at: Date.now() };
+  return rows;
+}
+
+async function getShard(ch) {
+  if (shards.has(ch)) return shards.get(ch);
+  let data = {};
+  try {
+    data = await cachedJson(SHARD_URL(ch));
+  } catch {
+    data = {};
+  }
+  shards.set(ch, data);
+  return data;
+}
+
+async function bodySearch(tokens, limit) {
+  if (!tokens.length) return [];
+  const [docs, ...loaded] = await Promise.all([
+    getDocIds(),
+    ...tokens.map(t => getShard(t[0])),
+  ]);
+  const sets = [];
+  tokens.forEach((t, i) => {
+    const posting = loaded[i] && loaded[i][t];
+    if (posting) sets.push(posting.split(",").map(Number));
+  });
+  if (!sets.length) return [];
+  const counts = new Map();
+  for (const ids of sets) {
+    for (const id of ids) counts.set(id, (counts.get(id) || 0) + 1);
+  }
+  const need = Math.min(sets.length, 2);
+  let pool = [...counts.entries()].filter(([, c]) => c >= need);
+  if (!pool.length) pool = [...counts.entries()];  // union fallback: partial matches beat nothing
+  return pool
+    .sort((a, b) => b[1] - a[1] || a[0] - b[0])
+    .slice(0, limit)
+    .map(([id, c]) => ({ slug: docs[id], score: 20 + c * 4, matched: "body" }));
 }
 
 function score(titleLower, tokens, queryLower) {
-  if (!tokens.every(t => titleLower.includes(t))) return 0;
-  let s = 1;
+  // partial title matches still count: "monkey madness requirements" should reach Monkey Madness
+  const matched = tokens.filter(t => titleLower.includes(t)).length;
+  if (matched === 0) return 0;
+  if (tokens.length >= 2 && matched < 2) return 0;
+  let s = matched * 4;
   if (titleLower === queryLower) s += 100;
   else if (titleLower.startsWith(queryLower)) s += 40;
   else if (tokens.every(t => titleLower.split(/[^a-z0-9]+/).includes(t))) s += 20;
@@ -173,9 +247,25 @@ export default {
       } catch (e) {
         return error(String(e.message || e), 503);
       }
-      const hits = search(rows, q, limit);
       const tokens = tokenize(q);
       const wantSnippets = url.searchParams.get("snippets") !== "0";
+
+      // titles first, then article text as a fallback so "where do I get X" still lands
+      const titleCap = url.searchParams.get("titles") === "1" ? limit : Math.min(limit, 3);
+      const titleHits = search(rows, q, titleCap).map(h => ({ ...h, matched: "title" }));
+
+      const seen = new Set(titleHits.map(h => h.slug));
+      let hits = titleHits;
+      if (titleHits.length < limit) {
+        try {
+          const extra = await bodySearch(tokens, limit - titleHits.length);
+          hits = titleHits.concat(extra.filter(h => !seen.has(h.slug)));
+        } catch {
+          hits = titleHits;
+        }
+      }
+
+      const titleBySlug = new Map(rows.map(([slug, title]) => [slug, title]));
 
       // fetch article text in parallel so the reply waits on the slowest, not the sum
       const texts = await Promise.all(hits.map(async hit => {
@@ -188,11 +278,12 @@ export default {
       }));
 
       const results = hits.map((hit, i) => ({
-        title: hit.title,
+        title: hit.title || titleBySlug.get(hit.slug) || hit.slug,
         slug: hit.slug,
         url: `${SITE}/wiki/${hit.slug}.html`,
+        matched: hit.matched,
         snippet: texts[i] ? snippet(texts[i], tokens) : "",
-        score: Math.round(hit.score * 10) / 10,
+        score: Math.round((hit.score || 0) * 10) / 10,
       }));
 
       return json({
