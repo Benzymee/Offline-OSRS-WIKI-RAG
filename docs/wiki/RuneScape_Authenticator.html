@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RuneScape Authenticator - OSRS wiki archive</title>
+<meta name="description" content="rs The 'RuneScape Authenticator' is an additional layer of protection players can utilise on their account s. It replaces the Jagex Account Guardian (JAG), by using an RFC-complian">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">OSRS wiki archive</a>
+  <div class="sub">offline copy, text edition</div>
+</header>
+<main>
+<article>
+<h1>RuneScape Authenticator</h1>
+<p>rs</p>
+<p>The 'RuneScape Authenticator' is an additional layer of protection players can utilise on their <a href="../wiki/Account.html">account</a>s. It replaces the <a href="../wiki/Jagex_Account_Guardian.html">Jagex Account Guardian</a> (JAG), by using an RFC-compliant time-based one-time password (TOTP) compatible with Google Authenticator. This algorithm can be used both on supported mobile devices and in desktop implementations. This system works for both <a href="../wiki/Old_School_RuneScape.html">Old School RuneScape</a> and RuneScape 3, unlike the JAG did previously.</p>
+<p>Besides having an extra 20 bank spaces available when active, players are required to set up the Authenticator in order to be able to receive a pair of <a href="../wiki/Fancy_boots.html">fancy</a> and <a href="../wiki/Fighting_boots.html">fighting boots</a> in the <a href="../wiki/Stronghold_of_Security.html">Stronghold of Security</a>, as well as a pair of <a href="../wiki/Fancier_boots.html">fancier boots</a> if the player also has a <a href="../wiki/Jagex_Account.html">Jagex Account</a>. In addition, having it set up is required for <a href="../wiki/Solztun.html">Solztun</a> to imbue the player's <a href="../wiki/Skull_sceptre.html">skull sceptre</a>. Should players disable the Authenticator, the skull sceptre will revert to its regular state.</p>
+<h2>Setting up</h2>
+<p>To set up the RuneScape Authenticator, a player must visit the Authenticator landing page. <a href="../wiki/Jagex.html">Jagex</a> generates a random 80-bit secret key unique to each user and presents it as a  and as a 16-character Base32 string. Many mobile devices can read the QR code directly through their camera, which is equivalent to entering the Base32 string manually. The implementation generates a 6-digit code every 30 seconds based on the key and .</p>
+<p>Once set up, players are prompted to enter the 6-digit time-based code whenever they log in to the game using an untrusted computer. Jagex implements a 10-minute window (five minutes on either side of the actual time) to enter the correct code to allow for a possible lack of synchronisation between Jagex's server time and player devices.</p>
+<p>Players can choose to trust the computers on which they play RuneScape for up to 30 days or choose to enter a code every time they wish to play.</p>
+<p>To disable the authenticator, click on the "disable authenticator" link. Jagex sends an email containing a link to disable the authenticator to the email address registered for that account. It is highly encouraged that the email associated with the account require two-step authentication so that the RuneScape authenticator can not be easily removed. That is, it is suggested that the email be tied to a mobile device either by texting or a call before a new computer can gain access to said email.</p>
+<h3>Setting up on a new device</h3>
+<p>Players who have purchased new devices will have to re-download the app on their devices, disable the Authenticator via the RuneScape mainpage, and re-enable it. After <a href="../wiki/Jagex.html">Jagex</a> has sent the email containing a link to disable it, players will have to follow the aforementioned steps to set up the Authenticator on their new devices.</p>
+<h2>Alternative to using mobile phone for authenticator codes</h2>
+<p>Players who cannot scan the setup QR code, or just want an alternative may use Authy.</p>
+<p>Authy is an app trusted by Jagex that has the same basic functionality as other applications like Google Authenticator, allowing for an extra layer of account security.</p>
+<p>You can read about Authy on the support section of the official RuneScape site.</p>
+<p>The main advantage of using Authy is that you can easily log back into the app, continue receiving codes, retain the extra security, and not worry about if you get a new phone or mobile number, which doesn't risk problems logging back into RuneScape or require the need for Account support, like it could when using Google Authenticator.</p>
+<h2>Trivia</h2>
+<ul>
+<li>On release, although the authenticator was stated to trust the computer for 30 days if selected, it only did so for 14 days. It now trusts the computer for the stated 30 days.</li>
+<li>The authenticator cannot be enabled without having a character name set.</li>
+</ul>
+<p>Category:Jagex Category:Security DISPLAYTITLE:RuneScape Authenticator Subject name is italicized</p>
+</article>
+<footer>
+  Content from the <a href="https://oldschool.runescape.wiki">Old School RuneScape Wiki</a>,
+  CC BY-NC-SA 3.0. <a href="../llms.txt">llms.txt</a>
+</footer>
+</main>
+</body>
+</html>

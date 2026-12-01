@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ocean encounters - OSRS wiki archive</title>
+<meta name="description" content="'Ocean encounters' are events that appear randomly while Sailing , offering small rewards and Sailing experience. When a boat is moving, a 120 tick (72 second) timer counts down, a">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">OSRS wiki archive</a>
+  <div class="sub">offline copy, text edition</div>
+</header>
+<main>
+<article>
+<h1>Ocean encounters</h1>
+<p>'Ocean encounters' are events that appear randomly while <a href="../wiki/Sailing.html">Sailing</a>, offering small rewards and Sailing experience. When a boat is moving, a 120 tick (72 second) timer counts down, and when it hits zero, an event has a 1/6 chance to spawn. If an event doesn't spawn, the chance increases to 2/6 after the next interval, then 3/6 after the third, and so on until an event is guaranteed after six intervals lapse. Events spawn ahead of the bow, and disappear after one minute.</p>
+<p>On a ship outfitted with a <a href="../wiki/Keg_of_kraken_ink_stout.html">keg of kraken ink stout</a>, the spawn interval is reduced from 120 to 115 ticks (69 seconds), resulting in approximately 4% more encounters over time. On average, an event spawns every #expr:floor(120*0.6/60*): (or #expr:floor(115*0.6/60*#var:avgIntervals): with a stout keg). The timer pauses if a boat is stationary and resets when logging out or when an encounter spawns. Each time the player disembarks, 20 ticks are added back to the timer, though the timer can never exceed 115 or 120 ticks.</p>
+<p>The timer only counts down if the boat has moved to a new tile, so for instance moving horizontally at a speed of 2 quarter-tiles per tick would effectively double the duration of an interval, as the boat would only see a new tile every other tick. However, increasing the speed beyond 4 quarter-tiles per tick does not influence the duration between spawns. A speed of 4 can be achieved by moving ahead at the lowest speed, a configuration in which players can AFK for several minutes at a time if they wish to focus on nothing but spawning ocean encounters.</p>
+<h2>List of ocean encounters</h2>
+<table><tr><th>Ocean encounter</th></tr><tr><th>Possible rewards</th></tr><tr><th>Short description</th></tr><tr><th>Rarity</th></tr><tr><td><a href="../wiki/Strong_winds.html">Strong winds</a></td></tr><tr><td>NA</td></tr><tr><td>When sailing into the strong winds, a player can trim their sails repeatedly for additional speed and experience.</td></tr><tr><td>~60%</td></tr><tr><td><a href="../wiki/Mysterious_glow.html">Mysterious glow</a></td></tr><tr></tr><tr><td>Sailing over the mysterious glows will spawn a new mysterious glow a few tiles away, giving increasingly more Sailing experience and rewarding an uncut gem after the final glow.</td></tr><tr><td>~12%</td></tr><tr><td><a href="../wiki/Lost_crate.html">Lost crate</a></td></tr><tr></tr><tr><td>Lost crates can occasionally be found floating in the water and can be collected. There are multiple tiers of crates, scaling with the player's Sailing level, with increasingly valuable loot.</td></tr><tr><td>~12%</td></tr><tr><td><a href="../wiki/Castaway.html">Castaway</a></td></tr><tr></tr><tr><td>Castaways can be retrieved, then dropped off at a <a href="../wiki/Gangplank.html">gangplank</a> or <a href="../wiki/Mooring_point.html">mooring point</a> for an experience reward.</td></tr><tr><td>~6%</td></tr><tr><td><a href="../wiki/Giant_clam.html">Giant clam</a></td></tr><tr></tr><tr><td>A giant clam can be fed an item, then the next time it is encountered it will have polished that item into a pearl that can be harvested.</td></tr><tr><td>~6%</td></tr><tr><td><a href="../wiki/Clue_turtle.html">Clue turtle</a></td></tr><tr></tr><tr><td>Retrieving clue turtles will give a player a <a href="../wiki/Clue_scroll.html">clue scroll</a> or <a href="../wiki/Scroll_box.html">scroll box</a>, as long as they have not reached their clue limit for that tier.</td></tr><tr><td>~2.5%</td></tr><tr><td><a href="../wiki/Ocean_Man.html">Ocean Man</a></td></tr><tr></tr><tr><td>When spoken to, <a href="../wiki/Ocean_Man.html">Ocean Man</a> will give the player a cocktail.</td></tr><tr><td>~1.2%</td></tr><tr><td><a href="../wiki/Lost_casket.html">Lost casket</a></td></tr><tr></tr><tr><td>Lost caskets can be retrieved that give a single roll of the reward casket of the respective tier.</td></tr><tr><td>~0.1%</td></tr></table>
+<p>Ocean encounters Category:Sailing</p>
+</article>
+<footer>
+  Content from the <a href="https://oldschool.runescape.wiki">Old School RuneScape Wiki</a>,
+  CC BY-NC-SA 3.0. <a href="../llms.txt">llms.txt</a>
+</footer>
+</main>
+</body>
+</html>

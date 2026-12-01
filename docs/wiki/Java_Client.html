@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java Client - OSRS wiki archive</title>
+<meta name="description" content="The 'Java Client' or 'Legacy Java Client' was an Old School RuneScape client built by Jagex for desktop platforms. In the past, the client was an alternative to playing the game in">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">OSRS wiki archive</a>
+  <div class="sub">offline copy, text edition</div>
+</header>
+<main>
+<article>
+<h1>Java Client</h1>
+<p>The 'Java Client' or 'Legacy Java Client' was an <a href="../wiki/Old_School_RuneScape.html">Old School RuneScape</a> client built by <a href="../wiki/Jagex.html">Jagex</a> for desktop platforms. In the past, the client was an alternative to playing the game in a browser. However, due to multiple browsers discontinuing support for Java applets, Jagex was forced to drop support for browser play. The client does not support hardware acceleration, and is limited to 1 processor core and 50 frames per second.</p>
+<p>The Legacy Java Client was no longer the default client on <a href="../wiki/20_July.html">20 July</a> <a href="../wiki/2023.html">2023</a> and was announced to be fully deprecated since <a href="../wiki/24_July.html">24 July</a> <a href="../wiki/2024.html">2024</a> despite getting updates up until <a href="../wiki/1_October.html">1 October</a> <a href="../wiki/2025.html">2025</a>. As of <a href="../wiki/28_January.html">28 January</a> <a href="../wiki/2026.html">2026</a>, the Legacy Java Client can no longer be used, although it is still available for download from the Old School RuneScape website for Windows and macOS. It was possible to run the Java client on Linux, although not officially supported.</p>
+<p>Historically, it was possible to modify the client to launch <a href="../wiki/RuneScape_Classic.html">RuneScape Classic</a>, RuneScape 3, DarkScape, and FunOrb games.</p>
+<h2>Editing the client's configuration</h2>
+<h3>Windows</h3>
+<p>On Windows, the configuration is stored in the file &lt;code&gt;%USERPROFILE%\jagexcache\jagexlauncher\oldschool\oldschool.prm&lt;/code&gt;</p>
+<p>To edit this file, type &lt;code&gt;%USERPROFILE%\jagexcache\jagexlauncher\oldschool&lt;/code&gt; into File Explorer's address bar and open &lt;code&gt;&lt;nowiki&gt;oldschool.prm&lt;/nowiki&gt;&lt;/code&gt; with Notepad. If you can't save, make sure the game is closed and try again.</p>
+<h3>macOS</h3>
+<p>On macOS, the configuration is stored in the file &lt;code&gt;&lt;nowiki&gt;Runescape.app/Contents/Info.plist&lt;/nowiki&gt;&lt;/code&gt;</p>
+<p>To edit this file open Terminal and type the following:</p>
+<p>open -a TextEdit /Applications/Old\ School\ RuneScape.app/Contents/Info.plist</p>
+<h2>Configuration options</h2>
+<h3>Default configuration</h3>
+<p>-Djava.class.path=jagexappletviewer.jar -Dsun.java2d.noddraw=true -Dcom.jagex.config=http://oldschool.runescape.com/k=3/l=$(Language:0)/jav_config.ws -Xmx384m -Xss2m -XX:CompileThreshold=1500 -Xincgc -XX:+UseConcMarkSweepGC -XX:+UseParNewGC jagexappletviewer</p>
+<h3>Decreasing minimum heap usage</h3>
+<p>The initial release of the Java client did not include the &lt;code&gt;-Xmx384m&lt;/code&gt; Java parameter. If you delete it, the client will default to the minimum which is the equivalent of &lt;code&gt;-Xmx256m&lt;/code&gt;.</p>
+<p>'Warning:' Lowering the amount of memory used by the Java client can cause game instability and increase <a href="../wiki/Lag.html">lag</a>.</p>
+<h3>Increasing maximum heap usage</h3>
+<p>You can increase the amount of maximum heap the Old School RuneScape client uses. This can help decrease <a href="../wiki/Lag.html">lag</a>.</p>
+<p>To do this, change &lt;code&gt;-Xmx384m&lt;/code&gt; to a higher value; &lt;code&gt;-Xmx512m&lt;/code&gt; is recommended.</p>
+<p>'Warning:' Allocating too much memory to the heap can cause game instability. If your client begins to  after increasing the amount of maximum heap, decrease the maximum heap size and try again.</p>
+<h3>Using a different garbage collector</h3>
+<p>You can choose a different garbage collector for the Old School RuneScape client to use. This can improve map loading times and decrease lag caused by .</p>
+<p>To do this, make the following changes to the client's configuration file:</p>
+<ul>
+<li>Remove the following flags</li>
+</ul>
+<p>-XX:CompileThreshold=1500 -Xincgc -XX:+UseConcMarkSweepGC -XX:+UseParNewGC</p>
+<ul>
+<li>Add the following flags:</li>
+</ul>
+<p>-XX:+DisableExplicitGC -XX:+AggressiveOpts -XX:+UseAdaptiveGCBoundary -XX:MaxGCPauseMillis=500 -XX:SurvivorRatio=16 -XX:+UseParallelGC</p>
+<h3>Changing the world the client connects to</h3>
+<p>Edit the flag adding the world you wish to connect to: &lt;code&gt;&lt;nowiki&gt;-Dcom.jagex.config=http://oldschool.runescape.com/jav_config.ws&lt;/nowiki&gt;&lt;/code&gt;</p>
+<p>For example:</p>
+<ul>
+<li>'Old School (world 330):' &lt;code&gt;&lt;nowiki&gt;-Dcom.jagex.config=http://oldschool30.runescape.com/jav_config.ws&lt;/nowiki&gt;&lt;/code&gt;</li>
+</ul>
+<p>'Note:' The world server number for some Old School RuneScape worlds does not match the actual world number. Hover over the world server links on World Servers List to find the correct number for the world you wish to connect to.</p>
+<h3>SSL connectivity</h3>
+<p>Enabling SSL connectivity can help decrease lag you if you're connecting via a mobile network, restrictive network, proxy, or firewall.</p>
+<p>To do this, add one of the following flags to the configuration file: -Dhttps.protocols=SSLv3 or -Dhttps.protocols=TLSv1,TLSv1.1,TLSv1.2</p>
+<p>'Note:' TLS 1.1 and 1.2 protocols are not available without the KB 314025 update on Windows 7. The use of SSLv3, TLSv1 and TLSv1.1 is not recommended unless your device does not support TLSv1.2 or you are experiencing connection issues.</p>
+<h3>Recommended configuration</h3>
+<p>-Djava.class.path=jagexappletviewer.jar -Dsun.java2d.noddraw=false -Dcom.jagex.config=http://oldschool.runescape.com/k=3/l=$(Language:0)/jav_config.ws -Dhttps.protocols=TLSv1.2 -Xmx512m -Xms512m -Xss2m -XX:+DisableExplicitGC -XX:+AggressiveOpts -XX:+UseAdaptiveGCBoundary -XX:MaxGCPauseMillis=500 -XX:SurvivorRatio=16 -XX:+UseParallelGC -XX:+UnlockExperimentalVMOptions -XX:+TieredCompilation jagexappletviewer</p>
+<h3>Enable Dark Mode on macOS</h3>
+<p>On macOS Mojave and later, you can enable the system dark appearance by editing the Info.plist configuration file using Terminal. Close the game client, then copy and paste the following to a new Terminal Shell:</p>
+<p>plutil -insert NSRequiresAquaSystemAppearance -bool NO /Applications/Old\ School\ RuneScape.app/Contents/Info.plist</p>
+<p>This will append the 'NSRequiresAquaSystemAppearance' key to the configuration file with a boolean value of 'NO'. To revert changes, simply change the boolean value to 'YES'.</p>
+<h2>Official changelog</h2>
+<ul>
+<li>'1.0.0' - Initial release.</li>
+<li>'1.0.1' - Fixed bug where Vista and 7 users need to disable UAC to be able to install client, added an options bar with a language setting on top.</li>
+<li>'1.0.2' - Uses its own interface instead of the default Windows style for the language setting. Client automatically removes the languages menu and copyright notification upon log in.</li>
+<li>'1.0.4' - Client scrollbar changed.</li>
+<li>'1.1.0' - Client update on 17 October.</li>
+<li>'1.2.0' - Possibly unsuccessful attempt to remedy lag problems after the bot nuke event.</li>
+<li>'1.2.3' - Fixed the removal of the languages menu and copyright notifications when logging in on Linux and Mac, plus providing a direct link for the jagexappletviewer.jar for use by custom clients like the RSU-Client and other Linux Clients.</li>
+<li>'1.2.4' - The client may now be launched directly from the website.</li>
+<li>'1.2.5' - Added support for the Local timestamps in chat box <a href="../wiki/Interface.html">Interface</a> setting.</li>
+<li>'1.2.6' - Fixed an issue that prevented use on mobile networks.</li>
+<li>'1.2.7' - Fixed scrollbars in adverts.</li>
+</ul>
+<h2>References</h2>
+<p>reflist Mechanics</p>
+<p>Category:Game info</p>
+</article>
+<footer>
+  Content from the <a href="https://oldschool.runescape.wiki">Old School RuneScape Wiki</a>,
+  CC BY-NC-SA 3.0. <a href="../llms.txt">llms.txt</a>
+</footer>
+</main>
+</body>
+</html>

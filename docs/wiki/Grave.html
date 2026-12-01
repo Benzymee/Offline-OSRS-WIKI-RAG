@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grave - OSRS wiki archive</title>
+<meta name="description" content="'Graves' are objects that appear upon a player's death containing items that were neither kept on death , sent to Death's Office , nor deleted. This mechanic is enabled after the f">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">OSRS wiki archive</a>
+  <div class="sub">offline copy, text edition</div>
+</header>
+<main>
+<article>
+<h1>Grave</h1>
+<p>'Graves' are objects that appear upon a player's <a href="../wiki/Death.html">death</a> containing items that were neither <a href="../wiki/Items_Kept_on_Death.html">kept on death</a>, sent to <a href="../wiki/Deaths_Office.html">Death's Office</a>, nor deleted. This mechanic is enabled after the first time visiting <a href="../wiki/Death_(NPC).html">Death</a> in Death's Office, which typically happens the first time a player dies. Graves appear either at the spot the player died or outside the <a href="../wiki/Instance.html">instance</a> and can be accessed from a distance of up to 7 tiles away, provided the player has line-of-sight. A grave will not appear if the content has an <a href="../wiki/Item_Retrieval_Service.html">Item Retrieval Service</a> (e.g., <a href="../wiki/Zulrah.html">Zulrah</a>).</p>
+<p>Graves are indicated on the <a href="../wiki/Minimap.html">minimap</a> with a gravestone icon and can be found on any <a href="../wiki/World.html">world</a>. However, for deaths on a <a href="../wiki/PvP_world.html">PvP world</a>, the grave remains visible but can only be looted on a PvP world. Attempting to loot a PvP gravestone on a standard world yields the message You died on a PvP world, so you must return to one to visit your grave.</p>
+<p>Players have 15 minutes after respawning to return to their grave and collect any items inside. The 15-minute timer does not count down when a player is logged out, <a href="../wiki/Idle.html">idle</a> for more than 10 seconds, or has the grave interface open. Few things cause the grave interface to close on its own, so graves can persist much longer than 15 minutes &amp;ndash; it will stay open during combat, eating, skilling actions, dialogue, and more. The timer will, however, count down if other interfaces such as the bank window are open. Players can speak to <a href="../wiki/Death_(NPC).html">Death</a> to collect items from him rather than from the grave, though this service can be more expensive.</p>
+<p>The angel aesthetic for the gravestone can be bought at Death's Office for 200000. This change is purely cosmetic and gives no additional benefits. If you change your gravestone back to the basic gravestone you will have to pay the 200000 fee again if you want to change your gravestone to the angel aesthetic once again.</p>
+<p>:Death/Item Recovery Fees</p>
+<h2>Gravestone storage</h2>
+<p>When storing items, a gravestone functions similarly to a bank with 120 slots. Dying with an already existing grave causes most newly dropped items to be deposited into that initial grave at its original location, with some exceptions detailed below. The 15-minute timer is refreshed as long as the contents of the grave change.</p>
+<p>For example, if you die in the <a href="../wiki/Varrock_Sewers.html">Varrock Sewers</a>, respawn, and die again with more gear elsewhere, your newly lost items will be in the <a href="../wiki/Varrock_Sewers.html">Varrock Sewers</a> at your existing grave. However, <a href="../wiki/Entrana.html">Entrana</a> and the <a href="../wiki/Wilderness.html">Wilderness</a> are exceptions to this. Dying with a grave on Entrana will move it to the spot the player died. Similarly, upon a PvM death in the Wilderness, any grave outside of the Wilderness will be moved to where the player died.</p>
+<h3>Item limitations</h3>
+<p>There is no limit to how many stackable items can be sent to a grave on death, and the quantity inside the grave can increase arbitrarily with subsequent deaths. With unstackable items, there are limits.</p>
+<h4>Standard unstackable items</h4>
+<p>For most unstackable items, for example <a href="../wiki/Logs.html">logs</a>, the theoretical maximum quantity present in a grave is 56. The actual maximum depends on the situation. Consider a player who dies three times:</p>
+<ol>
+<li>On the first death, they establish a grave with 25 logs inside.</li>
+<li>On the second death, they send 10 logs to the grave. The grave now contains 35 logs.</li>
+<li>On the third death, they send 2 more logs to the grave. The grave now contains 30 logs, NOT 37.</li>
+</ol>
+<p>This is because when you die, the previous grave sends any excess over 28 to Death's Office. After that, it processes the incoming items. So on death #3, the grave sends 35-28&lt;nowiki&gt;=&lt;/nowiki&gt;7 logs to Death, then adds the incoming 2 logs to the grave, making the final total 28+2&lt;nowiki&gt;=&lt;/nowiki&gt;30 logs in the grave.</p>
+<p>This order of operations is also apparent from the order that chat messages appear on death #3:</p>
+<ol>
+<li>Some items have been moved to Death's Office from your gravestone.</li>
+<li>Oh dear, you are dead!</li>
+<li>Some of your items have been added to your previous gravestone.</li>
+</ol>
+<h4>Resources</h4>
+<p>Certain unstackable resources cannot be stockpiled up to 56, to prevent abuse. On death, any of the following item types present in a grave will be sent from the grave to Death's Office. Incoming resources go to the grave. This means only one inventory of these items can be stored in a grave at a time, and only if they dropped from the most recent death.</p>
+<p>These include:</p>
+<ul>
+<li>Unpowered orb</li>
+<li>Pure essence</li>
+</ul>
+<h4>Supplies</h4>
+<p>Similarly, if a grave contains <a href="../wiki/Food.html">cooked food</a> or <a href="../wiki/Potions.html">potions</a>, when the player dies again, any of those supplies inside the grave will not stay there. But, instead of going to Death's Office like resources, they drop to the ground beneath the grave. The items in the stack that forms will despawn after one hour.</p>
+<p>If a grave only contains resources and supplies, and dying sends nothing new to the grave, then the grave disappears &amp;ndash; all its contents were sent to Death's Office or to the floor. Therefore it is recommended to keep at least one other item (a single feather, for instance) in the grave when using it as a stockpile, to guarantee it doesn't disappear on death.</p>
+<p>If the "Food/Potions can form supply piles on death" setting is toggled on, food and potions will drop beneath the player's feet when they die, instead of going to the grave. However, while in the <a href="../wiki/Wilderness.html">Wilderness</a> or on a <a href="../wiki/PvP_world.html">PvP world</a>, food, potions, and <a href="../wiki/Phoenix_necklace.html">phoenix necklace</a>s cannot be sent to a grave or dropped, and are instead deleted.</p>
+<h2>Changes</h2>
+<p>Subject changes header</p>
+<p>Subject changes footer</p>
+<h3>Gallery (historical)</h3>
+<table><tr></tr><tr></tr><tr><td>25 June 2020 –2023</td></tr><tr><td>2023 –present</td></tr></table>
+<h2>Trivia</h2>
+<ul>
+<li>The examine text for the angel gravestone includes "requiescat in pace", which is Latin for "rest in peace".</li>
+<li>If a player has an existing gravestone, upon death (or upon unloading and reloading the current map area) it will rotate by a random multiple of 45°.</li>
+</ul>
+</article>
+<footer>
+  Content from the <a href="https://oldschool.runescape.wiki">Old School RuneScape Wiki</a>,
+  CC BY-NC-SA 3.0. <a href="../llms.txt">llms.txt</a>
+</footer>
+</main>
+</body>
+</html>

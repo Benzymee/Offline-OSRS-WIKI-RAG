@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Damage per second/Melee - OSRS wiki archive</title>
+<meta name="description" content="DPS calculator This article is about calculating melee damage output. Melee damage is affected by the Equipment used, prayer , skill boosts and the monster being attacked. There ar">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">OSRS wiki archive</a>
+  <div class="sub">offline copy, text edition</div>
+</header>
+<main>
+<article>
+<h1>Damage per second/Melee</h1>
+<p>DPS calculator</p>
+<p>This article is about calculating melee damage output. Melee damage is affected by the Equipment used, <a href="../wiki/Prayer.html">prayer</a>, <a href="../wiki/Temporary_skill_boost.html">skill boosts</a> and the <a href="../wiki/Monster.html">monster</a> being attacked.</p>
+<p>There are various methods by which players can increase their potential '<a href="../wiki/Melee.html">Melee</a> damage'. The effects of most equipped items can be seen in the <a href="../wiki/Equipment_Stats.html">stats window</a> (labelled as Stab, Slash, Crush and Melee Strength).</p>
+<h2>Calculating your melee damage output</h2>
+<h3>Step one: Calculate the effective strength level</h3>
+<p>Effective level is affected by your current strength level multiplied by prayers used and skill level boosts.</p>
+<p>'To calculate effective strength level:'</p>
+<ol>
+<li>(Strength level + Strength level boost) * prayer modifier</li>
+<li>Round down to nearest integer</li>
+<li>If you're calculating for:</li>
+<li>A player, +3 if they're using the aggressive attack style, or +1 if using controlled</li>
+<li>An NPC, +1</li>
+<li>+8</li>
+<li>Multiply by 1.1 if wearing full <a href="../wiki/Void_Knight_equipment.html">melee void</a></li>
+<li>Round down to nearest integer</li>
+</ol>
+<p>'Strength Level boost:' Temporary skill boost</p>
+<p>:Temporary skill boost/Strength</p>
+<p>'Prayer Multiplier:'</p>
+<table><tr><th>Prayer</th></tr><tr><td><a href="../wiki/Burst_of_Strength.html">Burst of Strength</a></td></tr><tr><td>1.05</td></tr><tr><td><a href="../wiki/Superhuman_Strength.html">Superhuman Strength</a></td></tr><tr><td>1.10</td></tr><tr><td><a href="../wiki/Ultimate_Strength.html">Ultimate Strength</a></td></tr><tr><td>1.15</td></tr><tr><td><a href="../wiki/Chivalry.html">Chivalry</a></td></tr><tr><td>1.18</td></tr><tr><td><a href="../wiki/Piety.html">Piety</a></td></tr><tr><td>1.23</td></tr><tr><td><a href="../wiki/Zeal.html">Zeal</a></td></tr><tr><td>1.28</td></tr></table>
+<h3>Step two: Calculate the maximum hit</h3>
+<p>The maximum hit is the largest hit you can possibly do with the current setup. It can be tested by using the Combat Dummy in a Player Owned House.</p>
+<p>'To calculate your maximum hit:'</p>
+<ol>
+<li>Effective strength level</li>
+<li>Multiply by (Equipment Strength bonus + 64)</li>
+<li>The Equipment Strength bonus can be found in the Equipment Stats window under 'Other bonuses'.</li>
+<li>Add 320</li>
+<li>Divide by 640</li>
+<li>Round down to nearest integer</li>
+<li>Multiply by target-specific gear bonus</li>
+<li>If slaying monsters on task while wearing a black mask or slayer helm, gear bonus is 7/6. If killing undead monsters while wearing a salve amulet, gear bonus is 7/6, or 1.2 if using salve amulet (e) or (ei). Note that these two bonuses DO NOT stack.</li>
+<li>If attacking another player who has the Protect from Melee prayer active, multiply by 6/10.</li>
+<li>Round down to nearest integer</li>
+</ol>
+<h3>Step three: Calculate the effective attack level</h3>
+<p>Effective level is affected by your current attack level multiplied by prayers used and skill level boosts.</p>
+<p>'To calculate your effective attack level:'</p>
+<ol>
+<li>(Attack level + Attack level boost) * prayer modifier</li>
+<li>Round down to nearest integer</li>
+<li>If you're calculating for:</li>
+<li>A player, +3 if they're using the accurate attack style, or +1 if using controlled</li>
+<li>An NPC, +1</li>
+<li>+8</li>
+<li>Multiply by 1.1 if wearing void</li>
+<li>Round down to nearest integer</li>
+</ol>
+<p>'Attack Level boost:' Temporary skill boost</p>
+<p>:Temporary skill boost/Attack</p>
+<p>'Prayer Multiplier:'</p>
+<table><tr><th>Prayer</th></tr><tr><td><a href="../wiki/Clarity_of_Thought.html">Clarity of Thought</a></td></tr><tr><td>1.05</td></tr><tr><td><a href="../wiki/Improved_Reflexes.html">Improved Reflexes</a></td></tr><tr><td>1.10</td></tr><tr><td><a href="../wiki/Incredible_Reflexes.html">Incredible Reflexes</a></td></tr><tr><td>1.15</td></tr><tr><td><a href="../wiki/Chivalry.html">Chivalry</a></td></tr><tr><td>1.15</td></tr><tr><td><a href="../wiki/Piety.html">Piety</a></td></tr><tr><td>1.20</td></tr><tr><td><a href="../wiki/Zeal.html">Zeal</a></td></tr><tr><td>1.25</td></tr></table>
+<h3>Step four: Calculate the Attack roll</h3>
+<ol>
+<li>Effective attack level * (Equipment Attack bonus + 64)</li>
+<li>Multiply by target-specific gear bonus</li>
+<li>Round down to nearest integer</li>
+</ol>
+<p>The Equipment Attack bonus can be found in the Equipment Stats window, and is labelled Stab, Slash, Crush. Use the value of whichever attack type you are using.</p>
+<p>Gear bonus is the same as in Step Two.</p>
+<h3>Step five: Calculate the effective defence level</h3>
+<p>The effective defence level is only used for calculating the defence roll for players, it is not used for monsters.</p>
+<p>It is affected by the player's defence level multiplied by prayers used and skill level boosts.</p>
+<p>'To calculate your effective defence level:'</p>
+<ol>
+<li>(Defence level + Defence level boost) * prayer bonus</li>
+<li>Round down to nearest integer</li>
+<li>+3 if the player is using the defensive attack style, or +1 if using controlled</li>
+<li>+8</li>
+</ol>
+<h3>Step six: Calculate the Defence roll</h3>
+<p>To calculate a monster's defence roll, use the formula:</p>
+<p>&lt;math&gt;\text{Def roll} =(\text{Target Defence level}+9)*(\text{Target Style Defence Bonus}+64)&lt;/math&gt;</p>
+<p>Target's Defence level is denoted by a shield icon on the target's wiki page.</p>
+<p>To calculate a player's defence roll, use the formula:</p>
+<p>&lt;math&gt;\text{Def roll} =\text {Effective Defence}*(\text{Target Style Defence Bonus}+64)&lt;/math&gt;</p>
+<p>Target's style defence bonus refers to its stab, slash or crush defensive stats, depending on the attack type used.</p>
+<h3>Step seven: Calculate the hit chance</h3>
+<p>'If Attack Roll &gt; Defence roll:'</p>
+<p>&lt;math&gt;\text{Hit Chance} =1-\frac{\text{Def roll} + 2}{2*(\text{Atk roll}+1)}&lt;/math&gt;</p>
+<p>'Else'</p>
+<p>&lt;math&gt;\text{Hit Chance} =\frac{\text{Atk roll}}{2*(\text{Def roll}+1)}&lt;/math&gt;</p>
+<h3>Step eight: Calculate the melee damage output</h3>
+<p>&lt;math&gt;\text{Average damage per attack} = \text{Hit Chance} * \Biggl(\frac{\text{Maximum hit}}{2}+\frac{\text{1}}{\text{Maximum hit}+1}\Biggr)&lt;/math&gt;</p>
+<p>A small amount is added equal to the inverse of the maximum hit. This is because if you roll a 0 on a successful attack it will be changed to a 1.</p>
+<p>To calculate the average damage per second (dps), divide the average damage per attack by the attack speed of the weapon in seconds.</p>
+<h3>Some Final Remarks</h3>
+<p>Hit chance formulas are derived from what actually happens under the hood. The attack and defence rolls, as calculated above, are actually the maximum values in their respective uniform discrete distributions. Thus, what really happens is that both the attacker and defender roll numbers uniformly at random from [0,A] and [0,D] respectively. The probability that the attacker's roll exceeds the defender's is equal to the hit chance formulas, in terms of the maximum values, above, with both rolls drawn from their respective uniform discrete distributions.</p>
+<p>The derivation is as follows:</p>
+<table><tr><td>+Possible Pairs of Rolls</td></tr><tr><th>A \ D</th></tr><tr><th>0</th></tr><tr><th>1</th></tr><tr><th>2</th></tr><tr><th>3</th></tr><tr><th>4</th></tr><tr><th>...</th></tr><tr><th>D</th></tr><tr><td>0</td></tr><tr><td>✗</td></tr><tr><td>✗</td></tr><tr><td>✗</td></tr><tr><td>✗</td></tr><tr><td>✗</td></tr><tr><td>⋯</td></tr><tr><td>✗</td></tr><tr><td>1</td></tr><tr><td>✓</td></tr><tr><td>✗</td></tr><tr><td>✗</td></tr><tr><td>✗</td></tr><tr><td>✗</td></tr><tr><td>⋯</td></tr><tr><td>✗</td></tr><tr><td>2</td></tr><tr><td>✓</td></tr><tr><td>✓</td></tr><tr><td>✗</td></tr><tr><td>✗</td></tr><tr><td>✗</td></tr><tr><td>⋯</td></tr><tr><td>✗</td></tr><tr><td>3</td></tr><tr><td>✓</td></tr><tr><td>✓</td></tr><tr><td>✓</td></tr><tr><td>✗</td></tr><tr><td>✗</td></tr><tr><td>⋯</td></tr><tr><td>✗</td></tr><tr><td>4</td></tr><tr><td>✓</td></tr><tr><td>✓</td></tr><tr><td>✓</td></tr><tr><td>✓</td></tr><tr><td>✗</td></tr><tr><td>⋯</td></tr><tr><td>✗</td></tr><tr><td>⋮</td></tr><tr><td>⋮</td></tr><tr><td>⋮</td></tr><tr><td>⋮</td></tr><tr><td>⋮</td></tr><tr><td>⋮</td></tr><tr><td>⋱</td></tr><tr><td>⋮</td></tr><tr><td>A</td></tr><tr><td>✓</td></tr><tr><td>✓</td></tr><tr><td>✓</td></tr><tr><td>✓</td></tr><tr><td>✓</td></tr><tr><td>✓</td></tr><tr><td>✓ / ✗</td></tr></table>
+<p>We note that the number of possible pairs of rolls is (A+1) * (D+1). If the attacker rolls a 0, there are 0 defence rolls that the attacker beats. If the attacker rolls a 1, there is exactly one outcome where the attack wins (the defender rolling a 0). For an attack roll of a 2, there are 2 possibilities of success (D = 0,1). One can see that the number of defence rolls beaten is equal to the attack roll, assuming A  ≤ D. Thus the total number of winning outcomes is 0+1+2+3+4+5+...A. This finite sum has the well known result of (A/2) * (A+1). Now the fraction of winning outcomes out of the total is therefore:</p>
+<p>&lt;math&gt;{{A \over 2}{(A+1)} \over {(A+1)}{(D+1)}} = {A \over (2(D+1)}&lt;/math&gt;</p>
+<p>We can do the same for the case where A &gt; D, and note that for all attack rolls that equal or exceed the maximum possible defence roll there are exactly D+1 winning outcomes (all possible defence rolls are winning for the attacker). So the number of possible winning outcomes is: 0 + 1 + 2 + 3 + 4 +... D + D + D + D... More precisely, we can separate the sum into two parts, one for attack rolls up to the maximum defence roll and one for the remaining cases. Thus the sum is:</p>
+<p>&lt;math&gt;0+1+2+3+4...+D + (A-D)*(D+1) = {D \over 2}{(D+1)} + (A-D)*(D+1)&lt;/math&gt;</p>
+<p>Here we see that the attack rolls from D+1  through A beat all D+1 possible defence rolls, which is the second term of (A-D)*(D+1)</p>
+<p>Dividing this by the total number of possible outcomes just as before and simplifying, we get:</p>
+<p>&lt;math&gt;{2A-D \over 2(A+1)} = { 2(A+1) - D - 2 \over 2(A+1)} = 1 - {D+2 \over 2(A+1)}&lt;/math&gt;Combat Mechanics</p>
+</article>
+<footer>
+  Content from the <a href="https://oldschool.runescape.wiki">Old School RuneScape Wiki</a>,
+  CC BY-NC-SA 3.0. <a href="../llms.txt">llms.txt</a>
+</footer>
+</main>
+</body>
+</html>

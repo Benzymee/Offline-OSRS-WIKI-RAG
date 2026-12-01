@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Line of sight - OSRS wiki archive</title>
+<meta name="description" content="__NOTOC__ 'Line of sight' is a game mechanic that determines whether a direct, unobstructed path exists between two points or entities. It is a fundamental requirement for most int">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">OSRS wiki archive</a>
+  <div class="sub">offline copy, text edition</div>
+</header>
+<main>
+<article>
+<h1>Line of sight</h1>
+<p>__NOTOC__ 'Line of sight' is a game mechanic that determines whether a direct, unobstructed path exists between two points or entities. It is a fundamental requirement for most interactions, including combat, skilling, and NPC detection. Players and NPCs become visible if they are within 15 tiles of the tile an observing player is standing on.</p>
+<p>A target is considered to be outside the line of sight if the path is blocked by scenery (such as a wall or a tree), another character, or if the target is around a corner.</p>
+<h2>Core mechanics</h2>
+<p>The game calculates line of sight based on the <a href="../wiki/Pathfinding.html">pathfinding</a> system; it checks for a straight path between the tiles occupied by the origin and the target.</p>
+<ul>
+<li>Successful Interaction: If a player clicks on a target that is out of LoS, their character will attempt to run towards the target until a tile is reached where a valid line of sight can be established.</li>
+<li>Failed Interaction: If the character is unable to move or cannot find a valid path to a tile with line of sight, the action is cancelled and the player receives the message: I can't reach that!</li>
+</ul>
+<h3>Combat</h3>
+<p>For <a href="../wiki/Melee.html">Melee</a> attacks, the target must be on an adjacent and reachable tile. For <a href="../wiki/Ranged.html">Ranged</a> and <a href="../wiki/Magic.html">Magic</a> attacks, the target must be within line of sight and the attack range of the equipped weapon or selected spell. Safespotting involves finding a location where they can attack an opponent from outside that opponent's line of sight or attack range.</p>
+<p>For NPCs that occupy multiple tiles, the closest tile to the player must be within line of sight and range in order for the player to attack that NPC without moving.</p>
+<h3>NPC detection</h3>
+<p>In certain <a href="../wiki/Quests.html">quests</a>, <a href="../wiki/Minigames.html">minigames</a>, and activities, line of sight is used as a primary detection mechanic. For example, during the <a href="../wiki/Monkey_Madness_I.html">Monkey Madness I</a> quest, while <a href="../wiki/Stealing_artefacts.html">stealing artefacts</a>, or avoiding detection by <a href="../wiki/Patrolman.html">patrolmen</a> and <a href="../wiki/Patrolwoman.html">patrolwomen</a>, players must avoid the line of sight of various NPCs to avoid being caught. The detection range in these scenarios is often much larger than standard combat ranges.</p>
+<h3>Other interactions</h3>
+<p>Actions such as casting <a href="../wiki/Telekinetic_Grab.html">Telekinetic Grab</a> on an item or interacting with distant scenery also require both line of sight and that the target be within a specific range.</p>
+<h2>Changes</h2>
+<p>Subject changes header</p>
+<p>Subject changes footer</p>
+<p>Mechanics Category:Mechanics</p>
+</article>
+<footer>
+  Content from the <a href="https://oldschool.runescape.wiki">Old School RuneScape Wiki</a>,
+  CC BY-NC-SA 3.0. <a href="../llms.txt">llms.txt</a>
+</footer>
+</main>
+</body>
+</html>

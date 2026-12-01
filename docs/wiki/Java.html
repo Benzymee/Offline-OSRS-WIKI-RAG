@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java - OSRS wiki archive</title>
+<meta name="description" content="'Java' is an object-oriented programming language originally developed by James Gosling at Sun Microsystems. It was released in 1995 as a core component of Sun Microsystems' Java p">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">OSRS wiki archive</a>
+  <div class="sub">offline copy, text edition</div>
+</header>
+<main>
+<article>
+<h1>Java</h1>
+<p>'Java' is an object-oriented programming language originally developed by James Gosling at Sun Microsystems. It was released in 1995 as a core component of Sun Microsystems' Java platform. Oracle Corporation currently develops the language and JVM for Windows, Solaris, Linux and macOS.</p>
+<p>Java can run on most popular operating systems as it compiles code into platform independent, low-level byte-code via the Java Virtual Machine that (which is platform specific) translates this byte-code into native instructions.</p>
+<p>Java is the programming language in which <a href="../wiki/Old_School_RuneScape.html">Old School RuneScape</a>&lt;nowiki/&gt;'s game engine is mostly written though it should not be confused with <a href="../wiki/RuneScript.html">RuneScript</a>, the scripting language that Jagex uses to create new content for Old School RuneScape.</p>
+<h2>Effects on the game</h2>
+<p>Though not exclusive to the language, there are a number of technical limitations of Java which are present in the game. Some limitations are imposed by design, with a specific section of a larger varbit being partitioned for a specific number.</p>
+<h3>Maximums</h3>
+<h4>Items and values</h4>
+<p>The most prominent effect of Java's data types is the maximum limit of a . Old School RuneScape stores the number of items using an int type variable and thus there can be no more than 2,147,483,647 (2&lt;sup&gt;31&lt;/sup&gt;-1) items in a single stack.</p>
+<p>Consequently, this is the maximum amount of coins (and indeed any other stackable item) that can be stored in a stack. If a player attempts to withdraw or pick up coins while carrying the maximum amount of coins, it is stated that there is not enough inventory space.</p>
+<p><a href="../wiki/Weight.html">Weight</a> is stored in grams as a signed 16-bit integer. The highest possible weight of a single item is thus 32.767 kg (2&lt;sup&gt;15&lt;/sup&gt;-1).</p>
+<h4>Counters</h4>
+<p>Killcounts in the Slayer Kill Log are stored as unsigned 16-bit integers, meaning they can have a maximum value of 65,535 (2&lt;sup&gt;16&lt;/sup&gt;-1).</p>
+<h4>Skills</h4>
+<p>Skills cap at 200 million. Since experience is tracked to the tenths place, one power of 10 is lost from the 32-bit signed integer capacity, giving experience an upper limit of 214.7 million. The original developers thought that a 214.7 million cap would be messy, and rounded the cap down to an artificial limit of 200 million.</p>
+<p>Skill levels are sent as 8 bits, meaning their maximum value is 255.</p>
+<h4>Null</h4>
+<p>Null All items, monsters, etc are objects; i.e. they are an instance of some class. When an object is declared, it is usually created as a new instance of whatever class to which it belongs and the variable points to its newly created memory address. When nothing is after the declaration, however, the object points to null. Nulls can exist when there is an error in Old School RuneScape&amp;#39;s code, but more often it means there is a problem fetching data from the server.</p>
+<p>&lt;syntaxhighlight lang="java"&gt; Item obj1 = new Item; Item obj2; &lt;/syntaxhighlight&gt;</p>
+<p>In this mock up code, both &lt;code&gt;obj1&lt;/code&gt; and &lt;code&gt;obj2&lt;/code&gt; are declared, but only &lt;code&gt;obj1&lt;/code&gt; is instantiated as an &lt;code&gt;Item&lt;/code&gt;. On the other hand, &lt;code&gt;obj2&lt;/code&gt; is not instantiated at all; it points to &lt;code&gt;null&lt;/code&gt;.</p>
+<p>Mechanics</p>
+</article>
+<footer>
+  Content from the <a href="https://oldschool.runescape.wiki">Old School RuneScape Wiki</a>,
+  CC BY-NC-SA 3.0. <a href="../llms.txt">llms.txt</a>
+</footer>
+</main>
+</body>
+</html>

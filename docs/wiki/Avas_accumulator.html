@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ava's accumulator - OSRS wiki archive</title>
+<meta name="description" content="'Ava's accumulator' is an item awarded to the player by completing the quest Animal Magnetism if the player is level 50 Ranged or above (players below 50 Ranged will instead receiv">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">OSRS wiki archive</a>
+  <div class="sub">offline copy, text edition</div>
+</header>
+<main>
+<article>
+<h1>Ava's accumulator</h1>
+<p>'Ava's accumulator' is an item awarded to the player by completing the quest <a href="../wiki/Animal_Magnetism.html">Animal Magnetism</a> if the player is level 50 <a href="../wiki/Ranged.html">Ranged</a> or above (players below 50 Ranged will instead receive <a href="../wiki/Avas_attractor.html">Ava's attractor</a>). It is equipped in the cape slot, can pick up a player's ranged ammunition after they fire it, and every 3.5 minutes, will attract an assortment of metal ammunition. The accumulator gives the fourth best Ranged attack bonus for the cape slot.</p>
+<p>Like all of <a href="../wiki/Avas_device.html">Ava's device</a>s, the accumulator will not work when metal torso armour (Ahrim's top included) is worn, as this will cause 'interference'. A list of metal torso armour that does 'not' interfere with Ava's accumulator can be found here.</p>
+<p><a href="../wiki/Ava.html">Ava</a> (found in <a href="../wiki/Draynor_Manor.html">Draynor Manor</a>) will upgrade the attractor for anyone who obtains 50 Ranged after the quest for a price of 75 <a href="../wiki/Steel_arrow.html">steel arrow</a>s, along with either 999 coins or an attractor (If you bring both coins and an attractor, the attractor will be used). It can also be purchased from <a href="../wiki/Perdu.html">Perdu</a> after getting level 50 Ranged, even without first obtaining one from Ava. After that, it can be upgraded to <a href="../wiki/Avas_assembler.html">Ava's assembler</a> (upon completion of <a href="../wiki/Dragon_Slayer_II.html">Dragon Slayer II</a>) for <a href="../wiki/Vorkaths_head.html">Vorkath's head</a> and 75 <a href="../wiki/Mithril_arrow.html">mithril arrow</a>s, as well as 4,999 coins or an Accumulator.</p>
+<p>Upon dying, if it is not an <a href="../wiki/Items_Kept_on_Death.html">item kept on death</a>, it will be stored in the player's grave until reclaimed. If not reclaimed within an hour, it can be reacquired by speaking with Ava and purchased for 999 coins and 75 <a href="../wiki/Steel_arrow.html">steel arrow</a>s. Multiple devices may be possessed at the same time.</p>
+<p>As with Ava's other devices, Ava's accumulator can be used on both <a href="../wiki/Lanthus.html">Lanthus</a> in the <a href="../wiki/Castle_Wars.html">Castle Wars</a> lobby and <a href="../wiki/Nomad.html">Nomad</a> in the <a href="../wiki/Soul_Wars.html">Soul Wars</a> lobby to permanently activate the effect in the minigames.</p>
+<p>The Ava's accumulator can also be combined with the <a href="../wiki/Max_cape.html">max cape</a> to change its appearance by turning it into the <a href="../wiki/Accumulator_max_cape.html">accumulator max cape</a>.</p>
+<p>Lastly, the breakdown of the ammo recovery rate is as listed:</p>
+<ul>
+<li>Break on impact: 20%</li>
+<li>Drop onto floor: 8%</li>
+<li>Recovered automatically: 72%</li>
+</ul>
+<h2>Combat stats</h2>
+<h2>Metal attraction</h2>
+<p>Approximately every 3.5 minutes, Ava's accumulator will attract an assortment of steel items, provided that the player has moved at least three tiles since the last pickup.</p>
+<p>Players can commune with the accumulator to stop it from gathering junk by right-clicking "Commune" on the item while it is worn or in the inventory. The average GE value of these items is . The item will prioritise being equipped over going to the inventory if the attracted item can be equipped. The item will drop to the ground if there is no space in the equipment or inventory.</p>
+<p>DropsTableBottom</p>
+<h2>Creation</h2>
+<h2>Products</h2>
+<p>Ava's accumulator</p>
+<h2>Shop locations</h2>
+<p>Ava's accumulator</p>
+<h2>Cost saving benefits</h2>
+<p>The ammo retention of the accumulator results in ammunition being fired 3.57 times before it is lost, assuming it is not picked up from the ground. This means it is approximately three and half times cheaper than the price paid. Picking up ammo would make it equal to the <a href="../wiki/Avas_assembler.html">Ava's Assembler</a>'s 80% ammo retention rate, where each ammunition is fired 5 times before it is destroyed.</p>
+<p>The average number of fires (of 3.57) can be derived as follows. Let &lt;math&gt;p(n)&lt;/math&gt; be the probability to shoot a single arrow at least &lt;math&gt;n&lt;/math&gt; times:</p>
+<p>&lt;math&gt;p(n)=(0.72)^{n-1} &lt;/math&gt;</p>
+<p>Note that &lt;math&gt;p(1)=1&lt;/math&gt; because a single arrow can always be shot once; subsequent arrows are picked up with probability 0.72. Now let &lt;math&gt; P(n) &lt;/math&gt; be the probability of shooting an arrow exactly &lt;math&gt;n&lt;/math&gt; times. This is equal to the probability of shooting an arrow at least &lt;math&gt; n &lt;/math&gt; times and then failing the picking up the next shot</p>
+<p>&lt;math&gt;P(n) = p(n) \times (1-0.72) = (1-0.72) \times (0.72)^{n-1} &lt;/math&gt;.</p>
+<p>The expected number of arrows shot &lt;math&gt; N &lt;/math&gt; is given by the expectation value formula &lt;math&gt; E(N) = \sum_{n=1}^{\infty} nP(n) &lt;/math&gt;</p>
+<p>&lt;math&gt; E(N) = \sum_{n=1}^{\infty} n \times (1-0.72) \times (0.72)^{n-1} = \frac{1-0.72}{0.72} \sum_{n=1}^{\infty} n(0.72)^n = \frac{1-0.72}{0.72} \times \left( \frac{0.72}{(1-0.72)^2} \right) = 3.57&lt;/math&gt;.</p>
+<h2>Used in recommended equipment</h2>
+<p>Ava's accumulator</p>
+<h2>Comparison between other Ranged capes</h2>
+<p>Ranged cape comparison</p>
+<h2>Changes</h2>
+<p>Subject changes header</p>
+<p>Subject changes footer</p>
+<h2>Trivia</h2>
+<ul>
+<li>If your inventory is full when the accumulator picks up a random metal item, it will instead be dropped to the floor. The exception to this rule is if the item that is picked up can be equipped into an empty equipment slot.</li>
+</ul>
+<h2>References</h2>
+<p>Reflist</p>
+<p>Animal Magnetism Ranged armour Cape</p>
+<p>Category:Ranged armour</p>
+</article>
+<footer>
+  Content from the <a href="https://oldschool.runescape.wiki">Old School RuneScape Wiki</a>,
+  CC BY-NC-SA 3.0. <a href="../llms.txt">llms.txt</a>
+</footer>
+</main>
+</body>
+</html>

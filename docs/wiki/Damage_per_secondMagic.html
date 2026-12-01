@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Damage per second/Magic - OSRS wiki archive</title>
+<meta name="description" content="DPS calculator This article is about calculating magic damage output, not to be confused with the Equipment stat Magic Damage . gives a 15% boost to magic damage.]] Magic damage is">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">OSRS wiki archive</a>
+  <div class="sub">offline copy, text edition</div>
+</header>
+<main>
+<article>
+<h1>Damage per second/Magic</h1>
+<p>DPS calculator</p>
+<p>This article is about calculating magic damage output, not to be confused with the Equipment stat <a href="../wiki/Magic_damage.html">Magic Damage</a>. gives a 15% boost to magic damage.]] Magic damage is affected by the spell used, equipment, <a href="../wiki/Prayer.html">prayer</a>, <a href="../wiki/Temporary_skill_boost.html">skill boosts</a> and the <a href="../wiki/Monster.html">monster</a> being attacked.</p>
+<p>There are various methods by which players can increase their potential '<a href="../wiki/Magic.html">Magic</a> damage'. The effects of most equipped items can be seen in the <a href="../wiki/Equipment_Stats.html">stats window</a> (labelled as Magic: +x and Magic damage: +x%).</p>
+<h2>Calculating your magic damage output</h2>
+<h3>Step one: Calculate the maximum hit</h3>
+<p>Maximum hit is affected only by damage boosting equipment and the base max hit of the spell used.</p>
+<p>See <a href="../wiki/Maximum_magic_hit.html">maximum magic hit</a> for the information on calculating the maximum hit for a specific setup.</p>
+<h3>Step two: Calculate the effective level</h3>
+<p>Effective level is affected by your current level multiplied by prayers used and skill level boosts.</p>
+<p>'To calculate your effective level:'</p>
+<ol>
+<li>(Magic level + Magic level boost) * prayer bonus</li>
+<li>Round down to nearest integer</li>
+<li>Multiply by 1.45 if using Void Magic</li>
+<li>+2 if using Accurate on powered staves</li>
+<li>+9</li>
+<li>Round down to nearest integer</li>
+</ol>
+<p>'Magic Level boost:' Temporary skill boost :Temporary skill boost/Magic Note that temporarily increasing your Magic level only increases your accuracy, but not max hit, with the exception of <a href="../wiki/Magic_Dart.html">Magic Dart</a>, salamanders, <a href="../wiki/Trident_of_the_Seas.html">trident of the seas</a>/<a href="../wiki/Trident_of_the_Swamp.html">swamp</a> and <a href="../wiki/Sanguinesti_staff.html">sanguinesti staff</a>.</p>
+<p>'Prayer Multiplier:'</p>
+<table><tr><td><a href="../wiki/Mystic_Will.html">Mystic Will</a></td></tr><tr><td>1.05</td></tr><tr><td><a href="../wiki/Mystic_Lore.html">Mystic Lore</a></td></tr><tr><td>1.10</td></tr><tr><td><a href="../wiki/Mystic_Might.html">Mystic Might</a></td></tr><tr><td>1.15</td></tr><tr><td><a href="../wiki/Mystic_Vigour.html">Mystic Vigour</a></td></tr><tr><td>1.18</td></tr><tr><td><a href="../wiki/Augury.html">Augury</a></td></tr><tr><td>1.25</td></tr></table>
+<h3>Step three: Calculate the equipment bonus</h3>
+<p>Equipment bonus is equal to the Magic Attack stat in the Equipment stats window. Wearing magic gear will increase your equipment bonus.</p>
+<p>See here for a full list of all stat-boosting gear, or <a href="../wiki/ArmourMagic_armour.html">here</a> for a list magic armour.</p>
+<p>Add up the Magic Attack of each piece of equipment worn to find your equipment bonus.</p>
+<h3>Step four: Calculate the accuracy roll</h3>
+<p>'To calculate your accuracy roll:'</p>
+<ol>
+<li>Effective level * (Equipment bonus + 64)</li>
+<li>Multiply by 1.15 if wearing a slayer helm on task or killing undead monsters with an imbued salve amulet.</li>
+<li>Round down to nearest integer</li>
+</ol>
+<h3>Step five: Calculate the hit chance</h3>
+<p>&lt;math&gt;\text{Defence Roll} =(9+ \text{NPC magic level}) * (\text{NPC magic defence} + 64)&lt;/math&gt;</p>
+<p>'If Accuracy Roll &gt; Defence roll:'</p>
+<p>&lt;math&gt;\text{Hit Chance} =1-\frac{\text{Def roll} + 2}{2*(\text{Acc roll}+1)}&lt;/math&gt;</p>
+<p>'Else'</p>
+<p>&lt;math&gt;\text{Hit Chance} =\frac{\text{Acc roll}}{2*(\text{Def roll}+1)}&lt;/math&gt;</p>
+<h3>Step six: Calculate the magic damage output</h3>
+<p>&lt;math&gt;\text{Damage per hit} =\text{Hit Chance} * \Biggl(\frac{\text{Maximum hit}}{2} + \frac{1}{\text{Maximum hit} + 1}\Biggr)&lt;/math&gt;</p>
+<p>To calculate the Damage Per Second, divide the Damage Per hit by the attack speed of the spell in seconds.</p>
+<p>Spells from the Standard and Ancient spellbook have attack speed of 3 seconds, while tridents and staves that cast their own spells have an attack speed of 2.4</p>
+<p>If bursting/barraging, multiply the DPS by the amount of targets getting hit (Note that maximum amount of targets for every AOE spell is 9).</p>
+<h2>References</h2>
+<p>Reflist Category:Magic Category:Mechanics</p>
+<p>Combat Mechanics</p>
+</article>
+<footer>
+  Content from the <a href="https://oldschool.runescape.wiki">Old School RuneScape Wiki</a>,
+  CC BY-NC-SA 3.0. <a href="../llms.txt">llms.txt</a>
+</footer>
+</main>
+</body>
+</html>

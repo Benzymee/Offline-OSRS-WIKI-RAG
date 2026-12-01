@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Combat level - OSRS wiki archive</title>
+<meta name="description" content="A player's, monster 's, or non-player character 's 'combat level' indicates the difficulty in defeating them in combat . For some bosses and most monsters it is reflective of their">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">OSRS wiki archive</a>
+  <div class="sub">offline copy, text edition</div>
+</header>
+<main>
+<article>
+<h1>Combat level</h1>
+<p>A player's, <a href="../wiki/Monster.html">monster</a>'s, or <a href="../wiki/Non-player_character.html">non-player character</a>'s 'combat level' indicates the difficulty in defeating them in <a href="../wiki/Combat.html">combat</a>. For some bosses and most monsters it is reflective of their actual stats as well.</p>
+<p>Normally, aggressive non-player characters stop attacking you when you reach higher than double their combat level. There are exceptions, however - for example, almost any monsters, except for <a href="../wiki/Rat.html">Rats</a>, in the <a href="../wiki/Wilderness.html">Wilderness</a> will be aggressive no matter what your combat level is.</p>
+<p>By default, monsters with a higher combat level than a player cannot be attacked by using a left mouse click, requiring a right click to select the attack monster option. So, to be able to attack a <a href="../wiki/Blue_dragon.html">Blue dragon</a> with combat level 111 with a simple left click, a player would need a combat level of at least 111. However, this behaviour can be changed in the controls section of the <a href="../wiki/Settings.html">Settings</a> tab by changing the "NPC 'Attack' Options" setting.</p>
+<p>All new players start out at combat level 3, and the maximum level for players in <a href="../wiki/Old_School_RuneScape.html">Old School RuneScape</a> is level 126. Players will receive a combat level-up notification upon reaching a new combat level. This can be disabled in the <a href="../wiki/Settings.html">game settings</a>.</p>
+<h2>Combat level requirements</h2>
+<ul>
+<li>requires a combat level of , in addition to 12 hours of account play time</li>
+<li>novice boat requires</li>
+<li>requires</li>
+<li>minigame teleport requires</li>
+<li>intermediate boat requires</li>
+<li>requires</li>
+<li>veteran boat requires</li>
+</ul>
+<p>Slayer masters, by default, have a combat level requirement to get certain Slayer tasks from them, although this combat level requirement can be waived by showing them a <a href="../wiki/Slayer_cape.html">Slayer cape</a>. Players can get more difficult tasks by asking the Slayer master to ignore combat level, though this does not bypass the minimum combat requirement to get a task from that master.</p>
+<ul>
+<li><a href="../wiki/Mazchna.html">Mazchna</a>/<a href="../wiki/Achtryn.html">Achtryn</a> requires</li>
+<li><a href="../wiki/Vannaka.html">Vannaka</a> requires</li>
+<li><a href="../wiki/Chaeldar.html">Chaeldar</a> requires</li>
+<li><a href="../wiki/Konar_quo_Maten.html">Konar quo Maten</a> requires</li>
+<li><a href="../wiki/Nieve.html">Nieve</a>/<a href="../wiki/Steve.html">Steve</a> require</li>
+<li><a href="../wiki/Duradel.html">Duradel</a>/<a href="../wiki/Kuradal.html">Kuradal</a> require  (and )</li>
+<li><a href="../wiki/Mortimer.html">Mortimer</a> requires  and  (or )</li>
+</ul>
+<p>Some items also have a combat level requirement to equip:</p>
+<ul>
+<li>The <a href="../wiki/Black_mask.html">black mask</a> requires</li>
+</ul>
+<h2>Calculating combat level</h2>
+<h3>Simple steps to apply the formula</h3>
+<ol>
+<li>Take your <a href="../wiki/Prayer.html">Prayer</a> level and divide it by two and round down (for example, if your Prayer level is 43, dividing by two and rounding down gives you 21)</li>
+<li>Add this to your <a href="../wiki/Hitpoints.html">Hitpoints</a> and <a href="../wiki/Defence.html">Defence</a> levels and divide the result by 4. This is your base combat level. (For example, if your Hitpoints is 60, Defence is 70 and prayer is 43 you should end up with 37.75)</li>
+<li>Add your <a href="../wiki/Strength.html">Strength</a> and <a href="../wiki/Attack.html">Attack</a> levels together, if this total is at least 50% more than your highest level in <a href="../wiki/Magic.html">Magic</a> or <a href="../wiki/Ranged.html">Ranged</a> this value will determine your combat level</li>
+<li>If it is not, instead use the value of the highest level between your <a href="../wiki/Magic.html">Magic</a> and <a href="../wiki/Ranged.html">Ranged</a> skills multiplied by 1.5 (rounded down)</li>
+<li>Multiply the applicable value by 0.325 and add the result your base combat level for your total combat level.</li>
+</ol>
+<h3>Mathematics</h3>
+<p>&lt;math&gt;\begin{align} \text{Base} &amp;= \frac{1}{4} \times \left(\text{Defence} + \text{Hitpoints} + \left\lfloor \text{Prayer} \times \frac{1}{2} \right\rfloor \right) \\ \text{Melee} &amp;= \frac{13}{40} \times (\text{Attack} + \text{Strength}) \\ \text{Range} &amp;= \frac{13}{40} \times \left\lfloor \text{Ranged} \times \frac{3}{2} \right\rfloor \\ \text{Mage} &amp;= \frac{13}{40} \times \left\lfloor \text{Magic} \times \frac{3}{2} \right\rfloor \\ \text{Final} &amp;= \lfloor \text{Base} + \textrm{max}(\text{Melee}, \text{Range}, \text{Mage}) \rfloor \end{align}&lt;/math&gt;</p>
+<h4>Combined formulae</h4>
+<p>&lt;math&gt;\begin{align} \text{Melee Combat Level} &amp;= \left\lfloor \text{Base + Melee} \right\rfloor = \left\lfloor \frac{1}{4} \times \left(\text{Defence} + \text{Hitpoints} + \left\lfloor \text{Prayer} \times \frac{1}{2} \right\rfloor \right) + \frac{13}{40} \times (\text{Attack} + \text{Strength}) \right\rfloor\\ \text{Ranged Combat Level} &amp;= \left\lfloor \text{Base + Range}\right\rfloor = \left\lfloor \frac{1}{4} \times \left(\text{Defence} + \text{Hitpoints} + \left\lfloor \text{Prayer} \times \frac{1}{2} \right\rfloor \right) + \frac{13}{40} \times \left\lfloor \text{Ranged} \times \frac{3}{2} \right\rfloor \right\rfloor \\ \text{Magic Combat Level} &amp;= \left\lfloor \text{Base + Mage}\right\rfloor = \left\lfloor \frac{1}{4} \times \left(\text{Defence} + \text{Hitpoints} + \left\lfloor \text{Prayer} \times \frac{1}{2} \right\rfloor \right) + \frac{13}{40} \times \left\lfloor \text{Magic} \times \frac{3}{2} \right\rfloor \right\rfloor \end{align}&lt;/math&gt;</p>
+<p>Looked at another way, the formulae above effectively describe the following:</p>
+<p>All accounts automatically get:</p>
+<ul>
+<li>'+0.25' Combat level for every two levels in Prayer</li>
+<li>'+0.25' Combat level for every level in Hitpoints</li>
+<li>'+0.25' Combat level for every level in Defence</li>
+</ul>
+<p>Which is then combined with 'one' of the below options which is automatically whichever one results in the highest combat level</p>
+<ul>
+<li>'+0.325' Combat level for every level in Attack and Strength</li>
+<li>'+0.4875' Combat level for every level in Magic</li>
+<li>'+0.4875' Combat level for every level in Ranged</li>
+</ul>
+<p>'Notes'</p>
+<ul>
+<li>Melee-based combat level can be up to '126.'</li>
+<li>Once the average across your attack and strength is &gt;75 your combat level will always be melee based</li>
+<li>Ranged/Magic-based combat level can be up to '109.'</li>
+</ul>
+<h3>Wiki combat calculator</h3>
+<p>This calculator can be used to experiment how combat skills affect combat level.</p>
+<p>Calculator:Combat level</p>
+<h3>Colours</h3>
+<p>Combat levels that are different than your own display as a different colour. These colours range from ±10 of your combat level, from shades of green for levels that are slightly lower than the player's to red for levels slightly higher than the player's; 9 unique colours exist for this purpose.</p>
+<table><tr><th>Level</th></tr><tr><th>Colour</th></tr><tr><th>Hex Code</th></tr><tr><td>&lt;nowiki&gt;&amp;ge; 10&lt;/nowiki&gt;</td></tr><tr></tr><tr><td>#ff0000</td></tr><tr><td>&lt;nowiki&gt;+9&lt;/nowiki&gt;</td></tr><tr></tr><tr><td>#ff3000</td></tr><tr><td>&lt;nowiki&gt;+8&lt;/nowiki&gt;</td></tr><tr></tr><tr><td>&lt;nowiki&gt;+7&lt;/nowiki&gt;</td></tr><tr></tr><tr><td>&lt;nowiki&gt;+6&lt;/nowiki&gt;</td></tr><tr></tr><tr><td>#ff7000</td></tr><tr><td>&lt;nowiki&gt;+5&lt;/nowiki&gt;</td></tr><tr></tr><tr><td>&lt;nowiki&gt;+4&lt;/nowiki&gt;</td></tr><tr></tr><tr><td>&lt;nowiki&gt;+3&lt;/nowiki&gt;</td></tr><tr></tr><tr><td>#ffb000</td></tr><tr><td>&lt;nowiki&gt;+2&lt;/nowiki&gt;</td></tr><tr></tr><tr><td>&lt;nowiki&gt;+1&lt;/nowiki&gt;</td></tr><tr></tr><tr><td>&lt;nowiki&gt;&amp;plusmn;0&lt;/nowiki&gt;</td></tr><tr></tr><tr><td>#ffff00</td></tr><tr><td>&lt;nowiki&gt;-1&lt;/nowiki&gt;</td></tr><tr></tr><tr><td>#c0ff00</td></tr><tr><td>&lt;nowiki&gt;-2&lt;/nowiki&gt;</td></tr><tr></tr><tr><td>&lt;nowiki&gt;-3&lt;/nowiki&gt;</td></tr><tr></tr><tr><td>&lt;nowiki&gt;-4&lt;/nowiki&gt;</td></tr><tr></tr><tr><td>#80ff00</td></tr><tr><td>&lt;nowiki&gt;-5&lt;/nowiki&gt;</td></tr><tr></tr><tr><td>&lt;nowiki&gt;-6&lt;/nowiki&gt;</td></tr><tr></tr><tr><td>&lt;nowiki&gt;-7&lt;/nowiki&gt;</td></tr><tr></tr><tr><td>#40ff00</td></tr><tr><td>&lt;nowiki&gt;-8&lt;/nowiki&gt;</td></tr><tr></tr><tr><td>&lt;nowiki&gt;-9&lt;/nowiki&gt;</td></tr><tr></tr><tr><td>&lt;nowiki&gt;&amp;le; -10&lt;/nowiki&gt;</td></tr><tr></tr><tr><td>#00ff00</td></tr></table>
+<h2>Exceptions</h2>
+<p>Some monsters do not have a combat level despite being attackable; these include, but are not limited to:</p>
+<ul>
+<li>All <a href="../wiki/Reanimation_spells.html">reanimated</a> monsters</li>
+<li><a href="../wiki/Kolodion.html">Kolodion</a> (excluding his final form)</li>
+<li><a href="../wiki/Solus_Dellagar.html">Solus Dellagar</a></li>
+<li><a href="../wiki/Evil_Creature.html">Evil creature</a></li>
+<li>NPCs of <a href="../wiki/Chambers_of_Xeric.html">Chambers of Xeric</a> (with the exception of the <a href="../wiki/Great_Olm.html">Great Olm</a>)</li>
+</ul>
+<h2>Changes</h2>
+<p>Subject changes header</p>
+<p>Subject changes footer</p>
+<h2>Trivia</h2>
+<ul>
+<li>In <a href="../wiki/RuneScape_Classic.html">RuneScape Classic</a>, the maximum combat level is 123 due to an alternative combat level formula.</li>
+<li>In RuneScape, the maximum combat level was increased from 126 to 138 in 2008 with the release of the Summoning skill. It was then further increased to 152 in 2023 with the release of the Necromancy combat style. The maximum levels of Attack, Strength, Ranged and Magic were also later increased to  to match Necromancy's maximum level, however this had no impact on the maximum combat level due to how the formula is calculated.</li>
+</ul>
+<p>Combat Mechanics</p>
+<p>Category:Combat Category:Mechanics</p>
+</article>
+<footer>
+  Content from the <a href="https://oldschool.runescape.wiki">Old School RuneScape Wiki</a>,
+  CC BY-NC-SA 3.0. <a href="../llms.txt">llms.txt</a>
+</footer>
+</main>
+</body>
+</html>

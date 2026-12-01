@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RuneScript - OSRS wiki archive</title>
+<meta name="description" content="'RuneScript' is a scripting language that Jagex uses to create content for Old School RuneScape . The game engine is not written in RuneScript, but instead Java . RuneScript was de">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">OSRS wiki archive</a>
+  <div class="sub">offline copy, text edition</div>
+</header>
+<main>
+<article>
+<h1>RuneScript</h1>
+<p>'RuneScript' is a scripting language that <a href="../wiki/Jagex.html">Jagex</a> uses to create content for <a href="../wiki/Old_School_RuneScape.html">Old School RuneScape</a>. The game engine is not written in RuneScript, but instead <a href="../wiki/Java.html">Java</a>. RuneScript was developed by Jagex Ltd. to allow their other staff that do not know Java to add and edit content for the game. The game engine cannot read the RuneScript source files directly, they first need to be translated into a more computer-friendly form known as bytecode.</p>
+<p>The minor updates are usually for introducing a new map and adding new <a href="../wiki/Non-player_character.html">NPCs</a>, and for these updates, a RuneScript file is added into the program. The major updates are for the source code, which is usually for making large changes such as introducing new areas in RuneScape, new skills, or for bug fixes.</p>
+<h2>Syntax</h2>
+<p>The syntax of RuneScript is very simple and meant to be understandable by people who are not very familiar with programming.</p>
+<h3>Declarations</h3>
+<p>A script or a configuration can be declared using the brackets (example: [declaration_name])</p>
+<h3>Triggers</h3>
+<p>Triggers indicate when a script will be called by the game engine. To add a trigger to a script, it has to be appended at the start of the declaration name followed by a comma (example: [trigger,declaration_name]).</p>
+<p>Below is a list of the most common triggers:</p>
+<table><tr><td>+Common Triggers</td></tr><tr><th>Name</th></tr><tr><th>Description</th></tr><tr><td>clientscript</td></tr><tr><td>Can only be triggered by the client game engine or using "runclientscript" command.</td></tr><tr><td>proc</td></tr><tr><td>Can only be triggered manually using the "~" operator.</td></tr><tr><td>label</td></tr><tr><td>Can only be triggered manually using the "@" operator.</td></tr><tr><td>if_button[1..10]</td></tr><tr><td>Can be triggered when clicking on an interface button.</td></tr><tr><td>opheld[1..5]</td></tr><tr><td>Can be triggered when using an item option in inventory such as "Wear" or "Equip".</td></tr><tr><td>opheldu</td></tr><tr><td>Can be triggered when an item is used on another item.</td></tr><tr><td>opnpc[1..5]</td></tr><tr><td>Can be triggered when operating an NPC option such as "Talk-to".</td></tr><tr><td>apnpc[1..5]</td></tr><tr><td>Can be triggered when approaching an NPC after clicking one of its options.</td></tr><tr><td>opnpcu</td></tr><tr><td>Can be triggered when an item is used on an NPC.</td></tr><tr><td>oploc[1..5]</td></tr><tr><td>Can be triggered when using an object option such as "Cut".</td></tr><tr><td>aploc[1..5]</td></tr><tr><td>Can be triggered when approaching an object after clicking one of its options.</td></tr><tr><td>ai_queue3</td></tr><tr><td>Can be triggered when an NPC dies. Usually used for drop scripts.</td></tr></table>
+<h3>Variables</h3>
+<p>There are three kinds of variables in RuneScript:</p>
+<ul>
+<li>A constant which can be identified using the caret sign (example:  ^total_bank_slots), this can be accessed anywhere.</li>
+<li>A local variable which can be identified using the dollar sign (example: $pagecount), this can be accessed only from the current script.</li>
+<li>A player or NPC variable which can be identified using the modulo sign (example: %varname), this can be accessed anywhere from across scripts.</li>
+</ul>
+<h3>Definitions</h3>
+<p>RuneScript allows defining various elements using the def_* syntax:</p>
+<table><tr><td>+</td></tr><tr><th>Declaration</th></tr><tr><th>Description</th></tr><tr><th>Example</th></tr><tr><td>def_int</td></tr><tr><td>Defines an integer variable.</td></tr><tr><td>def_int $skill_exp = 9</td></tr><tr><td>def_obj</td></tr><tr><td>Defines an object variable, often used to reference in-game items.</td></tr><tr><td>[def_obj, abyssal_whip]</td></tr><tr><td>def_string</td></tr><tr><td>Defines a string variable.</td></tr><tr><td>def_string $hello = "Hello"</td></tr></table>
+<h3>Commands</h3>
+<p>Commands are subroutines that are defined in the game engine, which don't need any special operator to call them, for example &lt;code&gt;map_members&lt;/code&gt; is a command. Below is a list of the common commands that are used by the drop table scripts:</p>
+<table><tr><th>Special Commands</th></tr><tr><th>Syntax</th></tr><tr><th>Meaning</th></tr><tr><td>add(x,y)</td></tr><tr><td>Add both values (x and y) together (x + y)</td></tr><tr><td>sub(x,y)</td></tr><tr><td>Subtract both values (x and y) from each other (x - y)</td></tr><tr><td>gosub(x)</td><td>Execute the (x) subroutine then returning to the calling subroutine</td></tr><tr><td>jump(x)</td></tr><tr><td>Execute the (x) subroutine without returning to the calling subroutine</td></tr><tr><td>npc_coord</td><td>Return the current NPC coordinate</td></tr><tr><td>map_members</td><td>Return (1) if the current world is a member world</td></tr><tr><td>find_uid(id)</td><td>Return true if finds uid</td></tr><tr><td>npc_findhero</td></tr><tr><td>Return true if the killing player (hero) is found</td></tr><tr><td>obj_add(coord,item_name,quantity,ticks_before_despawning)</td></tr><tr><td>Spawn an item on the ground</td></tr><tr><td>npc_param(param)</td></tr><tr><td>Return a parameter value from the NPC definition (e.g: death_drop return the 100% drop for an npc)</td></tr></table>
+<h3>Subroutines</h3>
+<p>Subroutines are scripts that are defined in RuneScript, they can be called by either one of the four:</p>
+<ul>
+<li>a jump operator (@) (example: @bronze_arrowheads)</li>
+<li>a gosub operator ( ~) (example: ~arceuus_door_forbid)</li>
+<li>a jump keyword (example: jump(bronze_arrowheads))</li>
+<li>a gosub keyword (example: gosub(arceuus_door_forbid))</li>
+</ul>
+<p>Below is a list of the common subroutines that are used by the drop table scripts:</p>
+<table><tr><th>General Subroutines</th></tr><tr><th>Name</th></tr><tr><th>Meaning</th></tr><tr><td>npc_death</td><td>Handles the default NPC death procedure</td></tr><tr><td>ultrarare</td><td>Possibly the rare drop table subroutine</td></tr><tr><td>kill4jewel</td><td>Possibly the gem drop table subroutine</td></tr><tr><td>randomjewel</td></tr><tr><td>Return an item name</td></tr><tr><td>randomherb</td></tr><tr><td>Return an item name</td></tr><tr><td>loot_choosehero</td></tr><tr><td>Return UID of killing player</td></tr><tr><td>dagannoth_droptalisman</td></tr><tr><td>Returns an item name</td></tr><tr><td>trail_hardcluedrop(denominator,coord)</td></tr><tr><td>Checks and rolls a chance to drop a <a href="../wiki/Clue_scroll_(hard).html">Clue scroll (hard)</a> if appropriate</td></tr><tr><td>lootdrop_forbroadcast(item,coord,bool(?),broadcast_map_chunk,int,int)</td></tr><tr><td>Generate a drop broadcast at the same time as dropping loot (for boss monsters)</td></tr><tr><td>lootdrop(coord,item,quantity,ticks_before_despawning)</td></tr><tr><td>Generate an item dropped as loot</td></tr><tr><td>lootdrop_deathdrop(coord,item)</td></tr><tr><td>Generates a 100% drop from a monster</td></tr><tr><td>trail_gethardclue</td></tr><tr><td>If player can get a <a href="../wiki/Clue_scroll_(hard).html">Clue scroll (hard)</a>, ?sets %namedobj to Clue scroll (hard), or else sets %namedobj to null</td></tr><tr><td>trail_checkmediumdrop</td></tr><tr><td>Checks if a medium clue requires the player to kill an NPC and obtain a medium clue key from that NPC.</td></tr></table>
+<h3>Arrays</h3>
+<p>Currently, RuneScript has a known limitation where arrays do not persist properly through nested subroutine calls. Specifically:</p>
+<ul>
+<li>If [proc,a] calls [proc,b], which in turn calls [proc,c], and [proc,c] defines an array, then any caller of [proc,a] (e.g. ~a) will lose all their arrays at that point and any new arrays need to have their IDs start from 0 again.</li>
+<li>This means arrays are not properly scoped within the execution stack, potentially causing unexpected behaviour when working with deeply nested procedures.</li>
+</ul>
+<p>File:Abyssal demon RuneScript code.png|Example of RuneScript code</p>
+<p>clear</p>
+<h2>References</h2>
+<p>reflist Mechanics Category:Mechanics</p>
+</article>
+<footer>
+  Content from the <a href="https://oldschool.runescape.wiki">Old School RuneScape Wiki</a>,
+  CC BY-NC-SA 3.0. <a href="../llms.txt">llms.txt</a>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moonlight potion - OSRS wiki archive</title>
+<meta name="description" content="A 'moonlight potion' is a potion created by adding moonlight grub paste to a vial of water . A dose of the moonlight potion provides a temporary skill boost to Attack , Strength , ">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">OSRS wiki archive</a>
+  <div class="sub">offline copy, text edition</div>
+</header>
+<main>
+<article>
+<h1>Moonlight potion</h1>
+<p>A 'moonlight potion' is a potion created by adding <a href="../wiki/Moonlight_grub_paste.html">moonlight grub paste</a> to a <a href="../wiki/Vial_of_water.html">vial of water</a>. A dose of the moonlight potion provides a <a href="../wiki/Temporary_skill_boost.html">temporary skill boost</a> to <a href="../wiki/Attack.html">Attack</a>, <a href="../wiki/Strength.html">Strength</a>, <a href="../wiki/Defence.html">Defence</a>, as well as restoring <a href="../wiki/Prayer_points.html">prayer points</a>; the values of the boost vary depending on the player's <a href="../wiki/Herblore.html">Herblore</a> level.</p>
+<p>The potion can have 2-4 doses on creation, with chances of each varying depending on the player's <a href="../wiki/Herblore.html">Herblore</a> level.</p>
+<p>The potion cannot be taken out of <a href="../wiki/Neypotzli.html">Neypotzli</a>. Doing so will revert the potion into a vial of water and the player will receive following message:</p>
+<p>Unlike prayer potions, moonlights potions do 'not' benefit from the effects of the <a href="../wiki/Holy_wrench.html">Holy wrench</a>.</p>
+<h2>Creation</h2>
+<h2>Effects</h2>
+<h3>Calculator</h3>
+<p>Calculator:Moonlight potion</p>
+<h3>Formulas</h3>
+<p>The moonlight potion calculates its boosts based on the player's base <a href="../wiki/Prayer.html">Prayer</a>, <a href="../wiki/Attack.html">Attack</a>, <a href="../wiki/Defence.html">Defence</a>, and <a href="../wiki/Strength.html">Strength</a> levels, as well as the player's current <a href="../wiki/Herblore.html">Herblore</a> level when the potion is drunk.</p>
+<p>For prayer points, the game calculates two formulas, one based on the player's Prayer level: &lt;math&gt;\lfloor PrayerLevel \times 0.25 \rfloor + 7&lt;/math&gt;, and another based on the player's Herblore level: &lt;math&gt;\lfloor HerbloreLevel \times 0.3 \rfloor + 7&lt;/math&gt; and takes the greater result as the amount of prayer points to restore. If the player's current Herblore level is less than 38 when the potion is drunk, it will not restore any prayer points.</p>
+<table><tr><th>Prayer points formula (whichever is higher)</th></tr><tr><td>&lt;math&gt;\lfloor PrayerLevel \times \frac{1}{4} \rfloor + 7&lt;/math&gt;</td></tr><tr><td>&lt;math&gt;\lfloor HerbloreLevel \times \frac{3}{10} \rfloor + 7&lt;/math&gt;</td></tr></table>
+<p>For the Attack boost, if the player has less than 45 Herblore the moonlight potion behaves like an <a href="../wiki/Attack_potion.html">attack potion</a>, and if the player has 45 Herblore or greater it behaves like a super attack potion.</p>
+<table><tr><th>Herblore level</th><th>Attack boost formula</th></tr><tr><td>&lt;math&gt;\lfloor AttackLevel \times \frac{1}{10} \rfloor + 3&lt;/math&gt;</td></tr><tr><td>&lt;math&gt;\lfloor AttackLevel \times \frac{15}{100} \rfloor + 5&lt;/math&gt;</td></tr></table>
+<p>For the Strength boost, if the player has less than 55 Herblore the moonlight potion behaves like a <a href="../wiki/Strength_potion.html">strength potion</a>, and if the player has 55 Herblore or greater it behaves like a super strength potion.</p>
+<table><tr><th>Herblore level</th><th>Strength boost formula</th></tr><tr><td>&lt;math&gt;\lfloor StrengthLevel \times \frac{1}{10} \rfloor + 3&lt;/math&gt;</td></tr><tr><td>&lt;math&gt;\lfloor StrengthLevel \times \frac{15}{100} \rfloor + 5&lt;/math&gt;</td></tr></table>
+<p>For the Defence boost, if the player has less than 66 Herblore the moonlight potion behaves like a <a href="../wiki/Defence_potion.html">defence potion</a>, and if the player has between 66 and 69 Herblore it behaves like a super defence potion.</p>
+<p>However if the player has 70 or higher Herblore, the defence boost is even stronger than a super defence potion. Similar to other <a href="../wiki/Divine_potion.html">divine potion</a> boosts, the entirety of this defence boost will disappear after the standard 5-minute timer, but WILL ALSO drain periodically as is consistent with other non-divine stat boosts until the 5-minute duration expires. (Note: attack and strength boosted in this way will NOT disappear entirely when the defence boost from the moonlight potion expires)</p>
+<table><tr><th>Herblore level</th><th>Defence boost formula</th></tr><tr><td>&lt;math&gt;\lfloor DefenceLevel \times \frac{1}{10} \rfloor + 3&lt;/math&gt;</td></tr><tr><td>&lt;math&gt;\lfloor DefenceLevel \times \frac{15}{100} \rfloor + 5&lt;/math&gt;</td></tr><tr><td>&lt;math&gt;\lfloor DefenceLevel \times \frac{2}{10} \rfloor + 7&lt;/math&gt;</td></tr></table>
+<h2>Changes</h2>
+<p>Subject changes header</p>
+<p>Subject changes footer</p>
+<p>Neypotzli Category:Attack boosting items Category:Defence boosting items Category:Strength boosting items</p>
+</article>
+<footer>
+  Content from the <a href="https://oldschool.runescape.wiki">Old School RuneScape Wiki</a>,
+  CC BY-NC-SA 3.0. <a href="../llms.txt">llms.txt</a>
+</footer>
+</main>
+</body>
+</html>

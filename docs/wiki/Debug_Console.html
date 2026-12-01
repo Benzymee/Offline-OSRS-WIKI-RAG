@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debug Console - OSRS wiki archive</title>
+<meta name="description" content="The 'Debug Console' is a tool exclusive to the Official Client and, formerly, the iOS closed beta client . It has a set of commands that may prove useful for debugging technical is">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">OSRS wiki archive</a>
+  <div class="sub">offline copy, text edition</div>
+</header>
+<main>
+<article>
+<h1>Debug Console</h1>
+<p>The 'Debug Console' is a tool exclusive to the <a href="../wiki/Official_Client.html">Official Client</a> and, formerly, the <a href="../wiki/Old_School_RuneScape_Mobile.html">iOS closed beta client</a>. It has a set of commands that may prove useful for debugging technical issues on the client or setting several preferences. A list of commands can be viewed by typing &lt;kbd&gt;?&lt;/kbd&gt; in the console.</p>
+<p>To open the console on desktop, hold down Alt and then press ` (grave accent). The console could be opened on the iOS beta client by swiping down 4 fingers.</p>
+<h2>Commands</h2>
+<table><tr><th>Command</th></tr><tr><th>Result</th></tr><tr><td>&lt;kbd&gt;?&lt;/kbd&gt;</td></tr><tr><td>Lists the commands.</td></tr><tr><td>&lt;kbd&gt;buildinfo [copy/print]&lt;/kbd&gt;</td></tr><tr><td>Toggles client build info display. &lt;kbd&gt;buildinfo copy&lt;/kbd&gt; results in the info being copied to the clipboard, with &lt;kbd&gt;buildinfo print&lt;/kbd&gt; instead printing it into the debug console.</td></tr><tr><td>&lt;kbd&gt;chattimestamp&lt;/kbd&gt;</td></tr><tr><td>Toggles the chat timestamps function within the <a href="../wiki/Settings.html">Settings</a>.</td></tr><tr><td>&lt;kbd&gt;cls&lt;/kbd&gt;</td></tr><tr><td>Clears the console screen.</td></tr><tr><td>&lt;kbd&gt;consolebounds [&lt;x&gt; &lt;y&gt; &lt;width&gt; &lt;height&gt;]&lt;/kbd&gt;</td></tr><tr><td>Sets the boundaries for the debug console to the parameters specified. Defaults to a size of 500x200 pixels.</td></tr><tr><td>&lt;kbd&gt;displayfps&lt;/kbd&gt;</td></tr><tr><td>Shows the client's current frames per second and memory usage (KB).</td></tr><tr><td>&lt;kbd&gt;mouseovertext&lt;/kbd&gt;</td></tr><tr><td>Toggles the "Show mouseover text" functionality within the Settings.</td></tr><tr><td>&lt;kbd&gt;prefs &lt;name&gt; &lt;value&gt;&lt;/kbd&gt;</td></tr><tr><td>Sets player specific preferences. &lt;kbd&gt;prefs -List&lt;/kbd&gt; shows a list of preferences available.</td></tr><tr><td>&lt;kbd&gt;redrawminimap&lt;/kbd&gt;</td></tr><tr><td>Forces the <a href="../wiki/Minimap.html">minimap</a> to be rerendered.</td></tr><tr><td>&lt;kbd&gt;reloadhighlights&lt;/kbd&gt;</td></tr><tr><td>Usage unknown.</td></tr><tr><td>&lt;kbd&gt;renderself&lt;/kbd&gt;</td></tr><tr><td>Toggles the player's character model visibility to themselves.</td></tr><tr><td>&lt;kbd&gt;setwindowsize &lt;width&gt; &lt;height&gt;&lt;/kbd&gt;</td></tr><tr><td>Sets the size of the client's window.</td></tr><tr><td>&lt;kbd&gt;setwindowtopmost&lt;/kbd&gt;</td></tr><tr><td>Toggles whether the client will always be on top of other windows/applications.</td></tr><tr><td>&lt;kbd&gt;toggleantidrag&lt;/kbd&gt;</td></tr><tr><td>Toggles whether items in the <a href="../wiki/Inventory.html">inventory</a> can only be moved when holding down the Shift key.</td></tr><tr><td>&lt;kbd&gt;toggleroof&lt;/kbd&gt;</td></tr><tr><td>Toggles whether roofs are selectively or always hidden.</td></tr><tr><td>&lt;kbd&gt;uiquality&lt;/kbd&gt;</td></tr><tr><td>Changes the quality of the UI. Can choose between 0 (Nearest-Neighbour), 1 (Linear), and 2 (Bicubic).</td></tr></table>
+<h2>Preferences</h2>
+<p>Preferences can be changed by typing &lt;kbd&gt;prefs &lt;name&gt; &lt;value&gt;&lt;/kbd&gt; into the console.</p>
+<table><tr><th>Preference</th></tr><tr><th>Result</th></tr><tr><td>&lt;kbd&gt;AmbientVolume&lt;/kbd&gt;</td></tr><tr><td>Changes the area sound volume. Can choose from 0 to 127.</td></tr><tr><td>&lt;kbd&gt;Brightness&lt;/kbd&gt;</td></tr><tr><td>Changes the brightness. Can choose from 0 to 100.</td></tr><tr><td>&lt;kbd&gt;ChatTimeStampMode&lt;/kbd&gt;</td></tr><tr><td>Toggles whether timestamps are shown in the chatbox. Can choose between 0 (off) and 1 (server).</td></tr><tr><td>&lt;kbd&gt;DisplayBuildInfo&lt;/kbd&gt;</td></tr><tr><td>Toggles client build info display shown above.</td></tr><tr><td>&lt;kbd&gt;DisplayFps&lt;/kbd&gt;</td></tr><tr><td>Shows the client's current frames per second and memory usage (KB). Can choose between 0 (off) and 1 (on).</td></tr><tr><td>&lt;kbd&gt;DrawDistance&lt;/kbd&gt;</td></tr><tr><td>Changes the draw distance. Can choose from 25 to 90.</td></tr><tr><td>&lt;kbd&gt;FpsLimit&lt;/kbd&gt;</td></tr><tr><td>Changes the frames per second limit.</td></tr><tr><td>&lt;kbd&gt;Fullscreen&lt;/kbd&gt;</td></tr><tr><td>Sets the game window to take up the entirity of screen monitor in a borderless, non-resizeable window. Can choose between 0 (off) and 1 (on).</td></tr><tr><td>&lt;kbd&gt;HideUserName&lt;/kbd&gt;</td></tr><tr><td>Usage unknown.</td></tr><tr><td>&lt;kbd&gt;MidiVolume&lt;/kbd&gt;</td></tr><tr><td>Changes the music volume. Can choose from 0 to 255.</td></tr><tr><td>&lt;kbd&gt;MuteTitleScreen&lt;/kbd&gt;</td></tr><tr><td>Mutes the login screen music. Can choose between 0 (off) and 1 (on).</td></tr><tr><td>&lt;kbd&gt;RemoveRoof&lt;/kbd&gt;</td></tr><tr><td>Toggles whether roofs are selectively or always hidden. Can choose between 0 (off) and 1 (on).</td></tr><tr><td>&lt;kbd&gt;ScreenshotPath&lt;/kbd&gt;</td></tr><tr><td>Changes the screenshot path.</td></tr><tr><td>&lt;kbd&gt;UIQuality&lt;/kbd&gt;</td></tr><tr><td>Changes the quality of the UI. Can choose between 0 (Nearest-Neighbour), 1 (Linear), and 2 (Bicubic).</td></tr><tr><td>&lt;kbd&gt;WaveVolume&lt;/kbd&gt;</td></tr><tr><td>Changes the sound effect volume. Can choose from 0 to 127.</td></tr><tr><td>&lt;kbd&gt;WindowHeight&lt;/kbd&gt;</td></tr><tr><td>Changes the height of the client.</td></tr><tr><td>&lt;kbd&gt;WindowMode&lt;/kbd&gt;</td></tr><tr><td>Changes the client layout. Can choose between 1 (fixed) and 2 (resizable).</td></tr><tr><td>&lt;kbd&gt;WindowTopmost&lt;/kbd&gt;</td></tr><tr><td>Changes whether the client is always on top. Can choose between 0 (off) and 1 (on).</td></tr><tr><td>&lt;kbd&gt;WindowWidth&lt;/kbd&gt;</td></tr><tr><td>Changes the width of the client.</td></tr></table>
+<h2>Trivia</h2>
+<ul>
+<li>As with RuneScape's Developer console counterpart, the console has snowflakes in its interface for the duration of the season of winter. The snow continues to pile up on the background until the interface is completely filled. Closing the interface or resizing the console window will reset or clear the snow inside the interface.</li>
+</ul>
+<p>Interface</p>
+</article>
+<footer>
+  Content from the <a href="https://oldschool.runescape.wiki">Old School RuneScape Wiki</a>,
+  CC BY-NC-SA 3.0. <a href="../llms.txt">llms.txt</a>
+</footer>
+</main>
+</body>
+</html>

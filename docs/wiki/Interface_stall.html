@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interface stall - OSRS wiki archive</title>
+<meta name="description" content="stub An 'interface stall' is a method by which players are able to manipulate certain game logic to delay timers or stack script events. It is done by opening or interacting with a">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">OSRS wiki archive</a>
+  <div class="sub">offline copy, text edition</div>
+</header>
+<main>
+<article>
+<h1>Interface stall</h1>
+<p>stub An 'interface stall' is a method by which players are able to manipulate certain game logic to delay timers or stack script events. It is done by opening or interacting with an <a href="../wiki/Interface.html">interface</a> during certain windows of time or on a specific <a href="../wiki/Game_tick.html">game tick</a>. While interface stalling is well known for some use cases, its usage elsewhere should be met with caution as it may fall under <a href="../wiki/Code_of_Conduct.html">bug abuse</a>.</p>
+<p>Common interfaces used for interface stalling include:</p>
+<p>House Options interface.png|The House Options interface. Bank interface.png|The Bank interface.</p>
+<h2>Uses</h2>
+<h3>Delaying status effects</h3>
+<p><a href="../wiki/Status_effect.html">Status effect</a>s such as <a href="../wiki/Poison.html">poison</a> or <a href="../wiki/Venom.html">venom</a> will damage the player every X ticks. If a player has an interface open while they are poisoned or envenomed, the timers will stall, preventing the player from taking any further damage during that time. Once the interface closes, the poison or venom will immediately damage the player and reset their timers. This can be useful in situations where the player may need time to figure things out or search their bank for any foods (which can be consumed directly from the bank interface) or antidotes before the status effect kills them.</p>
+<h2>See also</h2>
+<ul>
+<li><a href="../wiki/Animation_stall.html">Animation stall</a></li>
+</ul>
+</article>
+<footer>
+  Content from the <a href="https://oldschool.runescape.wiki">Old School RuneScape Wiki</a>,
+  CC BY-NC-SA 3.0. <a href="../llms.txt">llms.txt</a>
+</footer>
+</main>
+</body>
+</html>

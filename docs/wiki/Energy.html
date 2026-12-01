@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Energy - OSRS wiki archive</title>
+<meta name="description" content="'Energy' (sometimes called 'run energy', 'running energy', or 'stamina') allows players to run rather than walk. Players move one tile per game tick while walking, but move two til">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">OSRS wiki archive</a>
+  <div class="sub">offline copy, text edition</div>
+</header>
+<main>
+<article>
+<h1>Energy</h1>
+<p>'Energy' (sometimes called 'run energy', 'running energy', or 'stamina') allows players to run rather than walk. Players move one tile per <a href="../wiki/Game_tick.html">game tick</a> while walking, but move two tiles per game tick while running, making running twice as fast as walking. Run energy depletes while running, and turning on Run is only possible while a player has 1% energy or more.</p>
+<p>Each player has at fewest 0 units of energy and up to 10,000 units of energy, displayed as a percentage in-game rounded down. For instance, the game shows 100% when a player has the full 10,000 units of energy and 0% when a player has fewer than 100 units of energy. The energy percentage is displayed in the game's <a href="../wiki/Settings.html">Settings</a> screen and by the <a href="../wiki/Minimap.html">Minimap</a> if the Data orb option is enabled. Players can toggle this option to continuously run, or they can run to one particular destination by holding down the Control key when they click to move, if run energy is toggled to walk. Conversely, players can walk to one particular tile using the Control key while Run is enabled (see <a href="../wiki/Game_controls.html">Game controls</a>).</p>
+<h2>Using energy</h2>
+<p>Energy starts at 100% by default, but decreases as the player runs around. When a player's energy reaches 0%, their "run" option is automatically switched off. Moving to an adjacent tile through walking will not drain energy, even if Run is turned on.</p>
+<p>The rate at which energy depletes increases with the <a href="../wiki/Weight.html">weight</a> of the <a href="../wiki/Items.html">items</a> the player is carrying (i.e. items in the <a href="../wiki/Inventory.html">inventory</a> and any items they have equipped) and decreases with higher <a href="../wiki/Agility.html">Agility</a> levels. Players with negative weight (which is possible with <a href="../wiki/Weight-reducing_clothing.html">weight-reducing clothing</a>) will have their energy deplete at the same rate as players with zero weight. Similarly, players with weight greater than 64kg (whether 64.1kg or as much as 1024.2kg) will have their energy deplete at the same rate as players with 64kg.</p>
+<p>The formula for run energy units (where 10,000 units equals 100% run energy) lost per <a href="../wiki/Game_tick.html">game tick</a> is :&lt;math&gt; UnitsLost = \left\lfloor 60 + \frac{67 \,\times\, \text{clamp}_{[0,64]}(\text{weight})}{64} \right\rfloor \times (1 - \frac{\text{agility}}{300})&lt;/math&gt; where the &lt;math display="inline"&gt;\text{clamp}_{[0,64]}&lt;/math&gt; function restricts the weight to be between 0kg and 64kg.</p>
+<p>Therefore, at a weight of 0kg it will always take between 170 ticks, or 102 seconds, (at level 1 Agility) and 250 ticks, or 150 seconds, (at level 99 Agility) for run energy to be fully depleted from 100%.</p>
+<p>Run energy lost per tick can be modified beyond weight and Agility level: having a <a href="../wiki/Stamina_potion.html">stamina potion</a> effect active or equipping a <a href="../wiki/Ring_of_endurance.html">Ring of endurance</a> with at least 500 charges. With the stamina potion effect, a player's run energy depletion rate is reduced to &lt;math display="inline"&gt;\lfloor 0.3 * UnitsLost \rfloor&lt;/math&gt;. With a charged ring of endurance equipped, a player's run energy depletion rate is reduced to &lt;math display="inline"&gt;\lfloor 0.85 * UnitsLost \rfloor&lt;/math&gt;.</p>
+<p>Furthermore, on the tick that a player's available energy hits 0 while running, their energy will only deplete by their current energy. For instance, if a player has 1 energy unit and attempts to run, they will run and only have their energy deplete by 1 to 0.</p>
+<h3>Other activities</h3>
+<p>Besides running, there are some other activities that use energy or can otherwise lower a player's energy in large chunks.</p>
+<ul>
+<li>The <a href="../wiki/Pedals.html">pedals</a> at <a href="../wiki/Blast_Furnace.html">Blast Furnace</a> require energy to turn, consuming 0.5% energy per tick to operate.</li>
+<li>Pumping the <a href="../wiki/Steam_Pump.html">Steam Pump</a> in <a href="../wiki/Trouble_Brewing.html">Trouble Brewing</a> requires 50% energy, and drains 10% energy each pump.</li>
+<li>Throwing the shot put at the <a href="../wiki/Warriors_Guild.html">Warriors' Guild</a> uses energy, and how far the player throws the shot depends on their energy before doing so.</li>
+<li>The <a href="../wiki/Chill.html">chill</a> effect will reduce the player's run energy to zero.</li>
+</ul>
+<h2>Recovering energy</h2>
+<p>Energy gradually recovers up to a maximum of 100% or 10,000 energy nearly any time that the player is not running (i.e. walking or standing still). Run energy tends to not recover when the player is doing something else. For example, run energy will not regenerate while the player is running, crossing an agility obstacle, or flying on a <a href="../wiki/Magic_carpet.html">Magic carpet</a>. Run energy also will not regenerate while the player is logged out.</p>
+<p>The rate at which energy recovers generally increases with the player's <a href="../wiki/Agility.html">Agility</a> level. Notice that the energy recovery rate 'does not' increase with each and every individual level increase. For instance, at level 9 Agility, a player's energy will not recover faster than if they had level 1 agility. Therefore if a player intends to pause Agility training on their account indefinitely, it is optimal to train their Agility level to some multiple of 10 (e.g., pausing Agility training at level 20, 30, 40, 50, etc.).</p>
+<p>The amount of energy regenerated per <a href="../wiki/Game_tick.html">game tick</a> by default is :&lt;math&gt;R(\text{agility}) = \left\lfloor \frac{\text{agility}}{10} \right\rfloor + 15,&lt;/math&gt; where &lt;math&gt;\text{agility}&lt;/math&gt; is the player's agility level.</p>
+<p>Run energy regenerated per tick can be modified by only one effect beyond agility level. With the full graceful set equipped, the energy regenerated per tick is modified to &lt;math&gt;\lfloor 1.3 R(a) \rfloor&lt;/math&gt;. Without the full set equipped, the amount of run energy regenerated is modified according to the information in the graceful page.</p>
+<p>/Recovery table</p>
+<h2>Full energy restore</h2>
+<p>Certain activities or actions will fully restore a player's energy and other attributes, these include:</p>
+<ul>
+<li><a href="../wiki/Death.html">Death</a></li>
+<li>Completing a <a href="../wiki/Quests.html">quest</a></li>
+<li>Drinking from a <a href="../wiki/Revitalisation_pool.html">revitalisation pool</a> (or better) in a <a href="../wiki/Player-owned_house.html">POH</a>.</li>
+<li>Drinking from a <a href="../wiki/Pool_of_Refreshment.html">Pool of Refreshment</a> in the <a href="../wiki/Ferox_Enclave.html">Ferox Enclave</a>.</li>
+<li>Exiting a duel in the <a href="../wiki/Emirs_Arena.html">Emir's Arena</a>.</li>
+<li>Entering and leaving the free-for-all <a href="../wiki/Clan_Wars.html">Clan Wars</a> portal.</li>
+<li>Entering and leaving the <a href="../wiki/Chambers_of_Xeric.html">Chambers of Xeric</a>.</li>
+<li>Entering and leaving the <a href="../wiki/Theatre_of_Blood.html">Theatre of Blood</a>.</li>
+<li>Entering and leaving the <a href="../wiki/Tombs_of_Amascut.html">Tombs of Amascut</a>.</li>
+<li>Activating the <a href="../wiki/Magical_Obelisk.html">Magical Obelisk</a> inside of <a href="../wiki/Hallowed_Sepulchre.html">Hallowed Sepulchre</a> while wearing a Saradomin affiliated item and not wearing items affiliated with other gods.</li>
+<li>Accepting a cup of tea after completing a <a href="../wiki/Mahogany_Homes.html">Mahogany Homes</a> contract.</li>
+<li>Praying at the <a href="../wiki/Elidinis_Statuette.html">Elidinis Statuette</a> in <a href="../wiki/Nardah.html">Nardah</a> after completing <a href="../wiki/Spirits_of_the_Elid.html">Spirits of the Elid</a>.</li>
+<li>Inspecting a <a href="../wiki/Strange_shrine_(The_Stranglewood).html">strange shrine</a> around <a href="../wiki/The_Stranglewood.html">The Stranglewood</a>.</li>
+<li>Drinking from a <a href="../wiki/Strange_Pool.html">strange pool</a> around <a href="../wiki/Lassar_Undercity.html">Lassar Undercity</a>.</li>
+<li>Drinking a cup of tea from a <a href="../wiki/Cooking_stove.html">cooking stove</a> around <a href="../wiki/Neypotzli.html">Neypotzli</a> dungeon.</li>
+<li>Interacting with the green <a href="../wiki/Brazier_(Ancient_Guthixian_Temple).html">brazier</a> in the <a href="../wiki/Ancient_Guthixian_Temple.html">Ancient Guthixian Temple</a> during <a href="../wiki/While_Guthix_Sleeps.html">While Guthix Sleeps</a>, which also applies the effect of a <a href="../wiki/Stamina_potion.html">stamina potion</a>.</li>
+<li>Tagging the dispenser at the <a href="../wiki/Wilderness_Agility_Course.html">Wilderness Agility Course</a>.</li>
+</ul>
+<h2>Energy-restoring action</h2>
+<p>Energy can be recovered instantly in a number of ways:</p>
+<h3>Untradeable items</h3>
+<table><tr><th>Item</th></tr><tr><th>Energy %</th></tr><tr><th>Notes</th></tr><tr><th>Members</th></tr><tr><td>Nettle tea</td></tr><tr><td>5%</td></tr><tr><td>Only restores energy if the player is missing <a href="../wiki/Hitpoints.html">Hitpoints</a>.</td></tr><tr><td>yes</td></tr><tr><td>Nettle tea (milky)</td></tr><tr><td>Cup of tea (nettle)</td></tr><tr><td>Cup of tea (milky nettle)</td></tr><tr></tr><tr><td><a href="../wiki/Sunlight_Moth.html">Sunlight Moth</a></td></tr><tr><td>5%</td></tr><tr><td>Requires level 65 Hunter and an insect net or level 75 Hunter barehanded.</td></tr><tr><td>yes</td></tr><tr><td>White tree fruit</td></tr><tr><td>5–10%</td></tr><tr><td>Picked in the Varrock palace gardens.</td></tr><tr><td>yes</td></tr><tr><td>Winter sq'irkjuice</td></tr><tr><td>5%</td></tr><tr><td>Made from <a href="../wiki/Winter_sqirk.html">Winter sq'irk</a>s, found within the <a href="../wiki/Sorceresss_Garden.html">Sorceress's Garden</a> minigame.</td></tr><tr><td>yes</td></tr><tr><td>Damiana tea</td></tr><tr><td>6%</td></tr><tr><td>Only restores energy if the player is missing <a href="../wiki/Hitpoints.html">Hitpoints</a>.</td></tr><tr><td>yes</td></tr><tr><td>Damiana tea (milky)</td></tr><tr><td>Cup of tea (damiana)</td></tr><tr><td>Cup of tea (milky damiana)</td></tr><tr><td>Spring sq'irkjuice</td></tr><tr><td>10%</td></tr><tr><td>Made from <a href="../wiki/Spring_sqirk.html">Spring sq'irk</a>s, found within the <a href="../wiki/Sorceresss_Garden.html">Sorceress's Garden</a> minigame.</td></tr><tr><td>yes</td></tr><tr><td>Autumn sq'irkjuice</td></tr><tr><td>15%</td></tr><tr><td>Made from <a href="../wiki/Autumn_sqirk.html">Autumn sq'irk</a>s, found within the <a href="../wiki/Sorceresss_Garden.html">Sorceress's Garden</a> minigame.</td></tr><tr><td>yes</td></tr><tr><td>Summer sq'irkjuice</td></tr><tr><td>20%</td></tr><tr><td>Made from <a href="../wiki/Summer_sqirk.html">Summer sq'irk</a>s, found within the <a href="../wiki/Sorceresss_Garden.html">Sorceress's Garden</a> minigame.</td></tr><tr><td>yes</td></tr><tr></tr><tr><td>20%</td></tr><tr><td>Can only be used within the <a href="../wiki/Theatre_of_Blood.html">Theatre of Blood</a> <a href="../wiki/Theatre_of_BloodEntry_Mode.html">entry mode</a> raid.</td></tr><tr><td>yes</td></tr><tr><td>Smelling salts</td></tr><tr><td>25%</td></tr><tr><td>Can only be used and traded within the <a href="../wiki/Tombs_of_Amascut.html">Tombs of Amascut</a> raid.</td></tr><tr><td>yes</td></tr><tr><td>Bandages</td></tr><tr><td>30%</td></tr><tr><td>Can only be used within the <a href="../wiki/Castle_Wars.html">Castle Wars</a> minigame.</td></tr><tr><td>noyes</td></tr><tr><td>Explorer's ring 1</td></tr><tr><td>50%</td></tr><tr><td>Can be used up to two times daily.</td></tr><tr><td>yes</td></tr><tr><td>Explorer's ring 2</td></tr><tr><td>50%</td></tr><tr><td>Can be used up to three times daily.</td></tr><tr><td>yes</td></tr><tr><td>Explorer's ring 3</td></tr><tr><td>50%</td></tr><tr><td>Can be used up to four times daily.</td></tr><tr><td>yes</td></tr><tr><td>Explorer's ring 4</td></tr><tr><td>100%</td></tr><tr><td>Can be used up to three times daily.</td></tr><tr><td>yes</td></tr><tr></tr><tr><td>100%</td></tr><tr><td>Can only be used within the <a href="../wiki/Soul_Wars.html">Soul Wars</a> minigame.</td></tr><tr><td>Agility cape</td></tr><tr><td>100%</td></tr><tr><td>Can be used once a day. Additionally reduces energy depletion by 70% for 1 minute.</td></tr><tr><td>yes</td></tr></table>
+<h3>Tradeable items</h3>
+<table><tr><th>Item</th></tr><tr><th>Energy %</th></tr><tr><th>Cost per</th></tr><tr><th>Item</th></tr><tr><th>1% Energy</th></tr><tr><td>Guthix rest(4)</td><td>5%</td><td>Guthix rest(4)</td><td>(Guthix rest(4)/4)/5</td></tr><tr><td>Papaya fruit</td><td>5%</td><td>Papaya fruit</td><td>Papaya fruit/5</td></tr><tr><td>Purple sweets</td><td>10%</td><td>Purple sweets</td><td>Purple sweets/10</td></tr><tr><td>Summer pie</td><td>10%</td><td>Summer pie</td><td>(Summer pie/2)/10</td></tr><tr><td>Cooked dashing kebbit</td><td>10%</td><td>Cooked dashing kebbit</td><td>Cooked dashing kebbit/10</td></tr><tr><td>Energy potion(4)</td><td>15%</td><td>Energy potion(4)</td><td>(Energy potion(4)/4)/15</td></tr><tr><td>Energy mix(2)</td><td>15%</td><td>Energy mix(2)</td><td>(Energy mix(2)/2)/15</td></tr><tr><td>Super energy(4)</td><td>20%</td><td>Super energy(4)</td><td>(Super energy(4)/4)/20</td></tr><tr><td>Super energy mix(2)</td><td>20%</td><td>Super energy mix(2)</td><td>(Super energy mix(2)/2)/20</td></tr><tr><td>Stamina potion(4)</td><td>20%</td><td>Stamina potion(4)</td><td>(Stamina potion(4)/4)/20</td></tr><tr><td>Stamina mix(2)</td><td>20%</td><td>Stamina mix(2)</td><td>(Stamina mix(2)/2)/20</td></tr><tr><td>Forester's ration</td><td>20%</td><td>Forester's ration</td><td>Forester's ration/20</td></tr><tr><td>Yellowfin</td><td>20%</td><td>Yellowfin</td><td>(Yellowfin/20)</td></tr><tr><td>Strange fruit</td><td>30%</td><td>Strange fruit</td><td>Strange fruit/30</td></tr><tr><td>Extreme energy potion(4)</td><td>40%</td><td>Extreme energy potion(4)</td><td>(Extreme energy potion(4)/4)/40</td></tr><tr><td>Extended stamina potion(4)</td><td>40%</td><td>Extended stamina potion(4)</td><td>(Extended stamina potion(4)/4)/40</td></tr><tr><td>Mint cake</td><td>50%</td><td>Mint cake</td><td>Mint cake/50</td></tr><tr><td>Gout tuber</td><td>50%</td><td>Gout tuber</td><td>Gout tuber/50</td></tr></table>
+<h3>Other</h3>
+<ul>
+<li>Energy instantly restores by around 2% when completing a Rooftop Agility obstacle.</li>
+<li>The <a href="../wiki/Vile_Vigour.html">Vile Vigour</a> spell can convert all of the player's remaining prayer points into run energy at a 1:1 ratio.</li>
+<li>Handing in a completed sword at the <a href="../wiki/Giants_Foundry.html">Giants' Foundry</a> recovers 50% energy.</li>
+<li>Harpooning energised fish during <a href="../wiki/Tempoross.html">Tempoross</a>' submerged phase recovers 3% energy approximately every 4 ticks.</li>
+<li>Powering up the Great Guardian during Guardians of the Rift recovers 1% energy per guardian stone, plus an additional 1-11% depending on the player's current special attack energy.</li>
+<li>There are <a href="../wiki/Cooking_stove.html">cooking stove</a>s found in each cave of <a href="../wiki/Neypotzli.html">Neypotzli</a> where they can fully recover the player's run energy when built; this stove can be used during and after completing <a href="../wiki/Perilous_Moons.html">Perilous Moons</a>.</li>
+</ul>
+<h2>Energy-lowering items</h2>
+<p>Energy can be lost instantly through these items.</p>
+<ul>
+<li><a href="../wiki/Mud_pie.html">Mud pie</a></li>
+<li>Torag's set effect</li>
+<li><a href="../wiki/Abyssal_whip.html">Abyssal whip</a> special attack</li>
+<li><a href="../wiki/Abyssal_tentacle.html">Abyssal tentacle</a> special attack</li>
+<li><a href="../wiki/Morrigans_throwing_axe_(bh).html">Morrigan's throwing axe (bh)</a> special attack increases drain rate by six times.</li>
+<li><a href="../wiki/Ursine_chainmace.html">Ursine chainmace</a> special attack prevents running for 3.6 seconds (6 ticks) and reduces the target's Agility level by 20.</li>
+</ul>
+<h2>Changes</h2>
+<p>Subject changes header</p>
+<p>Subject changes footer</p>
+<h2>Trivia</h2>
+<ul>
+<li>Agility affects the restoration of run energy, even in F2P worlds. As such, even if your membership expires, you still benefit from the skill.</li>
+<li>If the game begins to load while the player is walking to a destination, the client may display the player character starting to run some distance before returning to walk, even though run energy is not expended. This "animation stalling" effect is due to the client and server reconciling the player's position in the game while the client is loading new map chunks.</li>
+</ul>
+<h2>References</h2>
+<p>Reflist</p>
+<p>Interface Category:Mechanics</p>
+</article>
+<footer>
+  Content from the <a href="https://oldschool.runescape.wiki">Old School RuneScape Wiki</a>,
+  CC BY-NC-SA 3.0. <a href="../llms.txt">llms.txt</a>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skilling success rate - OSRS wiki archive</title>
+<meta name="description" content="The 'skilling success function' is used to determine whether or not a skilling action rewards the player, typically with an item and experience . The formula approximates a linear ">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">OSRS wiki archive</a>
+  <div class="sub">offline copy, text edition</div>
+</header>
+<main>
+<article>
+<h1>Skilling success rate</h1>
+<p>The 'skilling success function' is used to determine whether or not a skilling action rewards the player, typically with an item and <a href="../wiki/Experience.html">experience</a>. The formula approximates a linear interpolation. As the player's level in a skill increases, the rate of success generally increases as well.</p>
+<p>Each action that uses the skilling success function takes two parameters, a "low" value and a "high" value, to use. These low and high values are unique to that action and do not change regardless of the player's level, but they can change if the player meets certain conditions, such as having a <a href="../wiki/Thieving_cape.html">Thieving cape</a> equipped. The low value reflects the odds that an action will succeed at skill level 1, while the high value reflects the odds of success at level 99. The actual success chance at level 1, assuming no boosts are active, is &lt;math&gt;\dfrac{1+low}{256}&lt;/math&gt;, while the success chance at 99 is &lt;math&gt;\dfrac{1+high}{256}&lt;/math&gt;. For levels between 1 and 99, the chance of success can be determined from the skilling success formula:</p>
+<p>&lt;math&gt;P(\text{Level}) = \dfrac{1 + \left\lfloor\dfrac{low \times (99-\text{Level})}{98} + \dfrac{high \times (\text{Level}-1)}{98} + 0.5\right\rfloor}{256}&lt;/math&gt;</p>
+<p>If the result would be less than 0 or greater than 1 it is then replaced with that bound. The following is an example skilling success chart for fishing <a href="../wiki/Raw_monkfish.html">raw monkfish</a>:</p>
+<p>The action has a low value of 48 and a high value of 90, so the success chance at level 74 can be calculated as follows:</p>
+<p>&lt;math&gt;\begin{align} \mbox{low-scaled value at 74} &amp;= \dfrac{48 \times 25}{98} = 12.245\\ \mbox{high-scaled value at 74} &amp;= \dfrac{90 \times 73}{98} = 67.041\\ \mbox{total } P(74) &amp;= \dfrac{1 + \left\lfloor12.245+67.041+0.5\right\rfloor}{256} = \dfrac{80}{256} = 0.3125 \end{align}&lt;/math&gt;</p>
+<h2>Cascading chances</h2>
+<p>Some activities like barbarian fishing and <a href="../wiki/Herbiboar.html">Herbiboar</a> follow a cascading format, where multiple skilling success formulas are used to determine what the player receives. Generally, the highest reward the player can receive is rolled first, and if the player fails the roll, they go on to the next roll until either succeeding a roll or failing all the rolls.</p>
+<p>For example, a player using the <a href="../wiki/Barbarian_rod.html">barbarian rod</a> with 85 <a href="../wiki/Fishing.html">Fishing</a> as well as the other requirements to catch a <a href="../wiki/Leaping_sturgeon.html">leaping sturgeon</a> first rolls against the skilling success formula for leaping sturgeon. Since leaping sturgeon have a low value of 8 and a high value of 64, the chance of getting a leaping sturgeon is</p>
+<p>&lt;math&gt; P_{\text{sturgeon}}(85) = \dfrac{1 + \left\lfloor \dfrac{8 \times (99-85)}{98} + \dfrac{64 \times (85-1)}{98} + 0.5\right\rfloor}{256} = \dfrac{1 + \left\lfloor\dfrac{112 + 5376}{98} + 0.5\right\rfloor}{256} = \dfrac{1 + 56}{256} = 0.2227 &lt;/math&gt;</p>
+<p>If the player fails to get a leaping sturgeon, a <a href="../wiki/Leaping_salmon.html">leaping salmon</a> is rolled for. Since leaping salmon have a low value of 16 and a high value of 96, the 'chance of getting a leaping salmon given that the player failed the leaping sturgeon roll' is</p>
+<p>&lt;math&gt; P_{\text{salmon}}(85) = \dfrac{1 + \left\lfloor \dfrac{16 \times (99-85)}{98} + \dfrac{96 \times (85-1)}{98} + 0.5\right\rfloor}{256} = \dfrac{1 + \left\lfloor\dfrac{224 + 8064}{98} + 0.5\right\rfloor}{256} = \dfrac{1 + 85}{256} = 0.3359 &lt;/math&gt;</p>
+<p>So the chance of failing to catch a sturgeon and instead catching a leaping salmon at level 85 is</p>
+<p>&lt;math&gt; (1-P_{\text{sturgeon}}(85)) \times P_{\text{salmon}}(85) \approx (1-0.2227) \times 0.3359 \approx 0.2611 &lt;/math&gt;</p>
+<p>Similarly, the chance that a player fails to catch both a leaping sturgeon and leaping salmon, but catches a leaping trout, which has a low value of 32 and a high value of 192, is</p>
+<p>&lt;math&gt; (1-P_{\text{sturgeon}}(85)) \times (1-P_{\text{salmon}}(85)) \times P_{\text{trout}}(85) \approx 0.3428 &lt;/math&gt;</p>
+<p>If the all three rolls are failed, the player receives nothing. Repeating this process at every Fishing level produces the following chart:</p>
+<h2>Boosts over 99</h2>
+<p>The skilling success function's input is clamped to a maximum value of 99. When boosting over 99 using invisible boosts like the <a href="../wiki/Celestial_ring.html">celestial ring</a>, a similar formula is used to calculate success chance. In the case of visible boosts, the boost over 99 is disregarded entirely. In situations where the skilling success formula is not used, like <a href="../wiki/Aerial_fishing.html">aerial fishing</a>, this is not necessarily the case.</p>
+<h2>Calculator</h2>
+<p>Calculator:Skilling success rate Category:Mechanics</p>
+<h2>Changes</h2>
+<p>Subject changes header</p>
+<p>Subject changes footer</p>
+</article>
+<footer>
+  Content from the <a href="https://oldschool.runescape.wiki">Old School RuneScape Wiki</a>,
+  CC BY-NC-SA 3.0. <a href="../llms.txt">llms.txt</a>
+</footer>
+</main>
+</body>
+</html>

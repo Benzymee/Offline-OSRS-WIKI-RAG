@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HDOS - OSRS wiki archive</title>
+<meta name="description" content="3pc 'HDOS', or 'High-Detail Old School', is a closed-source third-party client for Old School RuneScape . It is one of two non-Jagex clients on the approved client list that player">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">OSRS wiki archive</a>
+  <div class="sub">offline copy, text edition</div>
+</header>
+<main>
+<article>
+<h1>HDOS</h1>
+<p>3pc</p>
+<p>'HDOS', or 'High-Detail Old School', is a closed-source third-party client for <a href="../wiki/Old_School_RuneScape.html">Old School RuneScape</a>. It is one of two non-Jagex clients on the approved client list that players are permitted to use, along with <a href="../wiki/RuneLite.html">RuneLite</a>. When installed, HDOS can be launched as a standalone client or through the official <a href="../wiki/Jagex_Launcher.html">Jagex Launcher</a>.</p>
+<p>The stated goal of HDOS is to emulate the era of RuneScape HD that was originally released <a href="../wiki/1_July.html">1 July</a> 2008.</p>
+<h2>History</h2>
+<p>Development of HDOS had officially begun by <a href="../wiki/8_May.html">8 May</a> <a href="../wiki/2020.html">2020</a>.</p>
+<p>On <a href="../wiki/17_June.html">17 June</a> <a href="../wiki/2022.html">2022</a>, <a href="../wiki/Jagex.html">Jagex</a> made an announcement regarding third-party clients, stating that only clients listed in the approved client list shall be allowable for players' use. HDOS received Jagex's approval alongside <a href="../wiki/RuneLite.html">RuneLite</a> and, at the time, <a href="../wiki/OSBuddy.html">OSBuddy</a>.</p>
+<p>HDOS was built on a 530 revision client. The engine is primarily written in <a href="../wiki/Java.html">Java</a>, although Kotlin is also used for a variety of applications.</p>
+<h2>Features</h2>
+<p>HDOS is an entirely standalone client, as opposed to other third-party clients that work via "client injection" — modifying the binary code of the official <a href="../wiki/Jagex.html">Jagex</a> client. Modifications to the game engine can be performed because the HDOS client is written independently from the official Old School RuneScape client, allowing for unique capabilities and features.</p>
+<h3>Increased performance</h3>
+<p>HDOS is capable of utilising multiple CPU cores at a time and introduces a rendering pipeline that uses more up to date technology than the original game engine, resulting in much higher 3D rendering performance. As a result, HDOS maintains stable framerates on a larger range of hardware.</p>
+<h3>Plugins</h3>
+<p>Similarly to <a href="../wiki/RuneLite.html">RuneLite</a>, HDOS features support for plugins which extend the functionality of the client. The first client revision to feature plugin support was released on <a href="../wiki/28_April.html">28 April</a> <a href="../wiki/2022.html">2022</a>. Although the first batch included a set amount of user-voted plugins, as of early 2023 the plugins are handled in a subsystem within the client, which supports direct forking of RuneLite plugins as well as further modifications for HDOS's engine.</p>
+<h3>Increased view distance</h3>
+<table><tr><td>(view distance: 6)]]</td></tr><tr></tr></table>
+<p>In Old School RuneScape, the player is normally able to see up to 111 tiles away. In the HDOS client, the player is now able to render up to 200 tiles.</p>
+<h4>Rendering NPCs in distance</h4>
+<p>Using the official client, NPCs are only rendered up to a certain view distance, as it was never intended for the player to see further than 111 tiles.</p>
+<p>HDOS includes an option to render NPCs further away, to account for the increased view distance of the client. To accomplish this effect, the client will load the data of the region the player is in, as well as the regions they are able to view depending on their set view distance. For NPCs that extend past the normal range of 56 tiles, the HDOS client will detect where those NPCs would be and instead spawn "fake NPCs". Because this effect is client-sided, NPCs past the normal range are not able to be interacted with.</p>
+<h3>Map restoration</h3>
+<p>Shortly after the RuneScape High Detail update in 2008, Jagex made an effort to overhaul and modernise many areas in RuneScape utilising the new features <a href="../wiki/RuneTek.html">RuneTek 4</a> had to offer. A significant part of the HDOS project is to restore areas of the Old School RuneScape map to reflect the look and feel they had during their post-HD update era. This is done by making modifications to maps in compliance with Old School RuneScape's server-side rules. To achieve this, the HDOS client also leverages the ability to remove or add entities that are not actually present in the Old School RuneScape.</p>
+<h3>Map region filtering</h3>
+<table><tr><td>(Map Region Filtering off)]]</td></tr><tr></tr></table>
+<p>Old School RuneScape maps are loaded in "regions" — 64x64 tile areas comprised of several 8x8 "chunks" — which are organized on a grid that Jagex uses to produce the world map.</p>
+<p>Underground areas and certain other instances are kept separate from the mainland map of the game. Because of this, extending the view distance resulted in revealing areas that were never intended to be seen from certain positions. Map Region Filtering is able to correct this and filter out areas that were not intended for player view.</p>
+<h2>References</h2>
+<p>reflist</p>
+<h2>External links</h2>
+<ul>
+<li>HDOS website</li>
+<li>HDOS GitLab repository</li>
+</ul>
+<p>mechanics</p>
+</article>
+<footer>
+  Content from the <a href="https://oldschool.runescape.wiki">Old School RuneScape Wiki</a>,
+  CC BY-NC-SA 3.0. <a href="../llms.txt">llms.txt</a>
+</footer>
+</main>
+</body>
+</html>

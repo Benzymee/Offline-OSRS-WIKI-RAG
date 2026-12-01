@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aggressiveness - OSRS wiki archive</title>
+<meta name="description" content="'Aggressiveness' (or 'hostility') refers to whether monster s will attack nearby players without being provoked. Aggressive monsters may attack players without being attacked first">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">OSRS wiki archive</a>
+  <div class="sub">offline copy, text edition</div>
+</header>
+<main>
+<article>
+<h1>Aggressiveness</h1>
+<p>'Aggressiveness' (or 'hostility') refers to whether <a href="../wiki/Monster.html">monster</a>s will attack nearby players without being provoked. Aggressive monsters may attack players without being attacked first; some are aggressive based on players' <a href="../wiki/Combat_level.html">combat level</a>s, and others are aggressive regardless of level such as various bosses and most monsters in the <a href="../wiki/Wilderness.html">Wilderness</a>. Aggressive monsters can be particularly dangerous in a multi-combat area with multiple monsters. Non-aggressive, or passive, monsters will not attack players unless they are attacked first.</p>
+<p>Some monsters, such as chompies and jubblies, will not attack a player even if engaged in <a href="../wiki/Combat.html">combat</a>. Yet, others, most notably <a href="../wiki/Dark_beast.html">dark beast</a>s and bosses, remain hostile no matter how long the player remains in the vicinity.</p>
+<p>When aggressiveness is based on combat level, an aggressive monster will attack a player whose combat level is less than or equal to twice the monster's level. If the player's combat level is more than twice the monster's level, it won't attack (i.e. double the monster's combat level plus one). Since the maximum combat level for players is 126, this means aggressive monsters level 63 or greater will always attack players.</p>
+<p>For example, a level 51 player enters an area with a level 28 <a href="../wiki/Hobgoblin.html">hobgoblin</a>. Since the player's level is less than twice the monster's level (28 × 2 = 56, which is more than 51), the hobgoblin will attack the player. Conversely, if a level 57 player enters an area with a level 28 hobgoblin, the monster will not attack because the player's level is more than twice the monster's. In this case, the hobgoblin will ignore the player (unless, of course, the player decides to attack the monster). Thus, the player would need to be level 57 or higher to avoid being attacked by the hobgoblin.</p>
+<p>Different monsters seem to have different levels of aggression; some, such as <a href="../wiki/Jungle_horror.html">jungle horror</a>s, will seek you out from many <a href="../wiki/Game_square.html">game square</a>s away, whereas others, such as <a href="../wiki/Mountain_troll.html">mountain troll</a>s, are aggressive on a smaller range.</p>
+<p>A <a href="../wiki/Goading_potion.html">goading potion</a> will let a player of any level override these aggression mechanics by provoking any monsters in a 9x9 tile radius around the player for 6 minutes, even if they would be otherwise non-aggressive.</p>
+<h2>Mechanics</h2>
+<p>There are several types of ranges that influence a monster's aggression and how far it can attack.</p>
+<h3>Attack range</h3>
+<p>The attack range of an NPC is the extent of combat attacks performed by the NPC. The tile underneath the NPC itself is not part of the attack range, and the origin of the attack range is the current location of the NPC, which will dynamically change as the NPC is moving around. The attack range accounts for the size of the NPC, meaning that the origin of the attack range consists of all the tiles the NPC is occupying and not just the south-west tile. See the aggression range illustration for an example of a standard melee attack range.</p>
+<p>The shape of the attack range depends on the attack type the NPC is using. If the NPC is attacking with standard melee, the attack range has a radius of 1 that excludes diagonals/corner tiles, resulting in a "plus" shape. If the NPC is attacking with halberds or projectiles, the attack range ends up as a square shaped area where diagonals/corner tiles are included.</p>
+<p>The weapon the NPC is wielding is not necessarily an indicator of the attack type of the NPC. <a href="../wiki/Guard_(Prifddinas).html">Prifddinas guards</a> have a halberd melee attack range of 1 instead of the standard attack range of 2. The Fortress Guard with a halberd by the Black Knights' Fortress also has a standard melee attack range.</p>
+<h3>Aggression range</h3>
+<p>ranger.]] The aggression range, also known as "aggro" range, is the combination of the max range and the attack range of an NPC. It defines the outer limit of where the player can stand and still be attacked by the NPC. However, the NPC can (if forced by the player, such as through the use of the dragon spear special attack) attack the player from outside the aggression range as long as the player is standing inside.</p>
+<p>The shape of the aggression range depends on the attack type of the NPC and thus the attack range. The origin of the aggression range is always the static spawn point of the NPC. The aggression range accounts for the size of the NPC in the same way as the attack range does.</p>
+<h3>Hunt range</h3>
+<p>The hunt range is the area in which an aggressive NPC will search for nearby targets and initiate combat. The target is usually a player, but can also be another NPC, such as for the <a href="../wiki/Khazard_trooper.html">Khazard troopers</a> and <a href="../wiki/Gnome_troop.html">gnome troops</a> attacking each other at the Khazard Battlefield. The hunt range is also in use for actions such as when the player is attempting to steal from a thieving stall and ends up alerting a nearby NPC.</p>
+<p>The origin of the hunt range is the south-west tile of the NPC, which will dynamically change as the NPC is moving around. Unlike the other ranges, the size of the NPC is 'not' accounted for in the hunt range, meaning that players will not be attacked by an NPC with a hunt range that is smaller than the its size when standing next to it on its northern or eastern side (e.g. <a href="../wiki/Green_dragon.html">green dragon</a>).</p>
+<h2>Notes</h2>
+<ul>
+<li>After a player spends 10 minutes in the vicinity of aggressive monsters, the monsters will become tolerant of the player and become passive. However, if the player leaves the area and then returns, the monsters there become aggressive again. Note that logging out is not classed as leaving the area, so if a player logs out and logs back in again, the monsters will still be tolerant. This includes swapping worlds. However, returning from a random event will reset the 10 minute timer even if the player is transported back to their original location.</li>
+<li>Most monsters in the <a href="../wiki/Wilderness.html">Wilderness</a> are aggressive regardless of level. Nearly all monsters on <a href="../wiki/Ape_Atoll.html">Ape Atoll</a> exhibit this quality as well to players not holding a <a href="../wiki/Greegree.html">Greegree</a>, but they will also cease being aggressive once the <a href="../wiki/Monkey_Madness_II.html">Monkey Madness II</a> quest has been completed. In addition, <a href="../wiki/Guard.html">guard</a>s will attack players whom they catch <a href="../wiki/Thieving.html">Thieving</a> from stalls regardless of the player's combat level.</li>
+<li>Most Slayer creatures are passive, despite the player's combat level. This does not apply to all, however, as <a href="../wiki/Kurask.html">kurask</a>, <a href="../wiki/Gargoyle.html">gargoyle</a>s, <a href="../wiki/Dark_beast.html">dark beast</a>s, <a href="../wiki/Skeletal_Wyvern.html">skeletal wyvern</a>s, <a href="../wiki/Terror_dog.html">terror dog</a>s, and <a href="../wiki/Aberrant_spectre.html">aberrant spectre</a>s are aggressive.</li>
+<li><a href="../wiki/Bandit_(Bandit_Camp).html">Desert bandit</a>s south of <a href="../wiki/Bedabin_Camp.html">Bedabin Camp</a> will always be aggressive to players wearing god items.</li>
+<li>Desert bandits (to players not wearing <a href="../wiki/Saradomin.html">Saradomin</a> or <a href="../wiki/Zamorak.html">Zamorak</a> items) and Al Kharid Warriors are both passive until a player attacks one. All of the other warriors or bandits in the vicinity will then attack that player because both areas are multi-combat.</li>
+<li>Monsters that never become tolerant, such as desert bandits, vyres, and <a href="../wiki/Warped_Terrorbird.html">warped terrorbirds</a>, as well as all monsters within the <a href="../wiki/Nightmare_Zone.html">Nightmare Zone</a> minigame, provide excellent <a href="../wiki/Idle.html">AFK</a> training opportunities.</li>
+</ul>
+<p>Category:Mechanics Category:Combat Combat Mechanics</p>
+</article>
+<footer>
+  Content from the <a href="https://oldschool.runescape.wiki">Old School RuneScape Wiki</a>,
+  CC BY-NC-SA 3.0. <a href="../llms.txt">llms.txt</a>
+</footer>
+</main>
+</body>
+</html>

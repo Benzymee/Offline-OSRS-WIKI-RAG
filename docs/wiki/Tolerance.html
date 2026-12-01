@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tolerance - OSRS wiki archive</title>
+<meta name="description" content="'Tolerance' is a game mechanic which determines monsters' aggressiveness towards the player. Mechanics After a player remains within a standard monster's tolerance region for 10 mi">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">OSRS wiki archive</a>
+  <div class="sub">offline copy, text edition</div>
+</header>
+<main>
+<article>
+<h1>Tolerance</h1>
+<p>'Tolerance' is a game mechanic which determines monsters' <a href="../wiki/Aggressiveness.html">aggressiveness</a> towards the player.</p>
+<h2>Mechanics</h2>
+<p>After a player remains within a standard monster's tolerance region for 10 minutes, the monster will lose aggression until the player exits and re-enters the region. Some monsters, such as <a href="../wiki/Boss.html">boss</a>es like the <a href="../wiki/King_Black_Dragon.html">King Black Dragon</a>, ignore tolerance, and as a result will never lose aggression towards the player.</p>
+<p>Tolerance regions are not set in fixed locations. Instead, they are dynamically generated through the player's variable proximity to monsters over time. Each player's tolerance regions are separate from every other player's regions, meaning the aggression region of monsters is unique for each player. When a player initially enters a map chunk, all monsters within the chunk use a default initial tolerance region.</p>
+<h3>Standard monsters</h3>
+<p>Tolerance regions are 21x21 tile zones centred on and set by the player: a tolerance region extends 10 tiles in each direction from the player's tile. When a player first enters a monster's tolerance region, a second 21x21 tile tolerance region is generated centred on the tile upon which the player entered the first region. These two 21x21 tile tolerance regions may overlap; the aggression state of all monsters within the combined tolerance regions is shared, and the 10-minute timer for monsters' aggression toward the player begins. When the player moves outside the combined tolerance regions, the first 21x21 tile region is removed and re-generated centred on the tile upon which the player moved outside the combined tolerance regions. Again, this resets the 10-minute aggression timer. Each time the player moves beyond the limits of the combined tolerance regions, the first region will be removed and re-generated on the tile upon which the player exited the combined regions.</p>
+<h3>Exceptions</h3>
+<p>Some monsters never lose aggression regardless of the player's time spent within their tolerance regions. Examples include:</p>
+<ul>
+<li><a href="../wiki/Warped_Terrorbird.html">Warped Terrorbird</a>s</li>
+<li><a href="../wiki/Dark_beast.html">Dark beast</a>s</li>
+<li><a href="../wiki/Nightmare_Zone.html">Nightmare Zone</a></li>
+<li><a href="../wiki/Gorak.html">Gorak</a>s in the <a href="../wiki/Gorak_Plane.html">Gorak Plane</a></li>
+<li><a href="../wiki/Elder_Chaos_druid.html">Elder Chaos Druids</a> found at the <a href="../wiki/Chaos_Temple_(Wilderness).html">Chaos Temple</a> in the <a href="../wiki/Wilderness.html">Wilderness</a></li>
+<li><a href="../wiki/Lizardman_shaman.html">Lizardman shaman</a>s</li>
+<li><a href="../wiki/Skeleton_(Shayzien_Crypts).html">Skeletons</a> and <a href="../wiki/Zombie_(Shayzien_Crypts).html">Zombies</a> in the Shayzien Crypts</li>
+<li>Some monsters never lose aggression under certain equipment conditions:</li>
+<li><a href="../wiki/Vyrewatch_Sentinel.html">Vyrewatch Sentinel</a>s - if not wearing <a href="../wiki/Vyre_noble_clothing.html">Vyre noble clothing</a> or if carrying a <a href="../wiki/Garlic_cocktail.html">garlic cocktail</a></li>
+<li><a href="../wiki/Bandit_Camp_(Kharidian_Desert).html">Kharidian Desert bandits</a> - if wearing a Saradomin or Zamorak affiliated item</li>
+<li><a href="../wiki/God_Wars_Dungeon.html">God Wars Dungeon</a>/<a href="../wiki/Wilderness_God_Wars_Dungeon.html">Wilderness God Wars Dungeon</a> - if not wearing items related to that god's followers</li>
+<li><a href="../wiki/Ice_warrior.html">Ice warrior</a>'s in the <a href="../wiki/Ice_Queens_Lair.html">Ice Queen's Lair</a> - if standing near the <a href="../wiki/Ice_Queen.html">Ice Queen</a></li>
+</ul>
+<p>This unique property of constant aggression without regard to tolerance can be advantageous for players who want a less involved method of combat training since these monsters don't require the player to manage their tolerance regions.</p>
+<p>'Note:' Players will still stop auto-retaliating if they do not interact with the client at least once every twenty minutes.</p>
+<p>Some monsters can take more than 10 minutes to become tolerant of a player. For example, <a href="../wiki/Armoured_zombie_(Zemouregals_Base).html">Armoured zombies</a> only become tolerant after 15 minutes.</p>
+<h2>Managing Tolerance</h2>
+<p>Managing tolerance can be beneficial to the player by maintaining monster aggression, or by maintaining monsters' lack of aggression.</p>
+<h3>Aggression</h3>
+<p>Some monsters such as crabs (<a href="../wiki/Ammonite_Crab.html">ammonite crab</a>s, <a href="../wiki/Rock_Crab.html">rock crab</a>s, <a href="../wiki/Sand_Crab.html">sand crab</a>s, and <a href="../wiki/Swamp_Crab.html">swamp crab</a>s) can only be attacked if aggression towards the player is maintained. This can be achieved by repeatedly exiting and re-entering the crabs' tolerance regions every 10 minutes to continue attacking them.</p>
+<h3>Lack of aggression</h3>
+<p>An example where it is beneficial to maintain a lack of aggression: when fighting monsters such as hellhounds in the <a href="../wiki/Taverley_Dungeon.html">Taverley Dungeon</a>, the player can safely attack from <a href="../wiki/Ranged.html">Ranged</a> <a href="../wiki/Safespot.html">safespot</a>s without another hellhound intercepting them if a lack of aggression is maintained. This can be achieved by remaining within the tolerance region for 10 minutes, after which aggression is lost. The player should then be careful to remain within the tolerance region, because if they leave its limits the aggression timer will be reset.</p>
+<p>Category:Mechanics Combat Mechanics Category:Combat</p>
+</article>
+<footer>
+  Content from the <a href="https://oldschool.runescape.wiki">Old School RuneScape Wiki</a>,
+  CC BY-NC-SA 3.0. <a href="../llms.txt">llms.txt</a>
+</footer>
+</main>
+</body>
+</html>

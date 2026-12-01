@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tracking - OSRS wiki archive</title>
+<meta name="description" content="'Tracking' is a Hunter technique that is used to catch herbiboar s and several species of kebbit . With this technique, the player inspects scenery objects in the creature's habita">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">OSRS wiki archive</a>
+  <div class="sub">offline copy, text edition</div>
+</header>
+<main>
+<article>
+<h1>Tracking</h1>
+<p>'Tracking' is a <a href="../wiki/Hunter.html">Hunter</a> technique that is used to catch <a href="../wiki/Herbiboar.html">herbiboar</a>s and several species of <a href="../wiki/Kebbit.html">kebbit</a>. With this technique, the player inspects scenery objects in the creature's habitat to uncover tracks, eventually leading to its hiding spot. When the creature is found, 'attack' its hiding spot while wielding a <a href="../wiki/Noose_wand.html">noose wand</a> (or with the player's foot for herbiboars) to receive loot and experience. Each player follows a unique track and does not compete with other players for trackable creatures.</p>
+<p>Catching a kebbit gives the player <a href="../wiki/Bones.html">bones</a>, <a href="../wiki/Raw_beast_meat.html">raw beast meat</a>, and <a href="../wiki/Kebbit_fur.html">kebbit fur</a>, except for the <a href="../wiki/Razor-backed_kebbit.html">razor-backed kebbit</a>, which yields a <a href="../wiki/Long_kebbit_spike.html">long kebbit spike</a> instead of fur. The furs obtained from kebbit tracking can be used to make <a href="../wiki/Fancy_Clothes_Store.html">camouflage costumes</a>, which can be put in the armour case in the <a href="../wiki/Costume_room.html">costume room</a>. Catching herbiboars while wielding <a href="../wiki/Magic_secateurs.html">magic secateurs</a> or having them in the inventory will increase the amount of <a href="../wiki/Herb.html">herb</a>s harvested (but no special equipment is otherwise required).</p>
+<h2>Creatures</h2>
+<p>The following <a href="../wiki/Hunter_creatures.html">Hunter creatures</a> may be caught using the tracking technique.</p>
+<table><tr><th>Hunter</th></tr><tr><th>Creature</th></tr><tr><th>Exp.</th></tr><tr><th>Location</th></tr><tr><td>1</td><td>30</td><td><a href="../wiki/Rellekka_Hunter_area.html">Rellekka Hunter area</a></td></tr><tr><td>3</td><td>36</td><td><a href="../wiki/Piscatoris_Hunter_area.html">Piscatoris Hunter area</a></td></tr><tr><td>7</td><td>48</td><td><a href="../wiki/Feldip_Hunter_area.html">Feldip Hunter area</a></td></tr><tr><td>13</td><td>66</td><td><a href="../wiki/Uzer_Hunter_area.html">Uzer Hunter area</a></td></tr><tr><td>49</td><td>348</td><td><a href="../wiki/Piscatoris_Hunter_area.html">Piscatoris Hunter area</a></td></tr><tr><td>80</td><td>1950+</td><td><a href="../wiki/Mushroom_Forest.html">Mushroom Forest</a></td></tr></table>
+<h2>Strategy (kebbits)</h2>
+<h3>Rings of pursuit</h3>
+<p>The easiest way to track kebbits is to equip a <a href="../wiki/Ring_of_pursuit.html">ring of pursuit</a>, which immediately reveals the animal's entire path without the need to inspect scenery. Rings last for 10 hunts before breaking (though the number of charges is tied to the player, not the ring). With stamina potions and quick banking, players can expect to catch 270–300 kph (kebbits per hour).</p>
+<h3>Searching for tracks</h3>
+<p>For <a href="../wiki/Ironman_Mode.html">ironmen</a> (or those who otherwise wish to engage with the tracking mechanics), it will be helpful to first define some terminology:</p>
+<ul>
+<li>a 'den' is a scenery object where paths can begin,</li>
+<li>a 'hiding spot' is a scenery object in which kebbits may be hiding,</li>
+<li>a 'node' is a location where track segments begin or end (may contain a den or a hiding spot),</li>
+<li>a 'track segment' is the section of track that links two adjacent nodes,</li>
+<li>a 'connector' is a scenery object that can be inspected to reveal the next track segment, and finally</li>
+<li>a 'path' is a series of connected track segments.</li>
+</ul>
+<p>Broadly, tracking begins by inspecting a node with a kebbit den to reveal the first track segment. The track segment is followed to the next node, where connectors are searched for the next track segment or hiding spots attacked to catch the kebbit.</p>
+<p>A path may only use a track segment once, however a node may be encountered twice. At a given node, each possible track segment has exactly one connector associated with it that can be inspected to determine the next track segment on the kebbit's path. Some connectors have multiple scenery objects, but there is still only one object per track segment from a single node. Therefore, at any given node, you can skip searching connectors that already have their corresponding track segment revealed.</p>
+<p>Any node with a hiding spot is also a potential end node. A path will try to end once N&lt;sub&gt;min&lt;/sub&gt; nodes (including the starting node) have been discovered and is guaranteed to end at the first hiding spot encountered at or beyond this step.</p>
+<table><tr><th>Creature</th></tr><tr><th>Den</th></tr><tr><th>Connector(s)</th></tr><tr><th>Hiding spot</th></tr><tr><th>№ of nodes</th></tr><tr><th>N&lt;sub&gt;min&lt;/sub&gt;</th></tr><tr><td><a href="../wiki/Hole_(Hunter).html">Hole</a></td><td><a href="../wiki/Hollow_log_(Hunter).html">Hollow log</a>, <a href="../wiki/Tunnel_(Hunter).html">tunnel</a></td><td><a href="../wiki/Snow_drift.html">Snow drift</a></td><td>4</td><td>3</td></tr><tr><td><a href="../wiki/Burrow_(Hunter).html">Burrow</a></td><td><a href="../wiki/Plant_(Hunter).html">Plant</a></td><td><a href="../wiki/Bush_(Hunter).html">Bush</a></td><td>11</td><td>5</td></tr><tr><td><a href="../wiki/Burrow_(Hunter).html">Burrow</a></td><td><a href="../wiki/Jungle_plant_(Hunter).html">Jungle plant</a></td><td><a href="../wiki/Bush_(Hunter).html">Bush</a></td><td>10</td><td>5</td></tr><tr><td><a href="../wiki/Burrow_(Hunter).html">Burrow</a></td><td><a href="../wiki/Cactus_(Hunter).html">Cactus</a>, <a href="../wiki/Rockslide_(Hunter).html">rockslide</a></td><td><a href="../wiki/Disturbed_sand.html">Disturbed sand</a></td><td>8</td><td>5</td></tr><tr><td><a href="../wiki/Burrow_(Hunter).html">Burrow</a></td><td><a href="../wiki/Plant_(Hunter).html">Plant</a></td><td><a href="../wiki/Bush_(Hunter).html">Bush</a></td><td>12</td><td>5</td></tr></table>
+<p>reflist</p>
+<h2>Trivia</h2>
+<ul>
+<li>When tracking kebbits, there is a rare chance to find an <a href="../wiki/Old_boot.html">old boot</a> when searching their hiding spots.</li>
+</ul>
+<p>Hunter Category:Hunter</p>
+</article>
+<footer>
+  Content from the <a href="https://oldschool.runescape.wiki">Old School RuneScape Wiki</a>,
+  CC BY-NC-SA 3.0. <a href="../llms.txt">llms.txt</a>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Jam VII - OSRS wiki archive</title>
+<meta name="description" content="'Game Jam VII' was a Game Jam that took place at the beginning of 2026 . Most of the projects were listed in a dedicated post. Projects Boat FashionScape Mod Hend , Mod Lenny , Mod">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">OSRS wiki archive</a>
+  <div class="sub">offline copy, text edition</div>
+</header>
+<main>
+<article>
+<h1>Game Jam VII</h1>
+<p>'Game Jam VII' was a <a href="../wiki/Game_Jam.html">Game Jam</a> that took place at the beginning of <a href="../wiki/2026.html">2026</a>.</p>
+<p>Most of the projects were listed in a dedicated post.</p>
+<h2>Projects</h2>
+<h3>Boat FashionScape</h3>
+<p><a href="../wiki/Mod_Hend.html">Mod Hend</a>, <a href="../wiki/Mod_Lenny.html">Mod Lenny</a>, <a href="../wiki/Mod_Grub.html">Mod Grub</a>, and <a href="../wiki/Mod_Ori.html">Mod Ori</a> worked on further customisation for player-owned <a href="../wiki/Boat.html">boat</a>s to help individual boats stand out more. The project mainly served as a framework of what customisations would and would not be possible; for example, it was noted that sails cannot have moving textures on them. New options shown in the project included basic sail patterns (which change the sail's colour) and metal boat trims for skiffs and sloops.</p>
+<p>This project was inspired by various posts made by Reddit user Mez_z, who was credited in the dedicated newspost.</p>
+<p>File:Game Jam VII (2).png|Sails of various colours. File:Game Jam VII (3).png|Dragon sails. File:Game Jam VII (1).png|The sail patterns tab in the <a href="../wiki/Boat_schematics.html">boat schematics</a> interface. File:Game Jam VII (4).png|The metal boat trims tab in the boat schematics interface.</p>
+<h3>Combat Achievement Interface Improvements</h3>
+<p><a href="../wiki/Mod_Husky.html">Mod Husky</a> and <a href="../wiki/Mod_West.html">Mod West</a> worked on improvements on the <a href="../wiki/Combat_Achievements.html">Combat Achievements</a> interface to remove clutter and have easier navigation. Major changes include:</p>
+<ul>
+<li>Changing the Bosses tab to use icons instead of boss names (hovering over an icon would still show the name of the boss in the top left corner)</li>
+<li>Separating bosses into tiers based on mechanical difficulty, boss requirements, and level of execution required by the player:</li>
+<li>Introductory (e.g. <a href="../wiki/Scurrius.html">Scurrius</a>)</li>
+<li>Early-game (e.g. <a href="../wiki/Royal_Titans.html">Royal Titans</a>)</li>
+<li>Mid-game (e.g. <a href="../wiki/TzTok-Jad.html">TzTok-Jad</a>)</li>
+<li>Late-game (e.g. <a href="../wiki/God_Wars_Dungeon.html">God Wars Dungeon</a> bosses)</li>
+<li>End-game (e.g. <a href="../wiki/TzKal-Zuk.html">TzKal-Zuk</a>)</li>
+<li>Clicking a boss now immediately shows their tasks, their combat level, how many times the player has killed them, and the player's personal best time</li>
+<li>The current information shown when clicking a boss could be accessed by clicking a new button</li>
+<li>Removing the "Type" and "Monster" parameters from the Tasks tab, leaving only the tier and whether or not a task has been completed as options to sort by</li>
+<li>Making the Rewards tab not resize itself as the player switches between reward tier information</li>
+</ul>
+<p>File:Game Jam VII (5).png|The revised overview tab. File:Game Jam VII (6).png|The revised bosses tab. File:Game Jam VII (7).png|The revised boss information tab, showing <a href="../wiki/Commander_Zilyana.html">Commander Zilyana</a>. File:Game Jam VII (9).png|The revised tasks tab. File:Game Jam VII (10).png|The revised rewards tab.</p>
+<h3>Skill Guide &amp; Level-Up Rework</h3>
+<p><a href="../wiki/Mod_Ash.html">Mod Ash</a> worked on streamlining the back-end for how skill guides display information to the player, along with giving the guides a makeover.</p>
+<p>Prior to this project, the skill guide code was extremely simplistic; every tab wrote out every entry in order, line by line, including additional requirements. While easy to parse at a glance, this method of writing the code made it impossible to be searched like a database, e.g. developers could not search for every feature unlocked at a certain level regardless of what tab the feature was in. Additionally, having to write out additional requirements directly into the text meant that information for items that required more than one skill had to be written into the guides for each skill separately (e.g. the <a href="../wiki/Crystal_bow.html">crystal bow</a> was written into the Ranged guide at level 70 "with 50 Agility" and written into the Agility guide at level 50 "with 70 Ranged"); duplicating the data made it more likely for info to be out of sync if a change to an item's requirements were made, as then multiple skill guides would have to be updated.</p>
+<p>The project replaced every line with a database, writing all requirements in a single data entry that the game can search for and use to automatically generate skill guides. The new skill guide code allowed the following changes to be made:</p>
+<ul>
+<li>The level up message is now automatically generated instead of manually written</li>
+<li>This had the side effect of changing the phrasing of the message, e.g. a message that once read "Members can now wield [item 1], [item 2], and [item 3]!" now reads "Members have unlocked: [item 1], [item 2], and [item 3]."</li>
+<li>Text in the skill guide can now dynamically change colour depending on whether or not the player met the requirement</li>
+<li>Levelling up a skill now prints a message that, when clicked, shows everything the player has unlocked in the skill guide menu</li>
+<li>Skill icons in the side panel now glow to indicate the player has unlocked something new in that skill</li>
+</ul>
+<p>File:Game Jam VII (11).png|A snippet of the old skill guide code, showing various Agility shortcuts. File:Game Jam VII (12).png|A snippet of the new skill guide code, showing the data entry for one Agility shortcut. File:Game Jam VII (15).png|The new message received when levelling up a skill.</p>
+<p>File:Game Jam VII (13).png|The new skill guide, showing requirements the player does not meet in red. File:Game Jam VII (16).gif|Glowing skill icons. File:Game Jam VII (17).png|The new unlocks interface in the classic skill guide. File:Game Jam VII (14).png|The new unlocks interface in the modern skill guide.</p>
+<h3>Multi Level Visibility</h3>
+<p><a href="../wiki/Mod_BigRig.html">Mod BigRig</a> worked on allowing players to see activity going on different levels of the game world.</p>
+<p>At present, players cannot see other players or NPCs that are on a different level to them. For example, a player standing on top of the <a href="../wiki/Lumbridge_Castle.html">Lumbridge Castle</a>'s gate towers would not be able to see any players running around in the castle courtyard and vice versa. This change would allow players to see each other between levels, but with certain exceptions:</p>
+<ul>
+<li>There would be no interactions between levels by default, e.g. a player upstairs can see players and NPCs downstairs, but cannot trade with them, follow them, attack them, etc.</li>
+<li>Multi-level visibility would be disabled in PvP areas/worlds</li>
+</ul>
+<p>File:Game Jam VII (20).mp4|A player on top of the towers (left) seeing another player on the ground opening and closing a door (right).</p>
+<h3>Settings Sliders and Music Tab Improvements</h3>
+<p><a href="../wiki/Mod_Ed.html">Mod Ed</a> worked on changing settings sliders to make them work like proper sliders and also expanding the modern music mode to the rest of the game world. He also worked on allowing custom playlists.</p>
+<p>File:Game Jam VII (25).gif|The audio sliders actually sliding; previously, it was a row of 21 buttons acting as a slider. File:Game Jam VII (27).png|An example of a custom music playlist.</p>
+<h3>Teleport Map</h3>
+<p><a href="../wiki/Mod_Necro.html">Mod Necro</a> worked on creating a map that would show all available teleports on a dynamic game map. Players could use teleports straight from the map as long as they met the requirements to use the teleport, e.g. having the correct spellbook/runes/Magic level to cast <a href="../wiki/Varrock_Teleport.html">Varrock Teleport</a>, having a <a href="../wiki/Dramen_staff.html">dramen</a>/<a href="../wiki/Lunar_staff.html">lunar staff</a> equipped or the Elite Lumbridge Diary completed while standing near a <a href="../wiki/Fairy_ring.html">fairy ring</a> to use fairy rings, being inside a <a href="../wiki/Player-owned_house.html">player-owned house</a> to use <a href="../wiki/Portal_nexus.html">portal nexus</a> teleports, etc. Other features could include toggling on and off certain teleports, filtering unavailable teleports, and highlighting certain teleports.</p>
+<p>File:Game Jam VII (31).gif|The prototype map.</p>
+<h3>Revenant Cave Rework</h3>
+<p><a href="../wiki/Mod_Manked.html">Mod Manked</a> worked on yet another <a href="../wiki/Revenant_Caves.html">Revenant Caves</a> rework. He proposed splitting the Caves into two versions - a high-level multicombat and singles-plus cave in its current place, and a low-level singles-plus only cave in level 18-21 Wilderness.</p>
+<p>Other changes besides the reworked layout include:</p>
+<ul>
+<li>Allowing Ironmen to obtain loot from revenants damaged by other players (including the Maledictus) if they did the most damage to it</li>
+<li>If a Revenant Maledictus spawns in a singles-plus zone, guarantee a spawn in the multicombat zone</li>
+<li>Provide a means for loot in the high-level caves to automatically go into the inventory/looting bag</li>
+<li>Adjust the entry fee to differ based on <a href="../wiki/Wilderness_Diary.html">Wilderness Diary</a> completion:</li>
+<li>No Wilderness Diary - 500,000 GP</li>
+<li>Easy Wilderness Diary - 300,000 GP</li>
+<li>Medium Wilderness Diary - 150,000 GP</li>
+<li>Hard &amp; Elite Wilderness Diary - 100,000 GP</li>
+</ul>
+<p>File:Game Jam VII (33).jpg|The new "main" cave. The western side is singles-plus, the eastern side is multicombat. Blue circles represent revenant hotspots. File:Game Jam VII (34).jpg|Reworked entrances and exits for the "main" cave. A new entrance has been added south of the Mage Arena, and are new exits around the Mage Arena and at Lava Dragon Isle.</p>
+<h3>The Ides of Milk and Brutus</h3>
+<p><a href="../wiki/Mod_Acorn.html">Mod Acorn</a> and <a href="../wiki/Mod_Arcane.html">Mod Arcane</a> worked on <a href="../wiki/Brutus.html">Brutus</a>, a free-to-play low-level boss meant to introduce players to bossing mechanics, along with a quest called <a href="../wiki/The_Ides_of_Milk.html">The Ides of Milk</a> that unlocks access to Brutus.</p>
+<h2>Projects added to the game</h2>
+<p>The following projects were added to the game:</p>
+<ul>
+<li>Settings Sliders and Music Tab Improvements — 11 February 2026</li>
+<li>The Ides of Milk and Brutus — 25 February 2026</li>
+<li>Skill Guide &amp; Level-Up Rework</li>
+<li>Main rework — 4 March 2026</li>
+<li>Optional pop-up list of level-up unlocks — 11 March 2026</li>
+<li>Boat FashionScape (coloured sails) — 20 May 2026</li>
+</ul>
+<h2>Notes</h2>
+<p>Notelist</p>
+<h2>References</h2>
+<p>Reflist</p>
+<p>Real-world events</p>
+</article>
+<footer>
+  Content from the <a href="https://oldschool.runescape.wiki">Old School RuneScape Wiki</a>,
+  CC BY-NC-SA 3.0. <a href="../llms.txt">llms.txt</a>
+</footer>
+</main>
+</body>
+</html>

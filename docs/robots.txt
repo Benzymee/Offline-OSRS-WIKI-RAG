@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://benzymee.github.io/Offline-OSRS-WIKI-RAG/sitemap.xml

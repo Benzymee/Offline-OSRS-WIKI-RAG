@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bad luck mitigation - OSRS wiki archive</title>
+<meta name="description" content="rs 'Bad luck mitigation' refers to any mechanic that adjusts the drop rate of certain rare items or other events to prevent particularly long dry streaks. This can be accomplished ">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">OSRS wiki archive</a>
+  <div class="sub">offline copy, text edition</div>
+</header>
+<main>
+<article>
+<h1>Bad luck mitigation</h1>
+<p>rs 'Bad luck mitigation' refers to any mechanic that adjusts the <a href="../wiki/Drop_rate.html">drop rate</a> of certain rare items or other events to prevent particularly long dry streaks. This can be accomplished by increasing the chance of a drop after reaching some threshold, or by guaranteeing the drop on a specific kill count, among other methods.</p>
+<p>Bad luck mitigation is motivated by the fact that most random drops are rolled independently, so individual kills do not guarantee progress towards the drop (referred to in statistics as being ). Due to the nature of randomness, a small percentage of players would be expected to go dry on getting a drop, potentially several times over the drop rate. For example, a standard 1/100 drop only has a 63% chance of success after after 100 kills, while 1 in 1000 players would need more than 680 kills to receive the drop. To calculate this, use the following formula:</p>
+<p>Probability &lt;math&gt;= (1 - (1 - Drop\, Rate\,)^{Attempts}) \times 100 = (1 - (1 - 1 \over 100)^{100}) \times 100 = (1 - 0.336) \times 100 = 63.4%&lt;/math&gt;</p>
+<p>Number of kills for the 99.9th percentile:</p>
+<p>&lt;math&gt;(0.99)^k = 1 \over 1000&lt;/math&gt; → &lt;math&gt;k \times \ln(0.99) = \ln(0.001)&lt;/math&gt; → &lt;math&gt;k \approx 687&lt;/math&gt;</p>
+<p>Note that only kills that increment the kill count contribute to bad luck mitigation. Dying or teleporting out at the same time that the boss dies does not contribute to the pity threshold, even if the player receives a Slayer experience drop from the kill.</p>
+<h2>Examples</h2>
+<h3>Pity drops</h3>
+<p>Some drops will become guaranteed at a specific threshold, typically at the normal drop rate of the item or twice of it. These can only drop once per account, and most are not tradeable.</p>
+<ul>
+<li><a href="../wiki/Vorkaths_head.html">Vorkath's head</a> typically has a drop rate of 1/50 from <a href="../wiki/Vorkath.html">Vorkath</a>, but is a guaranteed drop on the 50th kill.</li>
+<li><a href="../wiki/Kq_head.html">Kq head</a> is typically a 1/128 drop from the <a href="../wiki/Kalphite_Queen.html">Kalphite Queen</a>, but a <a href="../wiki/Kq_head_(tattered).html">Kq head (tattered)</a> is guaranteed on the 256th kill, which is sufficient for completing the Elite Desert Diary.</li>
+<li><a href="../wiki/Hunters_Rumours.html">Hunters' Rumours</a> require getting a special rare drop from each Hunter creature, which becomes a guaranteed drop after going twice the drop rate (e.g. a 1/20 drop is guaranteed on the 40th kill). Wearing the <a href="../wiki/Guild_hunter_outfit.html">guild hunter outfit</a> decreases the "pity threshold" count by 5%.</li>
+<li>The <a href="../wiki/Enhanced_quetzal_whistle_blueprint.html">enhanced quetzal whistle blueprint</a> is a 1/50 drop from a <a href="../wiki/Hunters_loot_sack.html">hunters' loot sack</a>, but an untradeable <a href="../wiki/Torn_enhanced_quetzal_whistle_blueprint.html">torn variant</a> is guaranteed on the 100th rumour. This can be used to make the <a href="../wiki/Enhanced_quetzal_whistle.html">whistle</a> for personal use, but cannot be sold. A <a href="../wiki/Torn_perfected_quetzal_whistle_blueprint.html">torn perfected blueprint</a> is also guaranteed after 250 rumours.</li>
+<li>During <a href="../wiki/Raging_Echoes_League.html">Raging Echoes League</a> all <a href="../wiki/Raging_Echoes_LeagueEcho_bosses_and_echo_equipment.html">echo equipment</a> had a guaranteed drop at double the normal drop rate.</li>
+<li>The first <a href="../wiki/Dossier.html">dossier</a> a player opens after reaching 100 <a href="../wiki/Yama.html">Yama</a> victories is guaranteed to drop the <a href="../wiki/Rite_of_vile_transference.html">rite of vile transference</a> if they have not received one already.</li>
+<li>The 25th <a href="../wiki/Reward_casket_(elite).html">Elite clue casket</a> or 10th <a href="../wiki/Reward_casket_(master).html">Master clue casket</a> is guaranteed to be a <a href="../wiki/Mimic.html">Mimic</a> if the player has not already encountered <a href="../wiki/The_Mimic.html">The Mimic</a>.</li>
+<li><a href="../wiki/Slepey_tablet.html">Slepey tablet</a> typically has a drop rate of 1/25 from <a href="../wiki/Phosanis_Nightmare.html">Phosani's Nightmare</a>, but is guaranteed to drop on the 25th kill. Players that already have 25 kill count, without having the tablet present and without having used the tablet on the <a href="../wiki/Drakans_medallion.html">Drakan's medallion</a>, will receive it on their next kill.</li>
+</ul>
+<h4>Pseudo-pity</h4>
+<p>Rather than outright guaranteeing a drop after certain amount of kills, some drops will improve their drop rates with each kill, usually to a point where the drop becomes very common.</p>
+<ul>
+<li><a href="../wiki/Thread_of_Elidinis.html">Thread of Elidinis</a> initially has a 1/10 drop rate from <a href="../wiki/Tombs_of_Amascut.html">Tombs of Amascut</a>, but scales with the number of raid completions up to 3/10 after completing 15 raids. The rate is reduced to 1/50 after receiving the first thread.</li>
+<li>The jewels for the <a href="../wiki/Keris_partisan.html">Keris partisan</a> follow a similar function, becoming about 3x more common as raid completions approach 75. They additionally have duplicate protection, so that each jewel is obtained at least once.</li>
+<li><a href="../wiki/The_Forgotten_Four.html">The Forgotten Four</a>'s tablets and quartz all become more common as more kill count is achieved, until the first one is obtained, after which more tablets won't appear and quartz will revert to 1/200.</li>
+<li>Finding skilling pets becomes 15 times more likely after reaching <a href="../wiki/200_million_experience.html">200 million experience</a> in the corresponding skill. Before that point, the chance increases marginally with every level, following the formula &lt;math&gt;\text{DropRate} = \frac{1}{\text{BaseChance} - (\text{SkillLevel} * 25)}&lt;/math&gt; where the base chance depends on the pet and activity.</li>
+</ul>
+<h3>Variance reduction</h3>
+<p>Rather than using a single rare drop, splitting a reward into multiple more common drops has the effect of reducing the variance of the distribution without changing the expected (average) number of kills. This means fewer players will be extremely unlucky and go many times over the drop rate, but also means fewer players will be extremely lucky and get the drop early. Additionally, it allows players to make progress over a series of kills.</p>
+<ul>
+<li><a href="../wiki/Brimstone_ring.html">Brimstone ring</a> is made by combining 3 drops from hydras, rather than a single drop. The <a href="../wiki/Hydras_eye.html">eye</a>, <a href="../wiki/Hydras_fang.html">fang</a>, and <a href="../wiki/Hydras_heart.html">heart</a> are dropped in order, and are dropped sequentially without duplicates until all 3 have been obtained.</li>
+<li>This also applies to the <a href="../wiki/Noxious_halberd.html">noxious halberd</a> from <a href="../wiki/Araxxor.html">Araxxor</a> and the <a href="../wiki/Abyssal_bludgeon.html">abyssal bludgeon</a> from the <a href="../wiki/Abyssal_Sire.html">Abyssal Sire</a>.</li>
+<li><a href="../wiki/Venator_bow.html">Venator bow</a> is made by combining 5 <a href="../wiki/Venator_shard.html">venator shard</a>s, which are individually a 1/100 drop rather than a single, rarer drop.</li>
+<li><a href="../wiki/The_Forgotten_Four.html">The Forgotten Four</a>'s vestiges progress in 3 stages of drops, with the first two drops giving the player a <a href="../wiki/Gold_ring.html">gold ring</a>. Once it has been rolled 3 times, their respective vestige will drop.</li>
+<li><a href="../wiki/Yama.html">Yama</a> drops <a href="../wiki/Oathplate_armour.html">oathplate armour</a> pieces as well as <a href="../wiki/Oathplate_shards.html">shards</a> to create the armour.</li>
+</ul>
+<h3>Duplicate protection</h3>
+<p>Some items that are all rolled from the same loot table, but are part of a set of items, will ensure the player completes the full set before allowing duplicate items to be dropped. This can greatly reduce the luck required to finish certain sets, as naturally getting the correct, different drop multiple times in a row is otherwise unlikely, such as at <a href="../wiki/Barrows.html">Barrows</a>.</p>
+<ul>
+<li>The <a href="../wiki/Lunar_Chest.html">rewards chest</a> from the <a href="../wiki/Moons_of_Peril.html">Moons of Peril</a> does not give duplicate pieces from a set until each piece in the set has been received at least once.</li>
+<li>The <a href="../wiki/Rewards_Chest_(Fortis_Colosseum).html">rewards chest</a> from the <a href="../wiki/Fortis_Colosseum.html">Fortis Colosseum</a> does not give duplicate pieces from the <a href="../wiki/Sunfire_fanatic_armour.html">sunfire fanatic armour</a> set until each piece in the set has been received at least once.</li>
+<li>When a piece of the <a href="../wiki/Pyromancer_outfit.html">pyromancer outfit</a> is rolled, the player will always be given the piece they have the least of.</li>
+<li>The <a href="../wiki/Guild_hunter_outfit.html">Guild hunter outfit</a>, <a href="../wiki/Lumberjack_outfit.html">Lumberjack outfit</a>, and Zealot's outfit will be obtained in a specific order without duplicate pieces.</li>
+<li><a href="../wiki/The_Fractured_Archive.html">The Fractured Archive</a>'s elemental fragments have duplicate protection so that each fragment is obtained at least once.</li>
+</ul>
+<h3>Other</h3>
+<ul>
+<li>The <a href="../wiki/Forestry_Shop.html">Forestry Shop</a> sells the rare untradeable <a href="../wiki/Fox_whistle.html">fox whistle</a> and <a href="../wiki/Golden_pheasant_egg.html">golden pheasant egg</a> for 75,000 <a href="../wiki/Anima-infused_bark.html">anima bark</a> each.</li>
+<li>The <a href="../wiki/Vale_Research_Exchange.html">Vale Research Exchange</a> fulfils a similar purpose for the respective rewards from <a href="../wiki/Vale_Totems.html">Vale Totems</a> minigame.</li>
+<li>The <a href="../wiki/Abyssal_lantern.html">Abyssal lantern</a> and <a href="../wiki/Abyssal_needle.html">Abyssal needle</a> can also be bought from <a href="../wiki/Apprentice_Felix.html">Apprentice Felix</a> for 1,500 and 750 <a href="../wiki/Abyssal_pearls.html">abyssal pearls</a> respectively, in case players do not obtain them from the <a href="../wiki/Rewards_Guardian.html">Rewards Guardian</a>.</li>
+<li>The <a href="../wiki/Rogues_Den.html">Rogues' Den</a> was changed in 2017 to reward <a href="../wiki/Rogues_equipment_crate.html">rogue's equipment crate</a>s which allow the player to select their reward rather than granting it randomly.</li>
+<li>Some players may humorously refer to the <a href="../wiki/Grand_Exchange.html">Grand Exchange</a> as bad luck mitigation.</li>
+</ul>
+<h2>See also</h2>
+<ul>
+<li><a href="../wiki/Drop_rate.html">Drop rate</a></li>
+<li><a href="../wiki/Duplicates.html">Duplicates</a></li>
+<li>Calculator:Dry calc</li>
+<li><a href="../wiki/Kill_count.html">Kill count</a></li>
+</ul>
+<p>Mechanics</p>
+</article>
+<footer>
+  Content from the <a href="https://oldschool.runescape.wiki">Old School RuneScape Wiki</a>,
+  CC BY-NC-SA 3.0. <a href="../llms.txt">llms.txt</a>
+</footer>
+</main>
+</body>
+</html>

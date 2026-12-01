@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Damage per second/Ranged - OSRS wiki archive</title>
+<meta name="description" content="DPS calculator This article is about calculating ranged damage output. Range damage is affected by the Equipment used, prayer , skill boosts and the monster being attacked. There a">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">OSRS wiki archive</a>
+  <div class="sub">offline copy, text edition</div>
+</header>
+<main>
+<article>
+<h1>Damage per second/Ranged</h1>
+<p>DPS calculator</p>
+<p>This article is about calculating ranged damage output. Range damage is affected by the Equipment used, <a href="../wiki/Prayer.html">prayer</a>, <a href="../wiki/Temporary_skill_boost.html">skill boosts</a> and the <a href="../wiki/Monster.html">monster</a> being attacked.</p>
+<p>There are various methods by which players can increase their potential '<a href="../wiki/Ranged.html">Ranged</a> damage'. The effects of most equipped items can be seen in the <a href="../wiki/Equipment_Stats.html">stats window</a> (labelled as Range: +x and Ranged strength: +x).</p>
+<h2>Calculating your ranged damage output</h2>
+<p>:Maximum ranged hit</p>
+<h3>Step four: Calculate the effective ranged attack</h3>
+<p>&lt;math&gt;\text{Effective Ranged Attack} =\left\lfloor (\left\lfloor (\text{Ranged Level}+\text{Boost})*\text{Prayer Bonus} \right\rfloor +\text{Atk Style}+8)*\text{Void Modifier} \right\rfloor&lt;/math&gt;</p>
+<p>If you are using the accurate attack style Atk Style is 3 while all other styles are 0.</p>
+<p>Void Modifier is 1 if not wearing void, 1.1 if wearing either full ranged void or full elite ranged void.</p>
+<p>'Prayer Multiplier:'</p>
+<table><tr><td><a href="../wiki/Sharp_Eye.html">Sharp Eye</a></td></tr><tr><td>1.05</td></tr><tr><td><a href="../wiki/Hawk_Eye.html">Hawk Eye</a></td></tr><tr><td>1.10</td></tr><tr><td><a href="../wiki/Eagle_Eye.html">Eagle Eye</a></td></tr><tr><td>1.15</td></tr><tr><td><a href="../wiki/Deadeye.html">Deadeye</a></td></tr><tr><td>1.18</td></tr><tr><td><a href="../wiki/Rigour.html">Rigour</a></td></tr><tr><td>1.20</td></tr></table>
+<p>Note that the only difference between effective ranged strength and effective ranged attack is the value for Rigour and void.</p>
+<h3>Step five: Calculate the Attack roll</h3>
+<p>&lt;math&gt;\text{Atk roll} =\left\lfloor \text{Effective Ranged Attack}*(\text{Equipment Ranged Attack}+64)*\text{Gear Bonus} \right\rfloor&lt;/math&gt;</p>
+<p>The Equipment Attack bonus can be found in the Equipment Stats window under the heading 'Attack Bonus'.</p>
+<p>The gear bonus is the same as in Step 2.</p>
+<p>Twisted bow accuracy modifier is also included in the gear bonus and does stack with slayer/salve (multiply by both modifiers). However, the tbow modifier is less straightforward to calculate as it is not constant: see it's page <a href="../wiki/Twisted_bow.html">here</a> to calculate it based on your opponent.  Thus it does not multiply your accuracy output, it just multiplies your attack roll.</p>
+<h3>Step six: Calculate the Defence roll</h3>
+<p>&lt;math&gt;\text{Def roll} =(\text{Target Defence Level}+9)*(\text{Target Ranged Defence Bonus}+64)&lt;/math&gt;</p>
+<p>Target's Defence is denoted by a shield icon on the target's wiki page.</p>
+<p>Target's ranged defence can be found under the 'Defensive stats' heading.</p>
+<h3>Step seven: Calculate the hit chance</h3>
+<p>'If Attack Roll &gt; Defence roll:'</p>
+<p>&lt;math&gt;\text{Hit Chance} =1-\frac{\text{Def roll} + 2}{2*(\text{Atk roll}+1)}&lt;/math&gt;</p>
+<p>'Else'</p>
+<p>&lt;math&gt;\text{Hit Chance} =\frac{\text{Atk roll}}{2*(\text{Def roll}+1)}&lt;/math&gt;</p>
+<h3>Step eight: Calculate the ranged damage output</h3>
+<p>&lt;math&gt;\text{Damage per hit} = \text{Hit Chance} * \Biggl(\frac{\text{Maximum hit}}{2}+\frac{\text{1}}{\text{Maximum hit}+1}\Biggr)&lt;/math&gt;</p>
+<p>To calculate the Damage Per Second, divide the Damage Per hit by the attack speed of the weapon in seconds. Note that the rapid attack style decreases the attack speed by 1 tick.</p>
+<p>Category:Ranged Category:Mechanics</p>
+<p>Combat Mechanics</p>
+</article>
+<footer>
+  Content from the <a href="https://oldschool.runescape.wiki">Old School RuneScape Wiki</a>,
+  CC BY-NC-SA 3.0. <a href="../llms.txt">llms.txt</a>
+</footer>
+</main>
+</body>
+</html>

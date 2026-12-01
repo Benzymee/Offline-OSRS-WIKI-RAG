@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maximum ranged hit - OSRS wiki archive</title>
+<meta name="description" content="&amp;lt;noinclude&amp;gt; 'Maximum ranged hit' is a term used to describe the highest amount of damage rangers can inflict. Currently, the maximum ranged hit in PvM is 110 with a zaryte cr">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">OSRS wiki archive</a>
+  <div class="sub">offline copy, text edition</div>
+</header>
+<main>
+<article>
+<h1>Maximum ranged hit</h1>
+<p>&lt;noinclude&gt; 'Maximum ranged hit' is a term used to describe the highest amount of damage rangers can inflict. Currently, the maximum ranged hit in PvM is 110 with a <a href="../wiki/Zaryte_crossbow.html">zaryte crossbow</a> and <a href="../wiki/Ruby_bolts_(e).html">enchanted ruby bolts</a>. In PvP, the max hit is ~79 with <a href="../wiki/Dragonstone_dragon_bolts_(e).html">dragonstone dragon bolts (e)</a> and max ranged damage gear.</p>
+<h2>Calculating your maximum ranged hit</h2>
+<p>&lt;/noinclude&gt;</p>
+<h3>Step one: Calculate the effective ranged strength</h3>
+<p>&lt;math&gt;\text{Effective Ranged Strength } =\Bigg \lfloor \bigg ( \Big \lfloor \big( \text{Ranged Level}+\text{Boost} \big) \times \text{Prayer Bonus} \Big \rfloor +\text{Atk Style} + 8  \bigg ) \times \text{Void Modifier} \Bigg \rfloor&lt;/math&gt;</p>
+<p>If you are using the accurate attack style Atk Style is 3 while all other styles are 0.</p>
+<p>Void Modifier is 1 if not wearing void, 1.1 if wearing full ranged void, or 1.125 if wearing full elite ranged void.</p>
+<p>'Ranged Level boost:' Temporary skill boost :Temporary skill boost/Ranged</p>
+<p>'Prayer Multiplier:'</p>
+<table><tr><td><a href="../wiki/Sharp_Eye.html">Sharp Eye</a></td></tr><tr><td>1.05</td></tr><tr><td><a href="../wiki/Hawk_Eye.html">Hawk Eye</a></td></tr><tr><td>1.10</td></tr><tr><td><a href="../wiki/Eagle_Eye.html">Eagle Eye</a></td></tr><tr><td>1.15</td></tr><tr><td><a href="../wiki/Deadeye.html">Deadeye</a></td></tr><tr><td>1.18</td></tr><tr><td><a href="../wiki/Rigour.html">Rigour</a></td></tr><tr><td>1.23</td></tr></table>
+<h3>Step two: Calculate the maximum hit</h3>
+<p>&lt;math&gt;\text{Maximum Hit} = \left\lfloor \left\lfloor 0.5+\frac{\text{Effective Ranged Strength} \times (\text{Equipment Ranged Strength}+64)}{640} \right\rfloor \times \text{Gear Bonus} \right\rfloor&lt;/math&gt;</p>
+<p>The maximum hit is the largest hit you can possibly do with the current setup. It can be tested by using the <a href="../wiki/Combat_dummy.html">Combat dummy</a> in a <a href="../wiki/Player-owned_house.html">Player-owned house</a>.</p>
+<p>The Equipment Ranged Strength can be found in the Equipment Stats window under 'Other bonuses'.</p>
+<p>If slaying monsters on task while wearing a <a href="../wiki/Black_mask_(i).html">Black mask (i)</a> or Slayer helm (i), the gear bonus is 1.15.</p>
+<p>If killing Undead monsters while wearing a Salve amulet (i) or Salve amulet (ei), the gear bonus is 7/6 (1.167) or 1.2 respectively.</p>
+<p>Note that these two bonuses DO NOT stack.</p>
+<p>In the wilderness, <a href="../wiki/Craws_bow.html">Craw's bow</a> and <a href="../wiki/Webweaver_bow.html">Webweaver bow</a> give a gear bonus of 1.5. This bonus stacks additively with a Black mask(i) or Slayer helm (i), for a total of 1.65, and multiplicatively with the Salve amulet (i) or (ei).</p>
+<p><a href="../wiki/Twisted_bow.html">Twisted bow</a> damage modifier is also included in the gear bonus and does stack with slayer/salve (multiply by both modifiers). However, the tbow modifier is less straightforward to calculate as it is not constant: see its page <a href="../wiki/Twisted_bow.html">here</a> to calculate it based on your opponent.</p>
+<h3>Step three: Calculate the bonus damage</h3>
+<p>&lt;math&gt;\text{Max Hit} = \big \lfloor \text{Base Damage} \times \text{Special Bonus} \big \rfloor&lt;/math&gt;</p>
+<p>The following special attack/effect bonuses apply, bolts 'only' apply when the special effect activates:</p>
+<table><tr><th>Attack/Effect</th></tr><tr><th>Multiplier</th></tr><tr><th>Special attacks</th></tr><tr><td><a href="../wiki/Dark_bow.html">Dark bow</a> (dragon arrows)</td></tr><tr><td>1.5</td></tr><tr><td>Dark bow (other arrows)</td></tr><tr><td>1.3</td></tr><tr><td><a href="../wiki/Zaryte_crossbow.html">Zaryte crossbow</a> (<a href="../wiki/Enchanted_bolts.html">enchanted bolts</a>)</td></tr><tr><td>1.1</td></tr><tr><th>Bolts' Special effects</th></tr><tr><td><a href="../wiki/Diamond_bolts_(e).html">Diamond bolts (e)</a></td></tr><tr><td>1.15</td></tr><tr><td><a href="../wiki/Dragonstone_bolts_(e).html">Dragonstone bolts (e)</a></td></tr><tr><td>1.45</td></tr><tr><td><a href="../wiki/Onyx_bolts_(e).html">Onyx bolts (e)</a></td></tr><tr><td>1.15</td></tr><tr><td><a href="../wiki/Opal_bolts_(e).html">Opal bolts (e)</a></td></tr><tr><td>1.25</td></tr></table>
+<h2>Trivia</h2>
+<ul>
+<li>If not for damage caps, the theoretical maximum ranged hit would be 3,817. This would require using a <a href="../wiki/Zaryte_crossbow.html">zaryte crossbow</a> and <a href="../wiki/Ruby_bolts_(e).html">ruby bolts (e)</a> in a maximum raid level and party size at <a href="../wiki/Tombs_of_Amascut.html">Tombs of Amascut</a>. The damaged Warden in phase 3 would have 17,350 Hitpoints, and ruby bolts (e) fired by a zaryte crossbow have a chance to deal 22% of the opponent's current health. Realistically, this damage is capped to 110, however.</li>
+</ul>
+<ul>
+<li>The theoretical maximum total damage from one ranged attack is 473, achievable by using the <a href="../wiki/Dragon_crossbow.html">Dragon crossbow</a> special attack on accurate with a Slayer helm (i), damaging 9 monsters on-task, dealing 67 damage to the primary target and 44 to the other 8.</li>
+</ul>
+<p>&lt;noinclude&gt; Category:Ranged Category:Mechanics</p>
+<p>Combat Mechanics &lt;/noinclude&gt;</p>
+</article>
+<footer>
+  Content from the <a href="https://oldschool.runescape.wiki">Old School RuneScape Wiki</a>,
+  CC BY-NC-SA 3.0. <a href="../llms.txt">llms.txt</a>
+</footer>
+</main>
+</body>
+</html>

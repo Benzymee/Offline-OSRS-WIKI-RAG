@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cache format - OSRS wiki archive</title>
+<meta name="description" content="This page describes the technical information about the RuneScape:Cache. The information is currently work-in-progress. Legacy cache format This cache format was used for builds '2">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">OSRS wiki archive</a>
+  <div class="sub">offline copy, text edition</div>
+</header>
+<main>
+<article>
+<h1>Cache format</h1>
+<p>This page describes the technical information about the RuneScape:Cache. The information is currently work-in-progress.</p>
+<h2>Legacy cache format</h2>
+<p>This cache format was used for builds '244' through '377'.</p>
+<p>There are 5 files as shown in the table below. The main data 'Cache' is separated into 'Archives', then individual 'Files'. The archives and files are defined by 'Index Files' which allow individual files to be accessed individually'.'</p>
+<table><tr><td>+</td></tr><tr><th>File</th></tr><tr><th>Contents</th></tr><tr><td>main_file_cache.dat</td></tr><tr><td>Actual game data</td></tr><tr><td>main_file_cache.idx0</td></tr><tr><td>Subarchives index</td></tr><tr><td>main_file_cache.idx1</td></tr><tr><td>Model index</td></tr><tr><td>main_file_cache.idx2</td></tr><tr><td>Animation index</td></tr><tr><td>main_file_cache.idx3</td></tr><tr><td>Sound index</td></tr><tr><td>main_file_cache.idx4</td></tr><tr><td>Map index</td></tr></table>
+<h3>Index files</h3>
+<p>Index files ('.idx') can be thought of as large Tables of Contents like you would see in a book. The index files are a series of bytes which tell where individual files are within the main data cache so that they can be retrieved and used. Without them, the main data cache is essentially an unorganized blob of bytes. By dividing the total number of bytes in an Index by 6, you can determine to the total amount of files within.</p>
+<table><tr><th>Index Format</th></tr><tr></tr><tr><td>'Information'</td></tr><tr><td>'Type'</td></tr><tr><td>'Description'</td></tr><tr><td>File Size</td></tr><tr><td>Medium (3 bytes)</td></tr><tr><td>The size of the file that this Index points to</td></tr><tr><td>Offset</td></tr><tr><td>Medium (3 bytes)</td></tr><tr><td>The first Sector of the file that this Index points to</td></tr><tr><td>'Example': Two indexes are highlighted in main_file_cache.idx0. The second Index shows that this file is 51,973 bytes in size</td></tr><tr></tr></table>
+<h3>Data files</h3>
+<p>The main data cache file ('main_file_cache.dat') contains all the game files including models, textures, and maps, as a series of Sectors. A Sector is a '520 byte block' of data that includes an '8 byte header' and '512 bytes data'. Multiple Sectors make up a single file, so the header of the Sector tells you which file it belongs to. Files can be extracted by combining all of the Sector's data for that file, then decompressing as required.</p>
+<table><tr><td>+</td></tr><tr><th>Sector Format</th></tr><tr></tr><tr><td>'Information'</td></tr><tr><td>'Type'</td></tr><tr><td>'Description'</td></tr><tr><td>File ID</td></tr><tr><td>Unsigned Short</td></tr><tr><td>The file that this Sector belongs to</td></tr><tr><td>Chunk ID</td></tr><tr><td>Unsigned Short</td></tr><tr><td>Which chunk of the file the data of the Sector is</td></tr><tr><td>Next Sector ID</td></tr><tr><td>Medium (3 bytes)</td></tr><tr><td>The next sector of data belonging to this file. A sector ID of '0' indicates end of file</td></tr><tr><td>Type ID</td></tr><tr><td>Unsigned Byte</td></tr><tr><td>The type of file this Sector belongs to. It is equal to the idx number + 1</td></tr><tr><td>Data</td></tr><tr><td>512 bytes</td></tr><tr><td>The raw data that this Section contains</td></tr></table>
+<h4>Example</h4>
+<p>An Index file defined a file with size 1,561 bytes at Sector 668. The starting position of the data buffer can be found by multiplying the starting Sector by 520, position 347,360 in this case. By looping through the Sectors and copying the data bits until reaching the end of file (EOF) Next Sector ID, the total data for file 4 is obtained.</p>
+<table><tr><td>+</td></tr><tr><th>Sector Example</th></tr><tr></tr><tr><td>Sector 0</td></tr><tr><td>Sector 1</td></tr><tr><td>Sector 2</td></tr><tr><td>Sector 3</td></tr><tr><td>File ID</td></tr><tr><td>4</td></tr><tr><td>4</td></tr><tr><td>4</td></tr><tr><td>4</td></tr><tr><td>Chunk ID</td></tr><tr><td>0</td></tr><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>Next Sector ID</td></tr><tr><td>669</td></tr><tr><td>670</td></tr><tr><td>671</td></tr><tr><td>0</td></tr><tr><td>Type ID</td></tr><tr><td>1</td></tr><tr><td>1</td></tr><tr><td>1</td></tr><tr><td>1</td></tr><tr><td>Data</td></tr><tr><td>512 bytes</td></tr><tr><td>512 bytes</td></tr><tr><td>512 bytes</td></tr><tr><td>25 bytes + 487 bytes 0</td></tr></table>
+<h3>Other files</h3>
+<h4>flo.dat</h4>
+<p>This file defines the floors used in game.</p>
+<h4>map_index</h4>
+<p>This file defines the map coordinates and which map files are used.</p>
+<table><tr><td>+</td></tr><tr><th>Map Index Format</th></tr><tr></tr><tr><td>'Information'</td></tr><tr><td>'Type'</td></tr><tr><td>'Description'</td></tr><tr><td>X Coordinate</td></tr><tr><td>Unsigned Byte</td></tr><tr><td>X coordinate of map region</td></tr><tr><td>Y Coordinate</td></tr><tr><td>Unsigned Byte</td></tr><tr><td>Y coordinate of map region</td></tr><tr><td>File ID</td></tr><tr><td>Unsigned Byte</td></tr><tr><td>The File ID's containing the map data</td></tr><tr><td>Member's Flag</td></tr><tr><td>Unsigned Byte</td></tr><tr><td>'0' if Member's region, '1' if F2P</td></tr></table>
+<h2>Utility methods</h2>
+<h4>getMedium</h4>
+<p>&lt;syntaxhighlight lang="java"&gt; public static int getMedium(ByteBuffer buf) { return ((buf.get &amp; 0xFF) &lt;&lt; 16) | ((buf.get &amp; 0xFF) &lt;&lt; 8) | (buf.get &amp; 0xFF); } &lt;/syntaxhighlight&gt;</p>
+<p>Mechanics</p>
+</article>
+<footer>
+  Content from the <a href="https://oldschool.runescape.wiki">Old School RuneScape Wiki</a>,
+  CC BY-NC-SA 3.0. <a href="../llms.txt">llms.txt</a>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hit delay - OSRS wiki archive</title>
+<meta name="description" content="'Hit delay' is measured in game ticks and is the amount of time an attack will be queued to an entity ( player or NPC) without doing damage. Specifically, hit delay measures the am">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">OSRS wiki archive</a>
+  <div class="sub">offline copy, text edition</div>
+</header>
+<main>
+<article>
+<h1>Hit delay</h1>
+<p>'Hit delay' is measured in game ticks and is the amount of time an attack will be queued to an entity (<a href="../wiki/Player_character.html">player</a> or NPC) without doing damage. Specifically, hit delay measures the amount of ticks an attack is processed on an entity without damaging it. Melee attacks damage an entity the very first tick that they are processed, and as such, are defined to have a hit delay of 0.</p>
+<p>The hit delay of distance attacks is typically variable based on the Chebyshev distance between the entity dealing the attack and the entity receiving the attack. The distance is typically measured edge-to-edge in <a href="../wiki/Game_square.html">game square</a>s, using the same edge for both entities. I.e. distance will be calculated using an NPC's closest edge to the player, and the player's furthest edge from the NPC. However, <a href="../wiki/Barrage_spells.html">barrage spells</a> and thralls are notable exceptions in that they calculate distance from the attacker to the defender's south-west tile, which causes abnormally long hit delay when attacking a large NPC from the north or east.</p>
+<h2>Processing order delay</h2>
+<p>Attacks will hit on different ticks depending on whether the attacking or defending entity is processed first in a tick. If the entity receiving the hit is processed earlier than the entity dealing the hit, then the hit will be delayed by an additional one tick.</p>
+<p>NPCs are processed earlier than players each tick, so this effect will make all hits on NPCs delayed by an additional one tick compared to the numbers listed in this article.</p>
+<p>In the case of PvP, PID will be the determining factor whether or not processing order delay will delay attacks by one tick.</p>
+<h2>Melee</h2>
+<p>When attacking using a melee weapon, with few exceptions such as the dragon claws special attack, the hit delay is 0 game ticks.This also applies to <a href="../wiki/Salamander.html">salamander</a>s, even when using their Flare (Ranged) and Blaze (Magic) attack styles.</p>
+<h2>Ranged</h2>
+<h3>Bows and crossbows</h3>
+<p>Bow and crossbow projectiles as well as the <a href="../wiki/Eclipse_atlatl.html">Eclipse Atlatl</a>, with the exception of the <a href="../wiki/Dark_bow.html">dark bow</a>'s second projectile, all follow this table:</p>
+<table><tr><th>Distance(squares)</th></tr><tr><th>Hit delay(game ticks)</th></tr><tr><td>1</td></tr><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>1</td></tr><tr><td>3</td></tr><tr><td>2</td></tr><tr><td>4</td></tr><tr><td>2</td></tr><tr><td>5</td></tr><tr><td>2</td></tr><tr><td>6</td></tr><tr><td>2</td></tr><tr><td>7</td></tr><tr><td>2</td></tr><tr><td>8</td></tr><tr><td>2</td></tr><tr><td>9</td></tr><tr><td>3</td></tr><tr><td>10</td></tr><tr><td>3</td></tr></table>
+<p>This delay follows this formula:</p>
+<p>:&lt;math&gt;\mathit{BowDelay} = 1+\left\lfloor \frac{3 + \mathit{Distance}}{6} \right\rfloor&lt;/math&gt;</p>
+<p>The special attacks of the <a href="../wiki/Armadyl_crossbow.html">Armadyl crossbow</a> and Zaryte Crossbow always have a hit delay of 2.</p>
+<p>The first hit of special attack of the <a href="../wiki/Webweaver_bow.html">webweaver bow</a> always has a hit delay of 1; the subsequent 3 hits land one tick later.</p>
+<h3>Dark bow</h3>
+<p>The <a href="../wiki/Dark_bow.html">dark bow</a> has a unique hit delay defined for its second projectile, and its two projectiles follow this table:</p>
+<table><tr><th>Distance</th></tr><tr><th>Hit delay(1st projectile)</th></tr><tr><th>Hit delay</th></tr><tr><td>1</td></tr><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>2</td></tr><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>2</td></tr><tr><td>2</td></tr><tr><td>4</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>5</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>6</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>7</td></tr><tr><td>2</td></tr><tr><td>4</td></tr><tr><td>8</td></tr><tr><td>2</td></tr><tr><td>4</td></tr><tr><td>9</td></tr><tr><td>3</td></tr><tr><td>4</td></tr><tr><td>10</td></tr><tr><td>3</td></tr><tr><td>5</td></tr></table>
+<p>The first projectile follows the standard bow projectile delay formula:</p>
+<p>:&lt;math&gt;\mathit{Bow Delay} = 1+ \left\lfloor \frac{3 + \mathit{Distance}}{6} \right\rfloor&lt;/math&gt;</p>
+<p>The second projectile follows a formula very similar to the magic formula:</p>
+<p>:&lt;math&gt;\mathit{DarkBowDelay} = 1+ \left\lfloor \frac{2 + \mathit{Distance}}{3} \right\rfloor&lt;/math&gt;</p>
+<h3>Chinchompas and thrown category weapons</h3>
+<p>Chinchompas and thrown weapons (knives, <a href="../wiki/Dart.html">dart</a>s, <a href="../wiki/Thrownaxe.html">thrownaxe</a>s, and the <a href="../wiki/Toxic_blowpipe.html">toxic blowpipe</a>) have the following hit delay:</p>
+<table><tr><th>Distance(squares)</th></tr><tr><th>Hit delay(game ticks)</th></tr><tr><td>1</td></tr><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>1</td></tr><tr><td>3</td></tr><tr><td>1</td></tr><tr><td>4</td></tr><tr><td>1</td></tr><tr><td>5</td></tr><tr><td>1</td></tr><tr><td>6</td></tr><tr><td>2</td></tr><tr><td>7</td></tr><tr><td>2</td></tr><tr><td>8</td></tr><tr><td>2</td></tr><tr><td>9</td></tr><tr><td>2</td></tr><tr><td>10</td></tr><tr><td>2</td></tr></table>
+<p>Reflist</p>
+<p>This delay follows the formula:</p>
+<p>:&lt;math&gt;\mathit{ThrownDelay} = 1+ \left\lfloor \frac{\mathit{Distance}}{6} \right\rfloor&lt;/math&gt; :</p>
+<h3>Ballistae</h3>
+<p><a href="../wiki/Ballista.html">Ballista</a>e have the following hit delay:</p>
+<table><tr><th>Distance(squares)</th></tr><tr><th>Hit delay(game ticks)</th></tr><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>2</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>2</td></tr><tr><td>4</td></tr><tr><td>2</td></tr><tr><td>5</td></tr><tr><td>3</td></tr><tr><td>6</td></tr><tr><td>3</td></tr><tr><td>7</td></tr><tr><td>3</td></tr><tr><td>8</td></tr><tr><td>3</td></tr><tr><td>9</td></tr><tr><td>3</td></tr><tr><td>10</td></tr><tr><td>3</td></tr></table>
+<h3>Skeletal Thralls</h3>
+<p>Thralls calculate hit delay using its distance from an NPC's south-west tile, and their damage processes 1 tick later regardless of the defending monster's NPC index.</p>
+<table><tr><th>Distance</th></tr><tr><th>Hit delay</th></tr><tr><td>1</td></tr><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>1</td></tr><tr><td>3</td></tr><tr><td>1</td></tr><tr><td>4</td></tr><tr><td>1</td></tr><tr><td>5</td></tr><tr><td>2</td></tr><tr><td>6</td></tr><tr><td>2</td></tr><tr><td>7</td></tr><tr><td>2</td></tr><tr><td>8</td></tr><tr><td>2</td></tr><tr><td>9</td></tr><tr><td>2</td></tr><tr><td>10</td></tr><tr><td>2</td></tr><tr><td>11</td></tr><tr><td>3</td></tr></table>
+<h3>Tonalztics of Ralos</h3>
+<p>The <a href="../wiki/Tonalztics_of_Ralos.html">tonalztics of Ralos</a> has a fixed hit delay of 2 ticks regardless of distance.</p>
+<h3>Dwarf multicannon</h3>
+<p>The <a href="../wiki/Dwarf_multicannon.html">dwarf multicannon</a>, despite being able to attack targets at distances as far away as 19 tiles, does not have any hit delay.</p>
+<h2>Magic</h2>
+<p>Most magic projectiles, including spells and projectiles from powered staves (except <a href="../wiki/Tumekens_shadow.html">Tumeken's shadow</a> and the <a href="../wiki/Eye_of_Ayak.html">eye of Ayak</a>, see below), follow this table.</p>
+<table><tr><th>Distance(squares)</th></tr><tr><th>Hit delay(game ticks)</th></tr><tr><td>1</td></tr><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>2</td></tr><tr><td>4</td></tr><tr><td>2</td></tr><tr><td>5</td></tr><tr><td>3</td></tr><tr><td>6</td></tr><tr><td>3</td></tr><tr><td>7</td></tr><tr><td>3</td></tr><tr><td>8</td></tr><tr><td>4</td></tr><tr><td>9</td></tr><tr><td>4</td></tr><tr><td>10</td></tr><tr><td>4</td></tr><tr><td>11</td></tr><tr><td>5</td></tr><tr><td>12</td></tr><tr><td>5</td></tr><tr><td>13</td></tr><tr><td>5</td></tr><tr><td>14</td></tr><tr><td>6</td></tr><tr><td>15</td></tr><tr><td>6</td></tr></table>
+<p>Reflist This gives this likely formula:</p>
+<p>:&lt;math&gt;\mathit{MagicDelay} = 1+ \left\lfloor \frac{1 + \mathit{Distance}}{3} \right\rfloor&lt;/math&gt;</p>
+<p>However, <a href="../wiki/Demonbane_spells.html">demonbane spells</a> from the <a href="../wiki/Arceuus_spellbook.html">Arceuus spellbook</a>, as well as the special attacks of the <a href="../wiki/Volatile_Nightmare_staff.html">volatile</a> and <a href="../wiki/Eldritch_Nightmare_staff.html">eldritch Nightmare staves</a>, have a hit delay of 2 ticks regardless of the distance between the caster and target. <a href="../wiki/Grasp_spells.html">Grasp spells</a> have a hit delay of 1 tick in the same fashion.</p>
+<h3>Tumeken's shadow</h3>
+<p>Attacks with <a href="../wiki/Tumekens_shadow.html">Tumeken's shadow</a> are always 1 tick slower than the magic attacks listed above, thus following this table.</p>
+<table><tr><th>Distance(squares)</th></tr><tr><th>Hit delay(game ticks)</th></tr><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>3</td></tr><tr><td>3</td></tr><tr><td>4</td></tr><tr><td>3</td></tr><tr><td>5</td></tr><tr><td>4</td></tr><tr><td>6</td></tr><tr><td>4</td></tr><tr><td>7</td></tr><tr><td>4</td></tr><tr><td>8</td></tr><tr><td>5</td></tr><tr><td>9</td></tr><tr><td>5</td></tr><tr><td>10</td></tr><tr><td>5</td></tr></table>
+<p>This gives the likely formula: :&lt;math&gt;\mathit{MagicDelay} = 2+ \left\lfloor \frac{1 + \mathit{Distance}}{3} \right\rfloor&lt;/math&gt;</p>
+<h3>Eye of Ayak</h3>
+<p>Attacks with the <a href="../wiki/Eye_of_Ayak.html">Eye of Ayak</a> follow this table.</p>
+<table><tr><th>Distance(squares)</th></tr><tr><th>Hit delay(game ticks)</th></tr><tr><td>1</td></tr><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>1</td></tr><tr><td>3</td></tr><tr><td>2</td></tr><tr><td>4</td></tr><tr><td>2</td></tr><tr><td>5</td></tr><tr><td>2</td></tr><tr><td>6</td></tr><tr><td>2</td></tr><tr><td>7</td></tr><tr><td>2</td></tr><tr><td>8</td></tr><tr><td>2</td></tr></table>
+<h3>Zorya's tome</h3>
+<p>Attacks with <a href="../wiki/Zoryas_tome.html">Zorya's tome</a> follow this table.</p>
+<table><tr><th>Distance(squares)</th></tr><tr><th>Hit delay(game ticks)</th></tr><tr><td>1</td></tr><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>1</td></tr><tr><td>3</td></tr><tr><td>1</td></tr><tr><td>4</td></tr><tr><td>1</td></tr><tr><td>5</td></tr><tr><td>2</td></tr><tr><td>6</td></tr><tr><td>2</td></tr><tr><td>7</td></tr><tr><td>2</td></tr><tr><td>8</td></tr><tr><td>2</td></tr><tr><td>9</td></tr><tr><td>2</td></tr></table>
+<h3>Shield specials</h3>
+<p>Shield special attacks such as the <a href="../wiki/Dragonfire_shield.html">dragonfire shield</a>, <a href="../wiki/Dragonfire_ward.html">dragonfire ward</a>, and <a href="../wiki/Ancient_wyvern_shield.html">ancient wyvern shield</a> follow this table.</p>
+<table><tr><th>Distance(squares)</th></tr><tr><th>Hit delay(game ticks)</th></tr><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>3</td></tr><tr><td>3</td></tr><tr><td>4</td></tr><tr><td>3</td></tr><tr><td>5</td></tr><tr><td>3</td></tr><tr><td>6</td></tr><tr><td>3</td></tr><tr><td>7</td></tr><tr><td>3</td></tr><tr><td>8</td></tr><tr><td>4</td></tr><tr><td>9</td></tr><tr><td>4</td></tr><tr><td>10</td></tr><tr><td>4</td></tr></table>
+<p>This gives the likely formula: :&lt;math&gt;2 + \left\lfloor \frac{4+\mathit{Distance}}{6} \right\rfloor&lt;/math&gt;</p>
+<h3>Ghostly Thralls</h3>
+<p>Thralls calculate hit delay using its distance from an NPC's south-west tile, and their damage processes 1 tick later regardless of the defending monster's NPC index.</p>
+<table><tr><th>Distance</th></tr><tr><th>Hit delay</th></tr><tr><td>1</td></tr><tr><td>0</td></tr><tr><td>2</td></tr><tr><td>0</td></tr><tr><td>3</td></tr><tr><td>0</td></tr><tr><td>4</td></tr><tr><td>0</td></tr><tr><td>5</td></tr><tr><td>0</td></tr><tr><td>6</td></tr><tr><td>0</td></tr><tr><td>7</td></tr><tr><td>1</td></tr><tr><td>8</td></tr><tr><td>1</td></tr><tr><td>9</td></tr><tr><td>1</td></tr><tr><td>10</td></tr><tr><td>1</td></tr><tr><td>11</td></tr><tr><td>1</td></tr></table>
+<p>Category:Mechanics Combat Mechanics</p>
+</article>
+<footer>
+  Content from the <a href="https://oldschool.runescape.wiki">Old School RuneScape Wiki</a>,
+  CC BY-NC-SA 3.0. <a href="../llms.txt">llms.txt</a>
+</footer>
+</main>
+</body>
+</html>

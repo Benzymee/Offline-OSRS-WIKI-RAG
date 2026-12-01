@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drop rate - OSRS wiki archive</title>
+<meta name="description" content="The 'drop rate' is the frequency at which a monster is expected to yield a certain item when killed by players. When calculating a drop rate, divide the number of times you have go">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">OSRS wiki archive</a>
+  <div class="sub">offline copy, text edition</div>
+</header>
+<main>
+<article>
+<h1>Drop rate</h1>
+<p>The 'drop rate' is the frequency at which a <a href="../wiki/Monster.html">monster</a> is expected to yield a certain item when killed by players. When calculating a drop rate, divide the number of times you have gotten the certain item, by the total number of that monster that you have killed. For example:</p>
+<ul>
+<li><a href="../wiki/Bones.html">Bones</a> have a 100% drop rate from <a href="../wiki/Chicken.html">chicken</a>s.</li>
+<li><a href="../wiki/Feather.html">Feather</a>s have approximately a 75% drop rate from chickens.</li>
+</ul>
+<h2>Drop rate</h2>
+<p>All items have a chance of being dropped that is expressible as a fraction (ex. 1/5 or "1 in 5") —their 'drop rate'. Drop rates such as "1 in 5" do not guarantee such a drop will be obtained after 5 kills. Instead, it can be thought that on average, a player would receive the drop once per 5 kills, with the chance to receive more or less. For any drop that isn't extremely common, drop rates can be thought of to show how many kills it would take for a 63.2% chance at receiving at least one of the item (as explained below).</p>
+<p>Drop rates are treated independently from one to the next; meaning no previous drops decrease or increase the drop rates for future kills. While a player killing such a creature 30 times and not obtaining such a drop is unlikely, the players' chance of their next kill obtaining the drop remains the same. An exception to this is if there is a <a href="../wiki/Bad_luck_mitigation.html">bad luck mitigation</a> mechanic listed on certain monsters and events; this will increase the chance of receiving a drop after a dry streak.</p>
+<p>While somewhat counter-intuitive, probability itself cannot be simply multiplied per drop. For example if one were to calculate the chance of receiving a drop at least once after 100 kills as 10%, it would not become 20% after 200 kills. If it was additive, then the chance after 1100 kills would be 110%, which is impossible as probabilities are 'always' equal to or between 0 and 1.</p>
+<h3>Common Terms</h3>
+<p>A common list of terms is provided below:</p>
+<ul>
+<li>'Average' or 'Expectation' is fairly intuitive, though not to be confused with the probability; if players seek a 1 in 5 drop and kill a monster 10 times, the average would be 2 drops, though a player could receive more or less. However the average doesn't refer to a specific outcome, for example, killing a monster with a 1 in 5 drop 3 times, would yield 0.6 of that drop on average, which is impossible as an outcome itself.</li>
+<li>'Probability' or 'Chance' refers to the likelihood of a specific outcome occurring. This can never be below zero or above one.</li>
+<li>'Independent/Dependent' refers to two events influence each others outcome. Generally drops are treated independently.</li>
+<li>'Probability Distribution' is a mathematical function that defines the probabilities of certain occurrences in specific circumstances, such as the commonly used binomial distribution.</li>
+</ul>
+<h3>50/50 Chance</h3>
+<p>Perhaps a helpful statistic in understanding drop rates is the number of kills required to yield a 50/50 chance of dropping at least one of the desired item. This can be found using the following formula:</p>
+<p>&lt;math&gt;\frac{\log(0.5)}{\log\left(1 - \frac{n}{d} \right) \times r} &lt;/math&gt; where 0.5 represents the 50% probability, n is the rarity numerator, d is the rarity denominator, and r is the number of rolls per kc. The base of the logarithm is arbitrary, assuming it is the same on both sides of the fraction.</p>
+<p>So for example, since the <a href="../wiki/Elysian_sigil.html">Elysian sigil</a> has a drop rate of 1/4,095, and killing the <a href="../wiki/Corporeal_Beast.html">Corporeal Beast</a> offers one roll per kill, the amount of kills needed to achieve a 50/50 chance at the sigil drop is &lt;math&gt;\frac{\log(0.5)}{\log\left(1 - \frac{n}{d} \right) \times r} = \frac{-0.301...}{\log\left(1 - \frac{1}{4095} \right) \times 1} = \frac{-0.301...}{\log\left(\frac{4094}{4095} \right)} = \frac{-0.301...}{-0.00010607...} \approx 2838 &lt;/math&gt;</p>
+<p>So you would need to kill the Corporeal Beast 2,838 times before getting a coin flip's chance at the sigil drop; and you have the same probability of getting no sigil after 5,676 kills (2,838 × 2) as you do flipping a coin twice and getting heads both times.</p>
+<h2>Calculating the odds of receiving items</h2>
+<p>Calculator:Dry calc If the <a href="../wiki/King_Black_Dragon.html">King Black Dragon</a> is expected to drop a <a href="../wiki/Draconic_visage.html">draconic visage</a> once out of 5,000 kills, then the probability of getting a drop from one kill is as follows:</p>
+<p>:&lt;math&gt; \begin{align} &amp; 1-\left(1-\frac{1}{5000}\right)^{1} \\ = &amp; \ 1-\left(\frac{4999}{5000}\right)^{1}\\ = &amp; \ 1 - 0.9998 \\ = &amp; \ 0.0002 \\ \end{align} &lt;/math&gt;</p>
+<p>That is 0.02%. To find the drop chance in 5,000 kills, the expression inside the parenthesis can be raised to the 5,000th power, which yields a meagre 63.2% chance of getting a draconic visage, i.e. &lt;math&gt;1-\left(\frac{4999}{5000}\right)^{5000} \approx 0.632&lt;/math&gt;.</p>
+<p>More generally, while not holding true for extremely common drops, the chance of obtaining at least one drop, of chance &lt;math&gt;\frac{1}{n}&lt;/math&gt; once you have &lt;math&gt;n&lt;/math&gt; kills trends towards &lt;math&gt;1-\frac{1}{e}\approx0.6321...&lt;/math&gt; or &lt;math&gt;63.212%&lt;/math&gt;. This estimation becomes accurate extremely quickly for even moderately rare drops. This value can be determined by determining following limit.</p>
+<p>&lt;math&gt;\lim_{x\to \infty }{\left(1-\left(\frac{x-1}{x}\right)^{x}\right)}=1-\frac{1}{e}\approx0.6321...&lt;/math&gt;</p>
+<p>In another example, the probability of receiving at least one <a href="../wiki/Draconic_visage.html">draconic visage</a> in a task of 234 <a href="../wiki/Skeletal_Wyvern.html">Skeletal Wyvern</a>s can be received by changing the drop rate and kill count in the equation:</p>
+<p>:&lt;math id="= &amp; \ 1-\left(\frac{5000}{5000}\-\frac{4999}{5000}\right)\\"&gt; \begin{align} &amp; 1 - (1 - 0.0001)^{234} \\ = &amp; \ 1 - 0.9999^{234} \\ \approx &amp; \ 1 - 0.976871 \\ \approx &amp; \ 0.023129 \end{align} &lt;/math&gt;</p>
+<p>Therefore, there is approximately a 2.3% chance of receiving at least one draconic visage during this task.</p>
+<h3>Dry streaks and the odds of receiving a drop</h3>
+<p>It is crucial to understand that there is a difference between the odds of receiving a drop &lt;math&gt;P(X&gt;0)&lt;/math&gt; and receiving exactly one drop &lt;math&gt;P(X=1)&lt;/math&gt;. Hence the probabilities are not the same. The example above calculates the odds of receiving any amount of visages from 1 to 5000, i.e. the odds of not going empty-handed. The term &lt;math&gt;\left(\frac{4999}{5000}\right)^{5000} \approx 0.368&lt;/math&gt; seen in the expression above describes the probability of not receiving an item &lt;math&gt;P(X=0)&lt;/math&gt;or more commonly spoken of as a dry streak of length 5000.</p>
+<h3>Binomial model</h3>
+<p>Given a known drop rate of &lt;math&gt;\frac{1}{x}&lt;/math&gt;, the chance of receiving such an item &lt;math&gt;k&lt;/math&gt; times in &lt;math&gt;n&lt;/math&gt; kills can be calculated using binomial distribution. All the examples above are special cases where the amount of drops, &lt;math&gt;k=0&lt;/math&gt; or &lt;math&gt;k&gt;0&lt;/math&gt;. For finding the probability of obtaining an item at least once, rather than a specified number of times, the binomial coefficient can be simplified into this equation:</p>
+<p>:&lt;math&gt;1 - (1 - p)^x&lt;/math&gt;, where &lt;math&gt;(1-p)^x&lt;/math&gt; is calculating the probability of not receiving the item, and that is used to calculate the inverse.</p>
+<p>The probability of receiving an item &lt;math&gt;k&lt;/math&gt; times in &lt;math&gt;n&lt;/math&gt; kills with a drop rate of &lt;math&gt;\frac{1}{x} = p&lt;/math&gt; follows:</p>
+<p>:&lt;math&gt; \binom n k p^k(1-p)^{n-k}&lt;/math&gt;, where &lt;math&gt;\binom n k =\frac{n!}{k!(n-k)!}&lt;/math&gt;</p>
+<p>As this formula can be rather tedious to work by hand, many prefer using a binomial probability calculator where you enter &lt;math&gt;p&lt;/math&gt;,&lt;math&gt;n&lt;/math&gt;and &lt;math&gt;k&lt;/math&gt;.</p>
+<h3>Reaching a percentile</h3>
+<p>Similarly, the number of King Black Dragons needed to kill to have a 90% probability of getting one when you kill them:</p>
+<p>:&lt;math&gt; \begin{align} 1-\left(1-\frac{1}{5000}\right)^{x} &amp;= 0.90 \\ x &amp;= \frac{\log(1-0.9)}{\log(\frac{4999}{5000})} \\ x &amp;= 11511.774\ldots \approx 11512 \end{align} &lt;/math&gt;</p>
+<p>This yields the answer 11,512 meaning that you need to kill 11,512 for at least 90% chance of getting a draconic visage.</p>
+<h3>Back to back drops</h3>
+<p>Again, using the <a href="../wiki/King_Black_Dragon.html">King Black Dragon</a> expected to drop a <a href="../wiki/Draconic_visage.html">draconic visage</a> once out of 5,000 kills, the probability of getting said drop twice from two kills or back-to-back is as follows:</p>
+<p>:&lt;math&gt; \left(\frac{1}{5000}\right)^{2} =\ 0.00000004 = 0.000004\% &lt;/math&gt;</p>
+<p>For a back to back streak of any desired length, simply exchange the exponent. This is equivalent to using the binomial model and solving for the probability of receiving an item &lt;math&gt;n&lt;/math&gt; times in &lt;math&gt;n&lt;/math&gt;attempts.</p>
+<h2>Expected Waiting Time</h2>
+<p>The Expected Waiting Time (notated &lt;math&gt;E[T]&lt;/math&gt;) is the  of kills/rolls/gambles to receive an item or collection of items from a drop table. The formulas to calculate the expected waiting time vary based on the specifics of the item(s) desired, their drop rate, and the drop table mechanics involved.</p>
+<h3>Singular Item</h3>
+<p>The expected waiting time to receive a singular item is the expected value of the geometric distribution with probability &lt;math&gt;p&lt;/math&gt;.</p>
+<p>&lt;math&gt;E[T(p)] = \frac{1}{p}&lt;/math&gt;</p>
+<p>Example: What is the expected number of kills of <a href="../wiki/Corporeal_Beast.html">Corporeal Beast</a> to receive at least one <a href="../wiki/Elysian_sigil.html">Elysian sigil</a>?</p>
+<p>&lt;math&gt;p = \frac{1}{4095}&lt;/math&gt;</p>
+<p>&lt;math&gt;E[T(p)] = \frac{1}{\frac{1}{4095}} = 4095 &lt;/math&gt;</p>
+<h3>Classical Coupon Collector's Problem</h3>
+<p>The expected waiting time to receive at least one of each of &lt;math&gt;n&lt;/math&gt; distinct items can be found in the mathematical literature under solutions to the Coupon collector's problem. The solution to the classical coupon collector's problem (CCCP) is:</p>
+<p>&lt;math&gt;E[T_n] = n\sum_{i=1}^{n}\frac{1}{i}&lt;/math&gt;</p>
+<p>Example: How many pieces of the <a href="../wiki/Evil_chicken_outfit.html">Evil chicken outfit</a> on average should a player have received to expect to have receive at least one of all 4 pieces?</p>
+<p>&lt;math&gt;E[T_4] = 4\sum_{i=1}^{4}\frac{1}{i} = 4H_4&lt;/math&gt;{{efn|&lt;math&gt;\sum_{i=1}^{n}\frac{1}{i}&lt;/math&gt; will often be notated &lt;math&gt;H_n&lt;/math&gt; where &lt;math&gt;H_n&lt;/math&gt; is the &lt;math&gt;n&lt;/math&gt;th Harmonic number}} &lt;math&gt; = \frac{25}{3} \approx&lt;/math&gt; 8.3333</p>
+<h3>Multiple Items from Unequal Distributions</h3>
+<p>The CCCP assumes at each instance the collector receives a coupon. ie. &lt;math&gt;p_1 + p_2 + \cdots + p_n = 1&lt;/math&gt; where &lt;math&gt;p_i&lt;/math&gt; is the probability of receiving the &lt;math&gt;i&lt;/math&gt;th item. It also assumes that &lt;math&gt;p_1 = p_2 = \cdots = p_n&lt;/math&gt;. However, often the set of items of interest is often only a subset of the overall drop table. ie. &lt;math&gt;p_1 + p_2 + \cdots + p_n &lt; 1&lt;/math&gt; and the probabilities of each item in the set are often not equal. The following two formulas solve for these issues</p>
+<p>::*Let &lt;math&gt;S_i = \left\{ J \subseteq \left\{1, \cdots , i\right\}\right\}&lt;/math&gt;. ie. All combinations of subsets of items of size &lt;math&gt;i&lt;/math&gt;.</p>
+<p>&lt;math&gt;p_0 = 1 - \sum_{i=1}^{n}p_i&lt;/math&gt;.</p>
+<p>&lt;math&gt;P_J = \sum_{j \in J}p_j&lt;/math&gt;.</p>
+<p>&lt;math&gt;E[T_n(P)] = \sum_{i=0}^{n-1} (-1)^{n-1-i}\sum_{J \in S_i} \frac{1}{1-(p_0+P_J)}&lt;/math&gt;</p>
+<p>This formula grows rapidly with the size of the set of items of interest. After a modest number of items it becomes intractable even for powerful computers. However, for most drop sets of &lt; ~10 items it is trivially solved. An alternate formula using  can solve larger sets using numerical approximation methods.</p>
+<p>&lt;math&gt;E[T_n(P)] = \int_0^{\infty}\left(1-\prod_{i=1}^n\left(1-e^{-p_it}\right)\right)dt&lt;/math&gt;</p>
+<p>Example: What is the expected number of kills of <a href="../wiki/Corporeal_Beast.html">Corporeal Beast</a> to receive at least one of each sigil, a <a href="../wiki/Spirit_shield.html">Spirit shield</a>, and a <a href="../wiki/Holy_elixir.html">Holy elixir</a>?</p>
+<p>&lt;math&gt;n = 5&lt;/math&gt;</p>
+<p>&lt;math&gt;P = \left\{\frac{1}{4095}, \frac{1}{1365}, \frac{1}{1365}, \frac{8}{512}, \frac{3}{512}\right\}&lt;/math&gt;</p>
+<p>&lt;math&gt;E[T_n(P)] = \int_0^{\infty}\left(1-\left(1-e^{-\frac{t}{4095}}\right)\left(1-e^{-\frac{t}{1365}}\right)^{2}\left(1-e^{-\frac{8t}{512}}\right)\left(1-e^{-\frac{3t}{512}}\right)\right)dt \approx&lt;/math&gt; 4680.4</p>
+<h3>Multiple Copies of Items and Sets</h3>
+<p>There are some bosses in the game which have drops which are always received in a sequential order without duplicates. For example <a href="../wiki/Abyssal_Sire.html">Abyssal sire</a> and <a href="../wiki/Araxxor.html">Araxxor</a> will drop the <a href="../wiki/Abyssal_bludgeon.html">Abyssal bludgeon</a> and <a href="../wiki/Noxious_halberd.html">Noxious halberd</a> pieces in order. When modeling these expected waiting time for sets which include these items they can be thought of as a single item which must be receive a certain multiple of times. To calculate the expected waiting time of a set of items which are desired in different quantities the following formula can be applied.</p>
+<p>::*Let &lt;math&gt;K&lt;/math&gt; be the set of quotas desired for each item with &lt;math&gt;k_i&lt;/math&gt; being the quota for the &lt;math&gt;i&lt;/math&gt;th item.</p>
+<p>::*Let &lt;math&gt;T_n^{(K)}(P)&lt;/math&gt; be the random variable for the waiting time to complete &lt;math&gt;k_i&lt;/math&gt; copies of the the &lt;math&gt;i&lt;/math&gt;th item.</p>
+<p>::*Let &lt;math&gt;e_{k}(x)&lt;/math&gt; be &lt;math&gt;1 + x + \frac{x^{2}}{2!} + \cdots + &lt;/math&gt; &lt;math&gt;\frac{x^{k}}{k!}&lt;/math&gt;, the &lt;math&gt;k&lt;/math&gt;th order Taylor polynomial of the exponential function.</p>
+<p>&lt;math&gt;E[T_n^{(K)}(P)] = \int_{0}^{\infty} \left[1 - \prod_{i=1}^{m}\left(1 - e^{-p_i t} e_{k_i-1}(p_i t)\right)\right] dt&lt;/math&gt;</p>
+<p>Example: A team of 2 Group ironmen  want to collect 2 sets of <a href="../wiki/Bandos_chestplate.html">Bandos chestplate</a>, <a href="../wiki/Bandos_tassets.html">Bandos tassets</a>, <a href="../wiki/Bandos_hilt.html">Bandos hilt</a></p>
+<p>&lt;math&gt;P = \left\{\frac{1}{308}, \frac{1}{308}, \frac{1}{512}\right\}&lt;/math&gt;</p>
+<p>&lt;math&gt;E[T_3^{(2)}(P)] = \int_{0}^{\infty} \left[1 - \left(1 - e^{-\frac{t}{308}}\left(1+\frac{t}{308}\right)\right)^{2}\left(1 - e^{-\frac{t}{512}}\left(1+\frac{t}{512}\right)\right)\right] dt \approx&lt;/math&gt; 1259.5</p>
+<p>Example: A player wants to collect the Araxite fang and Complete a <a href="../wiki/Noxious_halberd.html">Noxious halberd</a>.</p>
+<p>&lt;Math&gt;P = \left\{\frac{1}{600}, \frac{1}{200}\right\}&lt;/math&gt;</p>
+<p>&lt;math&gt;K = \left\{1, 3\right\}&lt;/math&gt;</p>
+<p>&lt;math&gt;E[T_4^{(K)}(P)] = \int_{0}^{\infty}\left[1-\left(1-e^{-\frac{t}{600}}\right)\left(1-e^{-\frac{t}{200}}\left(1+\frac{t}{200}+\frac{t^2}{80000}\right)\right)\right]dt =&lt;/math&gt; 853.125</p>
+<p>Another use case for this unequal quotas formula is when players are interested in completing a particular section of the <a href="../wiki/Collection_log.html">Collection log</a> while also obtaining a certain number of duplicates of specific items for other uses. For example an Ironman wants to complete the <a href="../wiki/Gloughs_experiments.html">Glough's experiments</a> section of the Collection log while also obtaining 4 total Zenite shard.</p>
+<h3>Multiple Arrivals</h3>
+<p>Some content such as Treasure trials, <a href="../wiki/Barrows.html">Barrows</a>, and <a href="../wiki/Zulrah.html">Zulrah</a> drops items in groups.</p>
+<p>::*Let &lt;math&gt;S \subseteq \{1,\dots,n\}&lt;/math&gt;</p>
+<p>::*Let &lt;math&gt;q(S)&lt;/math&gt; be the probability to receive a drop with none of the items in &lt;math&gt;S&lt;/math&gt;.</p>
+<p>&lt;math&gt;E[T] = \sum_{S \neq \emptyset}(-1)^{\left|S\right|+1}\frac{1}{1 - q(S)}&lt;/math&gt;</p>
+<p>When developing the specific formula for &lt;math&gt;q(S)&lt;/math&gt; content such as Zulrah has groups that are drawn independently with replacement. Treasure trails has groups which are also drawn with replacement, but are variable in size. Barrows is drawn without replacement within each group.</p>
+<p>For the basic independent replacement draws:</p>
+<p>::*Let &lt;math&gt;g&lt;/math&gt; be the number of rolls for items available in each group.</p>
+<p>&lt;math&gt;q(S) = \left(1 - \sum_{i \in S} p_i\right)^g&lt;/math&gt;</p>
+<p>For Treasure trails:</p>
+<p>::*Let &lt;math&gt;g&lt;/math&gt; be the median number of rolls for items from each clue.</p>
+<p>&lt;math&gt;q(S) = \frac{1}{3} \left(\left(1 - \sum_{i \in S} p_i\right)^{g-1} + \left(1 - \sum_{i \in S} p_i\right)^{g} + \left(1 - \sum_{i \in S} p_i\right)^{g+1}\right)&lt;/math&gt;</p>
+<p>This formula has the same computational issue of the singular draw  formula. Because the formula needs to pass over all combinations of subsets it requires &lt;math&gt;2^{n}-1&lt;/math&gt; terms. However, the formula can be simplified when items share drop rates. By calculating &lt;math&gt;q(S)&lt;/math&gt; for each unique subset only and then multiplying each term of the summation by the number of subsets that share the same &lt;math&gt;q(S)&lt;/math&gt;.</p>
+<p>::*Items are partitioned into &lt;math&gt;R&lt;/math&gt; classes:</p>
+<p>::*class &lt;math&gt;r&lt;/math&gt; has probability &lt;math&gt;p_r&lt;/math&gt;.</p>
+<p>::*class &lt;math&gt;r&lt;/math&gt; has &lt;math&gt;q_r&lt;/math&gt; items.</p>
+<p>::*Let &lt;math&gt;a_r&lt;/math&gt; be how many items from class &lt;math&gt;r&lt;/math&gt; are in subset &lt;math&gt;S&lt;/math&gt;.</p>
+<p>&lt;math&gt;\left|S\right| = \sum_{r=1}^{R}a_r&lt;/math&gt;</p>
+<p>&lt;math&gt;q(S) = \left(1 - \sum_{r=1}^{R}a_r p_r\right)^{g}&lt;/math&gt;</p>
+<p>&lt;math&gt;E\left[T\right] = \sum_{S \neq \emptyset}(-1)^{\left|S\right|+1}\left(\prod_{r=1}^R \binom{q_r}{a_r}\right)\frac{1}{1 - q(S)}&lt;/math&gt;</p>
+<p>Example: A player wants to complete the Medium treasure trails Collection log.</p>
+<p>&lt;math&gt;P = \left\{\frac{1}{2266},\frac{1}{1133},\frac{1}{314}\right\}&lt;/math&gt;</p>
+<p>&lt;math&gt;Q = \left\{18,94,3\right\}&lt;/math&gt;</p>
+<p>&lt;math&gt;g = 4&lt;/math&gt;</p>
+<p>&lt;math&gt;q(S) = \frac{1}{3} \left(\left(1 - \sum_{i \in S} p_i\right)^{g-1} + \left(1 - \sum_{i \in S} p_i\right)^{g} + \left(1 - \sum_{i \in S} p_i\right)^{g+1}\right)&lt;/math&gt;</p>
+<p>&lt;math&gt;E\left[_4T_Q(P)\right] \approx 2076.595979&lt;/math&gt;</p>
+<p>The Multiple Arrivals formula generally requires computer assistance to compute due to the large number of terms. However, if only an approximate result is desired the singular draw integral solution can be used with &lt;math&gt;np&lt;/math&gt; as the adjusted probabilities. The probabilities &lt;math&gt;p&lt;/math&gt; for receiving each specific item from all tiers of clue scrolls are &lt;math&gt;p \approx (10^{-2},10^{-5})&lt;/math&gt;. These probabilities are sufficiently small such that &lt;math&gt;\left(\left(1-p\right)^{n-1}+\left(1-p\right)^{n}+\left(1-p\right)^{n+1}\right)\frac{1}{3} \approx \left(1-p\right)^{n}&lt;/math&gt; and therefore one can simply use the average number of reward rolls instead of the full distribution of reward rolls. Also &lt;math&gt;\left(1-p\right)^n \approx e^{-np}&lt;/math&gt; and therefore one can use the standard singular draw integral solution to the coupon collector's problem. Using &lt;math&gt;e^{-np}&lt;/math&gt; the approximate result is &lt;math&gt;&lt; 1&lt;/math&gt; clue different than the true result.</p>
+<h3>General Solution (Markov Chains)</h3>
+<p>The formulas presented thus far offer closed form expression to solve the Coupon Collect's Problem with various complications. However, they all must be applied carefully to item sets which have drop mechanics that fall in to their domain. Absorbing Markov chains offer a general solution to any coupon collector question. The trade offs are that Markov Chain process is an algorithm rather than a closed form expression, the complexity is offloaded to the transition probability formula, and sets with large numbers of states become computationally intractable. One distinct advantage Markov Chains have over the formula present above is handling tertiary drops. All of the formulas above assume that all of the items desired come from the same overall <a href="../wiki/Drop_table.html">drop table</a>; however, many items like pets and jars are dropped in addition to the boss' standard drop table.</p>
+<p>Example: <a href="../wiki/Crazy_archaeologist.html">crazy archaeologist</a> has one tertiary drop in addition to two standard drops on its collection log. The expected waiting time to complete the collection log is:</p>
+<p>&lt;math&gt;Drop Rates = \left\{\frac{1}{256},\frac{1}{256},\frac{1}{128}\right\}&lt;/math&gt;</p>
+<p>::There are &lt;math&gt;2^3&lt;/math&gt; possible log states. Define &lt;math&gt;p_{ij}&lt;/math&gt; as the probability of transitioning from state &lt;math&gt;i&lt;/math&gt; to state &lt;math&gt;j&lt;/math&gt;. Construct a &lt;math&gt;2^3&lt;/math&gt; by &lt;math&gt;2^3&lt;/math&gt; matrix,&lt;math&gt;P&lt;/math&gt;, representing all possible states and populate the matrix with the transition probabilities.</p>
+<p>&lt;math&gt;P = \begin{bmatrix} 16129/16384 &amp; 127/16384 &amp; 127/32768 &amp; 1/32768 &amp; 127/32768 &amp; 1/32768 &amp; 0 &amp; 0\\ 0 &amp; 127/128 &amp; 0 &amp; 1/256 &amp; 0 &amp; 1/256 &amp; 0 &amp; 0\\ 0 &amp; 0 &amp; 32385/32768 &amp; 255/32768 &amp; 0 &amp; 0 &amp; 127/32768 &amp; 1/32768\\ 0 &amp; 0 &amp; 0 &amp; 255/256 &amp; 0 &amp; 0 &amp; 0 &amp; 1/256\\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 32385/32768 &amp; 255/32768 &amp; 127/32768 &amp; 1/32768\\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 255/256 &amp; 0 &amp; 1/256\\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 127/128 &amp; 1/128\\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 \end{bmatrix}&lt;/math&gt;</p>
+<p>::Extract the transient states in to a sub-matrix, &lt;math&gt;Q&lt;/math&gt;. ::Let &lt;math&gt;N := \sum_{k=0}^\infty Q^k = (I - Q)^{-1}&lt;/math&gt; where I is the identity matrix of size &lt;math&gt;Q&lt;/math&gt;. ::The expected number of steps before being absorbed in any absorbing state, when starting in transient state i can be computed via a sum over transient states. The value is given by the ith entry of the vector &lt;math&gt;T := N \mathbf{1},&lt;/math&gt; where '1' is a column vector whose entries are all 1.</p>
+<p>&lt;math&gt;T = \begin{bmatrix} 39567872/97665\\ 384\\ 114304/383\\ 256\\ 114304/383\\ 256\\ 128 \end{bmatrix} \begin{bmatrix} \text{Missing all items state}\\ \text{Missing both shards state}\\ \text{Missing Odium shard and Fedora state}\\ \text{Missing Odium shard state}\\ \text{Missing Malediction shard and Fedora state}\\ \text{Missing Malediction shard state}\\ \text{Missing fedora state} \end{bmatrix}&lt;/math&gt;</p>
+<p>::The expect waiting time to complete the Crazy archeologist log of &lt;math&gt;39567872/97665 \approx 405.139&lt;/math&gt; is very closely approximated by the singular draw formula. ::&lt;math&gt;E[T_n(P)] = \int_0^{\infty}\left(1-\left(1-e^{-\frac{t}{256}}\right)^{2}\left(1-e^{-\frac{t}{128}}\right)\right)dt = \frac{1216}{3} \approx&lt;/math&gt; 405.333 ::The proper treatment of the tertiary nature of the <a href="../wiki/Fedora.html">fedora</a> has little impact on the overall waiting time since the likelihood of receiving it along with a Shard is &lt;math&gt;\ll1&lt;/math&gt;. This is true generally. Most drops in the game are sufficiently rare such that treating tertiary drops as if they were dropped from the standard drop table has little impact on the expected waiting time.</p>
+<p>Markov Chain solutions can also handle multiple absorption states. For example, what is the expected waiting time to complete a full set of <a href="../wiki/Oathplate_armour.html">oathplate armour</a> accounting for <a href="../wiki/Oathplate_shards.html">oathplate shards</a> crafting? This could be achieved by constructing a transition matrix with states &lt;math&gt;\left(0,0\right)&lt;/math&gt; to &lt;math&gt;\left(3,1350\right)&lt;/math&gt; where the first index is how many unique oathplate pieces the player has and the second is how many shards. The absorption states are any state where the sum of oathplate pieces and &lt;math&gt;\lfloor shards/450 \rfloor&lt;/math&gt; is &lt;math&gt;\ge3&lt;/math&gt;.</p>
+<h2>See also</h2>
+<ul>
+<li>Calculator:Dry calc</li>
+<li>Calculator:Coupon collector</li>
+<li><a href="../wiki/Drops.html">Drops</a></li>
+<li><a href="../wiki/Drop_table.html">Drop table</a></li>
+<li><a href="../wiki/Rare_drop_table.html">Rare drop table</a></li>
+<li><a href="../wiki/Items.html">Items</a></li>
+<li><a href="../wiki/Kill_count.html">Kill count</a></li>
+<li><a href="../wiki/Bestiary.html">Bestiary</a></li>
+<li><a href="../wiki/Skilling_success_rate.html">Skilling success rate</a></li>
+<li>Mega rare</li>
+</ul>
+<h2>Notes</h2>
+<p>notelist</p>
+<h2>References</h2>
+<p>Reflist</p>
+<p>Mechanics</p>
+</article>
+<footer>
+  Content from the <a href="https://oldschool.runescape.wiki">Old School RuneScape Wiki</a>,
+  CC BY-NC-SA 3.0. <a href="../llms.txt">llms.txt</a>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stackable items - OSRS wiki archive</title>
+<meta name="description" content="rs 'Stackable items' are items which only take up one space in a player's inventory . When multiple stackable items are carried in the inventory, a number is shown on the item's pi">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">OSRS wiki archive</a>
+  <div class="sub">offline copy, text edition</div>
+</header>
+<main>
+<article>
+<h1>Stackable items</h1>
+<p>rs 'Stackable items' are items which only take up one space in a player's <a href="../wiki/Inventory.html">inventory</a>. When multiple stackable items are carried in the inventory, a number is shown on the item's picture to indicate the quantity of items in the stack. Stackable items do not <a href="../wiki/Weight.html">weigh</a> anything, and cannot be withdrawn as a bank note. Stackable items include <a href="../wiki/Coins.html">coins</a>, <a href="../wiki/Runes.html">runes</a>, arrows, seeds, <a href="../wiki/Bank.html">bank</a> notes, purple sweets and other items such as <a href="../wiki/Feather.html">feather</a>s, <a href="../wiki/Arrow_shaft.html">arrow shaft</a>s, nails, <a href="../wiki/Bolt_tips.html">bolt tips</a>, <a href="../wiki/Skewer_stick.html">skewer stick</a>s, woad leaves, and <a href="../wiki/Proboscis.html">proboscis</a>es. Also, <a href="../wiki/Swamp_tar.html">swamp tar</a> and anything made from swamp tar, such as <a href="../wiki/Swamp_paste.html">swamp paste</a> or <a href="../wiki/Guam_tar.html">guam tar</a>, is always stackable. Most items appear to be stackable in a player's <a href="../wiki/Bank.html">bank</a> to preserve bank space.</p>
+<h2>Limit of a stack</h2>
+<p>The maximum quantity of an item a player can hold in a stack is 2^31-1 (2&lt;sup&gt;31&lt;/sup&gt;−1). This is because the value of a stack is represented as a signed (positive or negative) 32-bit integer, and attempting to exceed this will act as if the player is out of space to take more items.</p>
+<p><a href="../wiki/Dark_essence_fragments.html">Dark essence fragments</a> and <a href="../wiki/Coin_pouch.html">coin pouch</a>es can stack only to a specific amount instead of following the format for other stackable items (respectively 108 fragments, and 140 pouches). Containers other than the inventory which allow storage of stackable items, such as <a href="../wiki/Rune_pouch.html">rune pouch</a>es, <a href="../wiki/Bolt_pouch.html">bolt pouch</a>es, and the <a href="../wiki/Master_scroll_book.html">master scroll book</a>, among others, may have lower limits on the maximum stack of items (for these cases, the limits are 16,000 for the rune pouch, 10,000 for the bolt pouch, and 1,000 for the master scroll book).</p>
+<h2>Truncation convention</h2>
+<p>When referring to numbers, 'truncation' is the removal of insignificant digits from the end of a number.</p>
+<p>In Old School RuneScape, stacks of items have their quantity truncated to reduce the number of characters required to show the quantity of an item in a stack.</p>
+<p>For stacks of items containing less than 100,000, the amount is rendered precisely, such as "31337", and the examine text is that of an individual item. For stacks 100,000 or more, the examine text displays the exact number of items in a stack, and the following conventions are used to display the quantity in a bank or inventory slot:</p>
+<table><tr><th>Range</th></tr><tr><th>Text Colour</th></tr><tr><th>Suffix</th></tr><tr><th>Multiplier</th></tr><tr><th>Example</th></tr><tr><th>from</th><th>to</th></tr><tr><td>0</td><td>99,999</td><td>Yellow</td><td>None</td><td>1</td><td>99,999 displayed as ""</td></tr><tr><td>100,000</td><td>9,999,999</td><td>White</td><td>K</td><td>1,000</td><td>9,999,999 displayed as ""</td></tr><tr><td>10,000,000</td><td>2^31-1</td><td>Green</td><td>M</td><td>1,000,000</td><td>999,999,999 displayed as ""</td></tr></table>
+<h2>Changes</h2>
+<p>Subject changes header</p>
+<p>Subject changes footer</p>
+<h2>Trivia</h2>
+<ul>
+<li>The max stack size is a Mersenne prime.</li>
+<li>When images of stackable items are shown in a chatbox interface, they appear with a stack size of 400. It is possible in individual instances for specific stack size models to have been selected, though this is rarely done and not possible to display a stack size of 1.</li>
+</ul>
+<p>Category:Mechanics</p>
+</article>
+<footer>
+  Content from the <a href="https://oldschool.runescape.wiki">Old School RuneScape Wiki</a>,
+  CC BY-NC-SA 3.0. <a href="../llms.txt">llms.txt</a>
+</footer>
+</main>
+</body>
+</html>

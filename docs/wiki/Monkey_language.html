@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monkey language - OSRS wiki archive</title>
+<meta name="description" content="rs Gielinor's monkey population possesses an advanced language that is unintelligible to most other races. By wearing a monkeyspeak amulet (or completing Monkey Madness II ), it is">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">OSRS wiki archive</a>
+  <div class="sub">offline copy, text edition</div>
+</header>
+<main>
+<article>
+<h1>Monkey language</h1>
+<p>rs</p>
+<p>Gielinor's <a href="../wiki/Monkey.html">monkey</a> population possesses an advanced language that is unintelligible to most other races. By wearing a <a href="../wiki/Mspeak_amulet.html">monkeyspeak amulet</a> (or completing <a href="../wiki/Monkey_Madness_II.html">Monkey Madness II</a>), it is possible to understand the monkey language as English. Otherwise, it appears as unintelligible babble, depending on the type of monkey.</p>
+<h2>Ape Atoll and Ardougne Zoo</h2>
+<p>The monkeys in <a href="../wiki/Ape_Atoll.html">Ape Atoll</a> and the <a href="../wiki/Ardougne_Zoo.html">Ardougne Zoo</a> both speak identically, using a generative language consisting of the following phrases:</p>
+<ul>
+<li>Ah Ah!</li>
+<li>Ah Uh Ah!</li>
+<li>Ah!</li>
+<li>Ook Ah Ook!</li>
+<li>Ook Ah Uh!</li>
+<li>Ook Ook!</li>
+<li>Ook!</li>
+<li>Ook.</li>
+</ul>
+<p>To form a full dialogue line, phrases are chosen randomly from the list, then concatenated with spaces in between, until the result has 8 or more spaces (including a space always present at the end of the result). For example, one possible result is "Ook Ah Ook! Ook. Ah Ah! Ook! Ook Ah Uh! ". The logic can be expressed in the following pseudocode: &lt;syntaxhighlight lang='python'&gt; phrases = [ "Ah Ah!", "Ah Uh Ah!", "Ah!", "Ook Ah Ook!", "Ook Ah Uh!", "Ook Ook!", "Ook!", "Ook." ]</p>
+<p>dialogue = "" while dialogue.count(" ") &lt; 8: dialogue += random.choice(phrases) + " " &lt;/syntaxhighlight&gt;</p>
+<p>All Ape Atoll monkeys, with the exception of <a href="../wiki/The_Monkeys_Aunt.html">The Monkey's Aunt</a> (who uses three copies of this sort of sentence), speak this language variant. It is also used when choosing the "Listen" option on the <a href="../wiki/Monkey_dentures.html">monkey dentures</a> and <a href="../wiki/Enchanted_bar.html">enchanted bar</a>.</p>
+<h2>Mos Le'Harmless</h2>
+<p>The species native to <a href="../wiki/Mos_LeHarmless.html">Mos Le'Harmless</a> speaks a slightly simplified version, with the only dialogue being:</p>
+<ul>
+<li>"Eeekeek ookeek!", when talking to a monkey throughout the jungle</li>
+<li>"Eeek!  Eeek!  Ook!", when talking to a monkey in <a href="../wiki/Trouble_Brewing.html">Trouble Brewing</a></li>
+</ul>
+<h2>Kharidian Desert</h2>
+<p>The <a href="../wiki/Monkey_(magic_carpet).html">monkeys that help with magic carpets</a> speak a seemingly distinct language, with the following dialogue:</p>
+<ul>
+<li>"Ukkuk oook! Eeek aka, ahh aka gonk." in normal talking situations</li>
+<li>"Uruk aka oook! Eeek aka, ahh aka ook." when receiving a banana</li>
+</ul>
+<p>Category:Languages Category:Monkeys</p>
+</article>
+<footer>
+  Content from the <a href="https://oldschool.runescape.wiki">Old School RuneScape Wiki</a>,
+  CC BY-NC-SA 3.0. <a href="../llms.txt">llms.txt</a>
+</footer>
+</main>
+</body>
+</html>

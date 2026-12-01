@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Light Jungle - OSRS wiki archive</title>
+<meta name="description" content="'Light jungle' is one of the three types of jungle found in Tai Bwo Wannai , along with Medium and Dense Jungle s. Before the player can hack the jungle, they must speak to Murcail">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">OSRS wiki archive</a>
+  <div class="sub">offline copy, text edition</div>
+</header>
+<main>
+<article>
+<h1>Light Jungle</h1>
+<p>'Light jungle' is one of the three types of jungle found in <a href="../wiki/Tai_Bwo_Wannai.html">Tai Bwo Wannai</a>, along with <a href="../wiki/Medium_Jungle.html">Medium</a> and <a href="../wiki/Dense_Jungle.html">Dense Jungle</a>s.</p>
+<p>Before the player can hack the jungle, they must speak to <a href="../wiki/Murcaily.html">Murcaily</a> outside the <a href="../wiki/Hardwood_Grove.html">hardwood grove</a>, and be wielding a <a href="../wiki/Machete.html">machete</a>.</p>
+<h2>Woodcutting info</h2>
+<p>DropsTableHead</p>
+<p>DropsTableBottom</p>
+<h2>Woodcutting</h2>
+<p>All types of jungle do not provide a chance at receiving a <a href="../wiki/Bird_nest.html">bird's nest</a>, <a href="../wiki/Clue_nest.html">clue nest</a>, or the <a href="../wiki/Beaver.html">beaver</a> pet.</p>
+<p>It is advised to bring <a href="../wiki/Antipoison.html">antipoison</a>, <a href="../wiki/Food.html">food</a>, <a href="../wiki/Restore_potion.html">restore potion</a>s and some decent <a href="../wiki/Armour.html">armour</a> when cutting jungle as many dangerous things can attack you while cutting. While clearing away the jungle, your character will occasionally make a brief pause as if "taking a breather," indicating that the player has failed to cut the jungle.</p>
+<h3>Cutting</h3>
+<p>Light jungle can be cut with a <a href="../wiki/Machete.html">machete</a> at level 10 <a href="../wiki/Woodcutting.html">Woodcutting</a>, giving 32 experience, and yields <a href="../wiki/Thatch_spar_light.html">thatch spar light</a>, which can be used to make skewer sticks or used in the <a href="../wiki/Tai_Bwo_Wannai_Cleanup.html">Tai Bwo Wannai Cleanup</a> minigame to reinforce the village fences. Jungle is cut in four sections, and once all four sections are cut the jungle becomes depleted.</p>
+<p>The chance to successfully cut a section of jungle is dependent on a player's Woodcutting level, and the type of machete used. The difficulty in cutting jungle also increases from light to medium and to dense.</p>
+<p>A player's Woodcutting level also has the added effect of increasing speed that jungle is cut at. This mechanic is unique to jungle cutting. When first chopping, the player will swing at the jungle for a period of time, dependent on woodcutting level. At Woodcutting level 10, players cut jungle in 16 tick intervals. Every 10 woodcutting levels (20, 30, 40, so on) the time to cut is decreased by 1 tick, until at 90 Woodcutting players cut at a speed of 8 ticks.</p>
+<p>After swinging at the jungle the skilling tick occurs, rolling the chance to success/fail at chopping the jungle section. This roll always happens 4 ticks before the end of the cycle. Following the skilling tick, a 3 tick animation of succeed/fail plays and the cycle restarts if there is more jungle section to cut.</p>
+<h3>Cut chance</h3>
+<h2>Events</h2>
+<p>Events can occur while cutting jungle. 'The chance for an event to happen is not dependent on successfully cutting jungle, jungle type, or machete used'.</p>
+<p>Possible events include the <a href="../wiki/Mosquito_swarm.html">mosquito swarm</a>s, <a href="../wiki/Jungle_spider.html">jungle spider</a>s, tribesmen, <a href="../wiki/Broodoo_victim.html">broodoo victim</a>s, <a href="../wiki/Bush_snake.html">bush snake</a>s, gem rock, and <a href="../wiki/Gout_tuber.html">gout tuber</a>s. The monster events will pop out of the jungle being cut and attack the player. The gem rock and gout tuber will take the place of the jungle, and need to be removed before being able to cut again.</p>
+<h3>Event rate</h3>
+<p>The chance for an event to happen is related to a player's Woodcutting level (but overall effect is low). The chance to have an event is controlled by a formula and script semi-tied to the cutting of the jungle. Each chop attempt (even if failed) increases a counter by 1, up to a max of 7. This is your chance 'out of 101' of getting an event. It starts off at 0/101, and increases to 7/101 as you chop.</p>
+<p>The counter increases on the skilling tick of the cut cycle. This ticker is not directly responsible for an event occurring, but instead increases the chances when rolling for an event to take place. Event rolls take place after the first tick of the cycle and occur each tick until the skilling tick of each cycle. For example, at 90+ Woodcutting jungle has 8 tick cycles. Tick 1 is a start delay, ticks 2 3 4 are event rolls, 5 is the skill tick, and 6 7 8 are the success/fail animation delay. In this example events can only happen on ticks 2 3 and 4. Lower Woodcutting levels have additional event roll ticks and increase the cycle length.</p>
+<p>The state of the event chance counter persists when the player stops hacking away jungle, but is reset if an event is spawned or after logging out of the game. The overall average time to receive an event is around 64 ticks with constant jungle interaction and with slight variation between Woodcutting levels. In practice the time will be slower due to interruptions from jungle depletion and events.</p>
+<h3>Event types</h3>
+<p>When an event is rolled, a roll is first made to spawn a gout tuber, scaling with the player's Woodcutting level. The odds of receiving a gout tuber event scale from a 1/100 chance at level 10, up to a maximum of 1/33 at level 99. If this roll fails, the rest of the event table is subsequently rolled.</p>
+<table><tr><th>Event</th></tr><tr><th>Chance</th></tr><tr><td><a href="../wiki/Jungle_spider.html">Jungle spider</a></td></tr><tr><td>22/99</td></tr><tr><td><a href="../wiki/Tribesman.html">Tribesman</a></td></tr><tr><td>21/99</td></tr><tr><td><a href="../wiki/Bush_snake.html">Bush snake</a></td></tr><tr><td>21/99</td></tr><tr><td><a href="../wiki/Large_mosquito.html">Large mosquito</a></td></tr><tr><td>8/99</td></tr><tr><td><a href="../wiki/Mosquito_swarm.html">Mosquito swarm</a> (level 17)</td></tr><tr><td>7/99</td></tr><tr><td><a href="../wiki/Mosquito_swarm.html">Mosquito swarm</a> (level 20)</td></tr><tr><td>6/99</td></tr><tr><td>Gem rock</td></tr><tr><td>5/99</td></tr><tr><td><a href="../wiki/Broodoo_victim.html">Broodoo victim</a> (food)</td></tr><tr><td>4/99</td></tr><tr><td><a href="../wiki/Broodoo_victim.html">Broodoo victim</a> (poison)</td></tr><tr><td>3/99</td></tr><tr><td><a href="../wiki/Broodoo_victim.html">Broodoo victim</a> (disease)</td></tr><tr><td>2/99</td></tr></table>
+<h2>References</h2>
+<p>Reflist</p>
+<p>Tai Bwo Wannai Cleanup Trees Category:Woodcutting</p>
+</article>
+<footer>
+  Content from the <a href="https://oldschool.runescape.wiki">Old School RuneScape Wiki</a>,
+  CC BY-NC-SA 3.0. <a href="../llms.txt">llms.txt</a>
+</footer>
+</main>
+</body>
+</html>

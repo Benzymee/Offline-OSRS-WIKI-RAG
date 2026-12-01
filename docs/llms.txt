@@ -1,0 +1,26 @@
+# OSRS wiki archive
+
+> Offline text edition of the Old School RuneScape wiki: 36,786 articles as plain HTML.
+
+## How to use this without a local model
+
+1. Fetch `data/index.json` once. It is a JSON array of `[slug, title]` pairs.
+2. Choose the articles the question needs by title.
+3. Fetch `wiki/<slug>.html` for those articles; the text is in the document, no JavaScript.
+
+## Layout
+
+- `index.html`: search landing page.
+- `wiki/<slug>.html`: one article per page, `<h1>` is the title, headings and lists preserved.
+- `data/index.json`: every article title and slug.
+- `sitemap.xml`: every page.
+- `llms.txt`: this file.
+
+## About the text
+
+- Source is the wiki's wikitext, cleaned to readable text: templates, references and
+  tables are removed, internal links flattened, headings and lists kept.
+- Item stats that live in infoboxes are therefore missing from these pages; use the
+  2004scape archive for server-accurate numbers on the 2004 era.
+- Wiki text is CC BY-NC-SA 3.0, from the Old School RuneScape Wiki. Non-commercial use,
+  attribution required.

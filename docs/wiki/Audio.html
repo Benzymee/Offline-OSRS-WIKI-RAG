@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audio - OSRS wiki archive</title>
+<meta name="description" content="'Audio' in Old School RuneScape comprises in-game music , jingles and sound effects. Unlike RuneScape 3, Old School continues to follow the style and technology of how audio sounde">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">OSRS wiki archive</a>
+  <div class="sub">offline copy, text edition</div>
+</header>
+<main>
+<article>
+<h1>Audio</h1>
+<p>'Audio' in <a href="../wiki/Old_School_RuneScape.html">Old School RuneScape</a> comprises in-game <a href="../wiki/Music.html">music</a>, <a href="../wiki/Jingles.html">jingles</a> and sound effects. Unlike RuneScape 3, Old School continues to follow the style and technology of how audio sounded in its <a href="../wiki/August_2007_Archive_of_RuneScape.html">August 2007 backup</a> rather than continually updating and reworking it.</p>
+<h2>Music</h2>
+<p>Music tracks and jingles are MIDI files stored in the games cache played by the client using the <a href="../wiki/Soundbank.html">soundbank</a>. All music is played back at 16- with a 22,050 Hz sample rate.</p>
+<p>The <a href="../wiki/Music_Player.html">Music Player</a> allows the player to hear and play music tracks, some music tracks are <a href="../wiki/Unlisted_music_tracks.html">Unlisted</a>, typically used for cutscenes or remain unused. <a href="../wiki/Jingles.html">Jingles</a> are normally shorter pieces that do not loop. Only one music track or jingle can be playing at one time.</p>
+<p>The length that music tracks play is controlled by the music player, mis-configured values cause music to be cut off or have prolonged silence after concluding.</p>
+<p>Below is a list of updates relating to music that causes changes without needing its MIDI file changed.</p>
+<h3>May 2006 cache update</h3>
+<p>On <a href="../wiki/26_May.html">26 May</a> <a href="../wiki/2006.html">2006</a> the cache was updated to store jingles separately from music tracks, this change caused every jingle's version number to be reset back to 1, leaving spaces in id's where the music tracks are stored.</p>
+<h3>March 2007 audio rework</h3>
+<p><a href="../wiki/RuneScape_2.html">RuneScape 2</a>'s <a href="../wiki/Music.html">music</a> player was reworked on <a href="../wiki/6_March.html">6 March</a> <a href="../wiki/2007.html">2007</a>. As part of this rework, all of the game's existing songs at the time were updated with the new <a href="../wiki/Soundbank.html">Soundbank</a>.</p>
+<p>With the initial release of the <a href="../wiki/Music_Player.html">music player</a> on <a href="../wiki/15_March.html">15 March</a> <a href="../wiki/2004.html">2004</a>, music sounded significantly different to Old School RuneScape. The music player utilised the MIDI output device on a player's computer, which was dependent on the sound card. As such, music could sound different, or not at all depending on the computer hardware used. To address the inconsistency, the music player was rewritten in early 2007 to utilise a bank of instruments built into the game, which ensures music would sound the same regardless of the computer hardware. All music (456 listed, 732 in total) were updated to better reflect the new music player's sound. <a href="../wiki/Old_School_RuneScape.html">Old School RuneScape</a> uses the music system derived from the audio rework.</p>
+<p>The last music tracks released prior to the rework were <a href="../wiki/Creature_Cruelty.html">Creature Cruelty</a>, <a href="../wiki/Magic_Magic_Magic.html">Magic Magic Magic</a>, <a href="../wiki/Mutant_Medley.html">Mutant Medley</a>, and <a href="../wiki/Work_Work_Work.html">Work Work Work</a>, all as part of the <a href="../wiki/Tower_of_Life.html">Tower of Life</a> quest on <a href="../wiki/19_February.html">19 February</a> 2007. The first music track released after the rework was <a href="../wiki/Zombiism.html">Zombiism</a>, alongside <a href="../wiki/The_Great_Brain_Robbery.html">The Great Brain Robbery</a> on the same day of the music update.</p>
+<p>Historical versions of songs hosted on the Old School RuneScape Wiki use the Microsoft GS Wavetable Synth for the MIDI device. This was bundled with the Microsoft Windows operating system and was a common way to experience music prior to the rework.</p>
+<p>File:Harmony (v1).ogg|<a href="../wiki/Harmony_(music_track).html">Harmony</a>, 2004 version. Generated according to player's computer soundcard, in this case the Microsoft GS Wavetable Synth. File:Harmony.ogg|Harmony, after March 2007. Using the <a href="../wiki/Soundbank.html">Soundbank</a> sounding identical on all computers.</p>
+<h3>Fossil Island Soundbank</h3>
+<p>With the release of <a href="../wiki/Fossil_Island.html">Fossil Island</a> on <a href="../wiki/7_September.html">7 September</a>, several instruments in the <a href="../wiki/Soundbank.html">soundbank</a> were changed. Pad 2 (warm), Tremolo Strings, Church Organ, String Ensemble 2 (Slow Strings), Acoustic Grand Piano, Orchestral Harp, Music Box and one sample of String Ensemble 1 all had slight changes that had an effect on 84.3% of music in the game at that time.</p>
+<p>This was reverted on <a href="../wiki/5_October.html">5 October</a> <a href="../wiki/2017.html">2017</a></p>
+<p>File:Nora's Melody (Grim Tales) (Fossil Island).ogg|<a href="../wiki/Noras_Melody_(Grim_Tales).html">Nora's Melody</a>, after 7th of September. The piano and volume of instruments being different due to soundbank changes. File:Nora's Melody (Grim Tales) (8-bit).ogg|Nora's Melody, after 5th of October. Using the original <a href="../wiki/Soundbank.html">Soundbank</a>.</p>
+<h3>Note mapping bug</h3>
+<p>In June <a href="../wiki/2023.html">2023</a>, an audio bug was introduced affecting 13 pieces of music. Some MIDI files incorrectly assign multiple tracks to a single output channel, causing instruments to override other tracks.</p>
+<p>After this update, when loading a file the game will check every note played for each track to cache them before using, due to the above mistake this would cause a track to prepare notes that are not actually used in playback, and not have prepared notes actually used causing them to not play at all/</p>
+<p>This was fixed on <a href="../wiki/5_August.html">5 August</a> <a href="../wiki/2026.html">2026</a> which reverted the logic back to before, no longer having songs miss notes, but the incorrect instruments are still used.</p>
+<p>File:Wilderness 2.ogg|Current version of <a href="../wiki/Wilderness_2.html">Wilderness 2</a>, plays all notes in the right instruments at 00:32 and 01:40. File:Wilderness 2 (bugged).ogg|Bugged version, misses notes and sets all 3 tracks to choir 00:32 and 01:40. File:Wilderness 2 (v1).ogg|Original version before the soundbank update. Correctly using Trumpet and Flute.</p>
+<h3>16-bit music</h3>
+<p>The '16-bit music update' was an update to all music in the game on 9 April 2025. It raised the music of the game from 8-bit depth to 16-bit depth. Beforehand all music in the game had "a very subtle layer of white noise in some of the music tracks", which the update helped to reduce.</p>
+<p>File:Rose (8-bit).ogg|8-bit version of <a href="../wiki/Rose_(music_track).html">Rose</a>, with a faint noise floor. File:Rose.ogg|The current version of Rose, lacking a noise floor.</p>
+<h3>The Fractured Archive</h3>
+<p>On the release of <a href="../wiki/The_Fractured_Archive.html">The Fractured Archive</a>, a note in Standard Percussion was changed, affecting 10 songs. File:Remote Waters (The Fractured Archive).ogg|Current of <a href="../wiki/Remote_Waters.html">Remote Waters</a>, 2:20 having example of the changed note. File:Remote Waters.ogg|The correct version of the song.</p>
+<h2>Sound effects</h2>
+<p>'Sound effects' are short pieces of audio used throughout the game. Effects are either generated with a custom synth, or since the release of <a href="../wiki/Sailing.html">Sailing</a> stored as audio files.</p>
+<p>Unlike music tracks and jingles, sound effects are not MIDI files being played through the <a href="../wiki/Soundbank.html">soundbank</a>, and thus several can be played at the same time. Sound effects can only be a maximum of 10 seconds,Citation needed and therefore are commonly played together and in sequence to create a lot of the sounds in-game.</p>
+<p>As of 12 August 2026, there are 12,096 sound effects in-game. For comparison, Old School only had 3,827 upon its launch.</p>
+<h3>Technical</h3>
+<p>Since RuneScape 2, sound effects were in 8- with a 22,050 Hz sample rate, the bit depth caused a noticeable level of noise in all sound effects. As of 10 September 2025, all sound effects were converted to 16-bit making the noise floor inaudible, a change which was first announced in the Behind the Scenes: 16-bit Audio blog.</p>
+<p>Most sound effects are made with in-house Jagex software synth tool. Every synth is made up of up to 10 tones, each with their own synth/filter parameters. Each tone consists of up to 5 harmonic oscillators generating a waveform. Each oscillator's volume and pitch can be set relative to the base amplitude and frequency, and the phase can be controlled with a delay setting. The base frequency is determined using an envelope with a configurable minimum and maximum. The base amplitude is determined similarly. Both frequency and amplitude can be modulated by another wave, these waves are configured the same way as the base frequency/amplitude are. The final 2 envelopes on the main panel, labeled "gap on" and "gap off" are a bit different. These don't configure a wave that modulates the output, but instead turn the output on and off intermittently. This can be used for frequency synthesis, by choosing a square wave with a frequency of 0Hz a constant positive "voltage" can be generated for this purpose. Reverb can also be enabled, with a configurable delay and volume. Finally, each tone has an optional configurable filter.</p>
+<h3>Area sound</h3>
+<p>'Area sounds' are a subset of sound effects. They are akin to ambient noises and are not solely tied to <a href="../wiki/Character.html">character</a> (<a href="../wiki/Player_character.html">player</a> or <a href="../wiki/Non-player_character.html">non-player</a> alike) actions. They may be additionally played from the environment and <a href="../wiki/Scenery.html">scenery</a> objects. A notable example is the shimmering of <a href="../wiki/Magic_tree.html">magic tree</a>. Area sounds were added on <a href="../wiki/27_September.html">27 September</a> <a href="../wiki/2006.html">2006</a>.</p>
+<h3>Settings</h3>
+<p>Settings#Audio Sound effects and area sounds volumes can be adjusted in the <a href="../wiki/Settings.html">settings</a>. The sliders have 20 notches with each notch increasing volume by five per cent. The hit sounds setting allows changing the <a href="../wiki/Player_character.html">player character</a>'s groan sounds when taking more than zero damage between "Type A" and "Type B", respectively associated with <a href="../wiki/Body_type.html">body type</a> A/male and B/female characters regardless of the character's body type.</p>
+<h3>16-bit sound effects</h3>
+<p>The '16-bit sound effect update' on 10 September 2025 also affected sound effects in-game, raising the sound effects from 8-bit depth to 16-bit depth.</p>
+<p>File:Humidify (8-bit).wav|8-bit version of <a href="../wiki/Humidify.html">Humidify</a>, with a faint noise floor. File:Humidify.wav|The current version of Humidify, lacking a noise floor.</p>
+<h3>Digital audio</h3>
+<p>The 'digital audio update' was released on 19 November 2025, alongside the release of Sailing. The update allowed sound effects to be played by any audio file, and is not limited by the abilites of the in-game synth or the MIDI format, and also allows DSP effects to be applied to audio.</p>
+<h2>See also</h2>
+<ul>
+<li><a href="../wiki/Music.html">Music</a></li>
+<li><a href="../wiki/Unlisted_music_tracks.html">Unlisted music tracks</a></li>
+<li><a href="../wiki/Jingles.html">Jingles</a></li>
+</ul>
+<h2>References</h2>
+<p>reflist</p>
+<p>Category:Game info</p>
+</article>
+<footer>
+  Content from the <a href="https://oldschool.runescape.wiki">Old School RuneScape Wiki</a>,
+  CC BY-NC-SA 3.0. <a href="../llms.txt">llms.txt</a>
+</footer>
+</main>
+</body>
+</html>

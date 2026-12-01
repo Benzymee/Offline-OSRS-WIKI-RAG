@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Osmumten's fang (Last Man Standing) - OSRS wiki archive</title>
+<meta name="description" content="'Osmumten's fang' from Last Man Standing is a minigame-exclusive variant of the normal Osmumten's fang . It can be obtained from opening the chests with a bloody key , or looting t">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">OSRS wiki archive</a>
+  <div class="sub">offline copy, text edition</div>
+</header>
+<main>
+<article>
+<h1>Osmumten's fang (Last Man Standing)</h1>
+<p>'Osmumten's fang' from <a href="../wiki/Last_Man_Standing.html">Last Man Standing</a> is a minigame-exclusive variant of the normal <a href="../wiki/Osmumtens_fang.html">Osmumten's fang</a>. It can be obtained from opening the <a href="../wiki/Chest_(Last_Man_Standing).html">chests</a> with a <a href="../wiki/Bloody_key.html">bloody key</a>, or looting the <a href="../wiki/Crate_(Last_Man_Standing).html">crates</a> that spawn at random locations on the map. It is dropped on death to whoever killed you.</p>
+<h2>Combat stats</h2>
+<h2>Passive effects</h2>
+<p>When using Osmumten's fang, it has two <a href="../wiki/Passive_effect.html">passive effect</a>s where it behaves differently at both stages of an attack. That is, when determining if a <a href="../wiki/Successful_hit.html">successful hit</a> has occurred, and then how much damage is applied. The first effect only occurs when using the Stab attack styles (Stab, Lunge, and Block).</p>
+<h3>Successful hit chance</h3>
+<p>The first effect concerns the probability of landing a successful hit on an opponent and only occurs when using the Stab attack styles (Stab, Lunge, and Block), which differs depending on whether the weapon is used within or outside of the <a href="../wiki/Tombs_of_Amascut.html">Tombs of Amascut</a> raid. Within the raid, this check is performed using the standard mechanics, but is repeated; if either check succeeds, a successful hit has been made. This means the opponent's defence is also re-rolled, making the accuracy far higher.</p>
+<p>When determining if the attack lands outside the raid, two independent accuracy rolls are made and if either is higher than the opponent's original defence roll, the attack succeeds. To calculate the exact probability, the following formula can be used (where &lt;math display="inline"&gt;a&lt;/math&gt; represents your maximum attack roll and &lt;math display="inline"&gt;d&lt;/math&gt; represents the opponent's maximum defence roll):</p>
+<p>&lt;math&gt; \text{Hit Chance} = \begin{cases} \displaystyle 1-\frac{(d+2) (2 d+3)}{6 (a+1)^2}, &amp; \quad \text{when } a \ge d, \text{ and} \\ \displaystyle \frac{a (4 a+5)}{6 (a+1) (d+1)}, &amp; \quad \text{when } a &lt; d. \end{cases} &lt;/math&gt;</p>
+<p>In simpler terms, the fang rolls accuracy twice in a single hit.</p>
+<h3>Damage calculation</h3>
+<p>The second effect involves using a different formula to determine damage rolls and occurs with any attack type; unlike other weapons that roll between one and the <a href="../wiki/Maximum_hit.html">maximum hit</a> of the player upon a <a href="../wiki/Successful_hit.html">successful hit</a>, the fang will instead always deal between 15% and 85% of the maximum hit upon a successful hit, except when making use of the weapon's special attack. For example, if the fang's true max hit was 60, it would roll between 9 and 51 instead of 1 and 60 (inclusive) damage upon a successful hit. While this effect does not increase the expected <a href="../wiki/Damage_per_secondMelee.html">damage per second</a>, it does have the effect of lowering the overall variance of the damage output.</p>
+<h2>Special attack</h2>
+<p>Osmumten's fang has a special attack, Eviscerate, which consumes 25% of the player's special attack energy. The attack provides a 50% increase to accuracy for the next hit. The fang's normal attacks are limited to 85% of the player's max hit; the special attack instead uses the fang's true max hit when determining damage rolls (i.e., 100% of max hit).</p>
+<p>For example, if the fang's true max hit was 60, it would roll between 9 to 60 damage upon a successful hit, rather than the usual 9 to 51 damage it would normally roll. This effectively increases damage by the same amount as a weapon special that increases max hit by 17.65%.</p>
+<h2>Changes</h2>
+<p>Subject changes header</p>
+<p>Subject changes footer</p>
+<h2>References</h2>
+<p>Reflist</p>
+<p>Last Man Standing Last Man Standing in-game items</p>
+</article>
+<footer>
+  Content from the <a href="https://oldschool.runescape.wiki">Old School RuneScape Wiki</a>,
+  CC BY-NC-SA 3.0. <a href="../llms.txt">llms.txt</a>
+</footer>
+</main>
+</body>
+</html>

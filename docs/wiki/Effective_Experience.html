@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Effective Experience - OSRS wiki archive</title>
+<meta name="description" content="'Effective Experience' or 'eXP' describes the amount of experience points a player is able to accumulate within a period of time (usually 1 hour) while taking 'the value of a playe">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">OSRS wiki archive</a>
+  <div class="sub">offline copy, text edition</div>
+</header>
+<main>
+<article>
+<h1>Effective Experience</h1>
+<p>'Effective Experience' or 'eXP' describes the amount of <a href="../wiki/Experience.html">experience</a> points a player is able to accumulate within a period of time (usually 1 hour) while taking 'the value of a player's time' into account. Effective Experience rates can be used to compare various training methods that differ in both GP/h and XP/h.</p>
+<h2>Formulas</h2>
+<p>The following formula can be used to calculate a training methods 'eXP/h'.</p>
+<ul>
+<li>eXP/h = (skill-XP/h) / (((skill-GP/h) / ((max-GP/h) * -1)) +1)</li>
+</ul>
+<p>To calculate the 'GP/h' a player has to make in order for the 'eXP/h' values of two skills be equal the following formula can be used.</p>
+<ul>
+<li>max-GP/h = (((GP/h Skill 1) * (GP/h Skill 2)) - ((XP/h Skill 1) * (XP/h Skill 2))) / ((XP/h Skill 1) - (XP/h Skill 2))</li>
+</ul>
+<h2>Examples</h2>
+<p>Note: the values of items and profits used in this example are not accurate or based on GE values.</p>
+<p>Bob has to decide between the two following two training methods:</p>
+<ul>
+<li>Crafting <a href="../wiki/Green_dhide_body.html">green d'hide bodies</a> at '306k XP/h' with a loss of '-3250k GP/h'.</li>
+<li>Crafting <a href="../wiki/Emerald_ring.html">emerald ring</a>s at '63k XP/h' with '100k GP/h 'profit.</li>
+</ul>
+<p>With the best money making method known to Bob he values his time at '500k GP/h'.</p>
+<h3>Green d'hide bodies</h3>
+<p>If bob were to craft Green d'hide bodies for 1 hour it would then take him '6,5 hours' to cover the lost amount of <a href="../wiki/Coins.html">coins</a> because:</p>
+<ul>
+<li>(GP/h) / ((max-GP/h) * -1) = ('-'3250k / 500k) * -1 = 6.5 hours</li>
+</ul>
+<p>So in order to gain '306k XP/h' though D'Hide Bodies bob would have to effectively spend '7.5 hours' of his time. 6.5 hours to raise enough coins followed by 1 hour to craft the armour.</p>
+<p>This would result in the following eXP/h:</p>
+<ul>
+<li>306k / 7.5 = 40.8k eXP/h</li>
+<li>(skill-XP/h) / (((skill-GP/h) / ((max-GP/h) * -1)) +1) = (306k) / ((('-'3250k) / ((500k) * -1)) +1) = '40.8k eXP/h'</li>
+</ul>
+<h3>Emerald rings</h3>
+<p>If Bob were to craft Emerald Rings for 1 hour then this would save him 12 minutes of his time because:</p>
+<ul>
+<li>(GP/h) / ((max-GP/h) * -1) = (100k / 500k) * -1) = -0.2 hours = '-12 minutes'</li>
+</ul>
+<p>So in order to gain '63k XP/h' though Emerald Rings bob would have to effectively spend '48 minutes' of his time. 1 hour to craft the armour followed by -12 minutes saved on raising coins.</p>
+<p>This would result in the following eXP/h:</p>
+<ul>
+<li>63k / 0.8 = 78.8k eXP/h</li>
+<li>(skill-XP/h) / (((skill-GP/h) / ((max-GP/h) * -1)) +1) = (63k) / (((100k) / ((500k) * -1)) +1) = '78.8k eXP'</li>
+</ul>
+<h3>Calculating the equilibrium</h3>
+<p>Bob now wants to know: "So much GP/h do I have to make before I'm better off making Green D'Hide Bodies?".</p>
+<p>Bob can deduct this answer by solving the following equation.</p>
+<ul>
+<li>(skill-1-XP/h) / (((skill-1-GP/h) / ((max-GP/h) * -1)) +1) = (skill-2-XP/h) / (((skill-2-GP/h) / ((max-GP/h) * -1)) +1)</li>
+<li>((skill-1-GP/h * skill-2-GP/h) - (skill1-XP/h * skill2-XP/h)) / (skill1-XP/h - skill2-XP/h) = max-GP/h</li>
+<li>((100k * -3250k) - (63k * 306k)) / (63k - 306k) = '1417k'</li>
+</ul>
+<p>If Bob values his time at exactly '1417k GP/h' then the 'eXP/h' from making Emerald Rings or Green D'hide Bodies would be equal. If Bob makes over 1417k GP/h the 'eXP/h' from Green D'hide Bodies will be higher than the eXP/h from Emerald Rings and vice versa.</p>
+<h2>See also</h2>
+<ul>
+<li>Efficiency</li>
+</ul>
+<p>Category:Community</p>
+</article>
+<footer>
+  Content from the <a href="https://oldschool.runescape.wiki">Old School RuneScape Wiki</a>,
+  CC BY-NC-SA 3.0. <a href="../llms.txt">llms.txt</a>
+</footer>
+</main>
+</body>
+</html>

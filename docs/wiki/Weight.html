@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weight - OSRS wiki archive</title>
+<meta name="description" content="rs 'Weight' is a property of items which is primarily related to run energy depletion. A player's weight is calculated as the sum of all items' weight that are equipped and held in">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">OSRS wiki archive</a>
+  <div class="sub">offline copy, text edition</div>
+</header>
+<main>
+<article>
+<h1>Weight</h1>
+<p>rs</p>
+<p>'Weight' is a property of items which is primarily related to run energy depletion. A player's weight is calculated as the sum of all items' weight that are equipped and held in the <a href="../wiki/Inventory.html">inventory</a>. Having a higher weight will cause run energy to deplete faster, so it is generally recommended to minimise weight during activities that require running.</p>
+<p>Players can see the total weight of the items they have equipped or are carrying in their inventory on the <a href="../wiki/Equipment_Stats.html">Equipment Stats</a> screen, measured in kilograms. Items can weigh fractions of a kilogram, but the Equipment Stats screen will round down to the nearest whole kilogram. For example, a <a href="../wiki/Rune_platebody.html">rune platebody</a> weighs 9.979 kg but is displayed as 9 kg, and equipped <a href="../wiki/Boots_of_lightness.html">boots of lightness</a> weigh -4.535 kg but display as -4 kg.</p>
+<p>The rate at which energy depletes whilst running scales linearly between 0 kg and 64 kg weight, where having 0 kg weight will deplete a player's run energy at the normal rate and having 64 kg weight will deplete a player's run energy at exactly twice the normal rate. Having a weight outside the range of 0 kg to 64 kg has no additional effect.</p>
+<p>Some activities require players to not weigh more than a certain amount. For example, diving off <a href="../wiki/Port_Khazard.html">Port Khazard</a> whilst Freeing Pirate Pete requires no more than 27 kg, and walking on the bridge in <a href="../wiki/Temple_of_Ikov.html">Temple of Ikov</a> requires no more than -1 kg.</p>
+<p><a href="../wiki/Stackable_items.html">Stackable items</a> such as runes and coins do not contribute to weight. Some items also reduce weight instead of adding, which is useful for quests or activities that require a lot of running.</p>
+<h2>Weight reducing items</h2>
+<p>Weight-reducing items</p>
+<table><tr><th>Item</th></tr><tr><th>Weight (kg)</th></tr><tr><td>Spotted cape</td><td>-2.267</td></tr><tr><td>Spottier cape</td><td>-4.535</td></tr><tr><td>Polar camo top</td><td>-3.000</td></tr><tr><td>Polar camo legs</td><td>-2.000</td></tr><tr><td>Wood camo top</td><td>-3.000</td></tr><tr><td>Wood camo legs</td><td>-2.000</td></tr><tr><td>Jungle camo top</td><td>-3.000</td></tr><tr><td>Jungle camo legs</td><td>-2.000</td></tr><tr><td>Desert camo top</td><td>-3.000</td></tr><tr><td>Desert camo legs</td><td>-2.000</td></tr><tr><td>Agility cape</td><td>-4.000</td></tr><tr><td>Boots of lightness</td><td>-4.535</td></tr><tr><td>Penance gloves</td><td>-4.535</td></tr><tr><td>Graceful hood</td><td>-3.000</td></tr><tr><td>Graceful top</td><td>-5.000</td></tr><tr><td>Graceful cape</td><td>-4.000</td></tr><tr><td>Graceful legs</td><td>-6.000</td></tr><tr><td>Graceful gloves</td><td>-3.000</td></tr><tr><td>Graceful boots</td><td>-4.000</td></tr><tr><td>Pufferfish</td><td>-0.500</td></tr></table>
+<p>Wearing the combination of a spottier cape, boots of lightness, penance gloves, graceful hood, graceful top and graceful legs allows the player to have weight as low as -27.605 kg. Whilst <a href="../wiki/Underwater.html">underwater</a>, this can be further lowered to the minimum possible value of -41.605 kg using a full inventory of <a href="../wiki/Pufferfish.html">pufferfish</a>. Weight reducing equipment must be worn to activate the weight reduction, with the exception of <a href="../wiki/Pufferfish.html">pufferfish</a>.</p>
+<h2>Greatest weight</h2>
+<p>The greatest weight possible a player can weigh at any given time is 1,027.885 kg. This weight is only achievable at a specific point during <a href="../wiki/Death_to_the_Dorgeshuun.html">Death to the Dorgeshuun</a>; outside of this quest the maximum would be 2 kg lighter. The items required in order to reach this weight are:</p>
+<table><tr><th>Slot</th></tr><tr><th>Item</th></tr><tr><th>Weight (kg)</th></tr><tr><td>Head slot</td></tr><tr><td>Gold helmet</td></tr><tr></tr><tr><td>Cape slot</td></tr><tr><td>Diving apparatus</td></tr><tr></tr><tr><td>Neck slot</td></tr><tr><td>Seal of Passage</td></tr><tr></tr><tr><td>Ammo slot</td></tr><tr></tr><tr></tr><tr><td>2h slot</td></tr><tr><td>Crate with zanik</td></tr><tr></tr><tr><td>Body slot</td></tr><tr><td>Granite body</td></tr><tr></tr><tr><td>Legs slot</td></tr><tr><td>Granite legs</td></tr><tr></tr><tr><td>Hands slot</td></tr><tr><td>Elven gloves</td></tr><tr></tr><tr><td>Boots slot</td></tr><tr><td>Echo boots</td></tr><tr></tr><tr><td>Ring slot</td></tr><tr><td>Granite ring</td></tr><tr></tr><tr><td>Inventory</td></tr><tr><td>Barrel of coal tar × 28</td></tr><tr><td>.000</td></tr><tr><th>Total</th></tr><tr><td>formatnum:#var:total</td></tr></table>
+<h2>Trivia</h2>
+<ul>
+<li>In <a href="../wiki/RuneScript.html">RuneScript</a>, the game's compiler accepts other units of measuring weight, using pounds (lb), ounces (oz) and grams (g). Many items are assigned weights in different units within RuneScript, but are automatically converted to kilograms in-game. For example, the <a href="../wiki/Gold_helmet.html">gold helmet</a> is assigned a weight of 70 lbs, but it is converted to 31.751 kg in-game.</li>
+<li><a href="../wiki/Stackable_items.html">Stackable items</a> can also have assigned weights, but they are overridden by the game's code to be 0 kg. For example, <a href="../wiki/Coins.html">coins</a> have an assigned weight of 2 grams (0.002 kg).</li>
+</ul>
+<h2>References</h2>
+<p>reflist</p>
+<p>Category:Mechanics</p>
+</article>
+<footer>
+  Content from the <a href="https://oldschool.runescape.wiki">Old School RuneScape Wiki</a>,
+  CC BY-NC-SA 3.0. <a href="../llms.txt">llms.txt</a>
+</footer>
+</main>
+</body>
+</html>
