@@ -175,23 +175,25 @@ export default {
       }
       const hits = search(rows, q, limit);
       const tokens = tokenize(q);
+      const wantSnippets = url.searchParams.get("snippets") !== "0";
 
-      const results = [];
-      for (const hit of hits) {
-        let text = null;
+      // fetch article text in parallel so the reply waits on the slowest, not the sum
+      const texts = await Promise.all(hits.map(async hit => {
+        if (!wantSnippets) return null;
         try {
-          text = await fetchArticle(hit.slug);
+          return await fetchArticle(hit.slug);
         } catch {
-          text = null;
+          return null;
         }
-        results.push({
-          title: hit.title,
-          slug: hit.slug,
-          url: `${SITE}/wiki/${hit.slug}.html`,
-          snippet: text ? snippet(text, tokens) : "",
-          score: Math.round(hit.score * 10) / 10,
-        });
-      }
+      }));
+
+      const results = hits.map((hit, i) => ({
+        title: hit.title,
+        slug: hit.slug,
+        url: `${SITE}/wiki/${hit.slug}.html`,
+        snippet: texts[i] ? snippet(texts[i], tokens) : "",
+        score: Math.round(hit.score * 10) / 10,
+      }));
 
       return json({
         query: q,

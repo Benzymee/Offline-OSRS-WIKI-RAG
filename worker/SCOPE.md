@@ -61,6 +61,18 @@ than the free tier allows.
 Precomputed lowercase takes the file from 1.6 MB to ~2.3 MB raw, ~600 KB gzipped, fetched once
 per isolate and cached in module scope.
 
+### Measured (Node harness against the live Pages site)
+
+| Path | Latency |
+|---|---|
+| cold search, 5 results with snippets (index fetch + 5 article fetches) | 590 ms |
+| warm search, 5 results | 15 ms |
+| warm search, `snippets=0` | 8 ms |
+| warm search, `limit=50` with 13 matches | 342 ms |
+
+Snippet fetches run in parallel, so a reply waits on the slowest article, not the sum. With the
+Cache API in front, warm requests in production should sit in the same band.
+
 ### Ranking (MVP)
 
 1. All query tokens must appear in the title (AND).
