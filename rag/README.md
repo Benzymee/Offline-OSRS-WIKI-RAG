@@ -1,6 +1,6 @@
-# BLACK LAPTOP — Local English-Only RAG
+﻿# BLACK LAPTOP â€” Local English-Only RAG
 
-This folder turns `BLACK LAPTOP` into a local **Retrieval-Augmented Generation
+This folder provides a local **Retrieval-Augmented Generation
 (RAG)** knowledge base. Everything runs on this machine. Nothing is uploaded to
 any third-party service. Everything is in English, and **non-English documents
 are automatically detected and skipped**.
@@ -50,7 +50,7 @@ never leave your machine, and retrieval itself runs fully offline.
 ## Usage
 
 Run from this `rag/` folder. The corpus root defaults to the parent folder
-(`BLACK LAPTOP`); the index is written to `rag/index/`.
+(the configured corpus); the index is written to `rag/index/`.
 
 ```powershell
 # Build (or rebuild) the index
@@ -110,14 +110,15 @@ python rag_tool.py stats
 
 ## Outputs (in `rag/index/`)
 
-- `chunks.jsonl` — one JSON object per chunk: `id`, `source`, `title`,
+- `chunks.jsonl` â€” one JSON object per chunk: `id`, `source`, `title`,
   `heading`, `chunk_index`, `text`
-- `vectors.npy` — float32 `(num_chunks, dim)` L2-normalized embeddings
-- `meta.json` — backend, model, dim, counts, prefixes, creation time
-- `build_report.json` — full build stats, skipped files, timing
+- `vectors.npy` â€” float32 `(num_chunks, dim)` L2-normalized embeddings
+- `meta.json` â€” backend, model, dim, counts, prefixes, creation time
+- `build_report.json` â€” full build stats, skipped files, timing
 
 ## Rebuilding
 
 Re-run `python rag_tool.py build`. It rewrites `chunks.jsonl`, `vectors.npy`,
 `meta.json`, and `build_report.json`. New or edited documents are picked up on
 the next build; this `rag/` folder is excluded from ingestion.
+
