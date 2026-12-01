@@ -36,16 +36,23 @@ with would you your yours yourself yourselves may must might shall one two three
 """.split())
 
 
+def fold(word: str) -> str:
+    """Very light stemming: bars -> bar, bones -> bone. Must match worker/src/index.js."""
+    if len(word) > 4 and word.endswith("s") and not word.endswith("ss"):
+        return word[:-1]
+    return word
+
+
 def tokenize(text: str) -> set[str]:
     words = re.findall(r"[a-z0-9]{3,24}", text.lower())
-    return {w for w in words if w not in STOP and not w.isdigit()}
+    return {fold(w) for w in words if w not in STOP and not w.isdigit()}
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Build the body-term index")
     ap.add_argument("--db", type=Path, required=True)
     ap.add_argument("--docs", type=Path, default=HERE.parent / "docs")
-    ap.add_argument("--max-df", type=int, default=400, help="drop terms appearing in more documents")
+    ap.add_argument("--max-df", type=int, default=20000, help="drop terms appearing in more documents")
     ap.add_argument("--min-len", type=int, default=3)
     ap.add_argument("--max-postings", type=int, default=3000,
                     help="cap documents stored per term; huge postings add weight, not rank")

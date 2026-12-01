@@ -51,9 +51,16 @@ const STOP = new Set(("a about above after again against all also am an and any 
   "were what when where which while who whom why will with would you your yours yourself " +
   "yourselves may must might shall one two three however get got give find make").split(" "));
 
+function fold(word) {
+  // must match builder/build_body_index.py: bars -> bar, bones -> bone
+  if (word.length > 4 && word.endsWith("s") && !word.endsWith("ss")) return word.slice(0, -1);
+  return word;
+}
+
 function tokenize(text) {
   return text.toLowerCase().split(/[^a-z0-9]+/)
-    .filter(t => t.length >= 3 && t.length <= 24 && !STOP.has(t) && !/^[0-9]+$/.test(t));
+    .filter(t => t.length >= 3 && t.length <= 24 && !STOP.has(t) && !/^[0-9]+$/.test(t))
+    .map(fold);
 }
 
 async function cachedJson(url, store) {
@@ -94,23 +101,33 @@ async function bodySearch(tokens, limit) {
     getDocIds(),
     ...tokens.map(t => getShard(t[0])),
   ]);
-  const sets = [];
+
+  // df from the posting length; rare terms carry more signal than "the" or "food"
+  const terms = [];
   tokens.forEach((t, i) => {
     const posting = loaded[i] && loaded[i][t];
-    if (posting) sets.push(posting.split(",").map(Number));
+    if (posting) terms.push({ t, ids: posting.split(",").map(Number) });
   });
-  if (!sets.length) return [];
-  const counts = new Map();
-  for (const ids of sets) {
-    for (const id of ids) counts.set(id, (counts.get(id) || 0) + 1);
+  if (!terms.length) return [];
+  terms.sort((a, b) => a.ids.length - b.ids.length);
+  const weight = n => 1 / Math.log2(2 + n);
+
+  // candidates come from the rarest term, so a common word cannot flood the results
+  const rarest = terms[0];
+  const scores = new Map();
+  for (const id of rarest.ids) scores.set(id, weight(rarest.ids.length));
+
+  for (const term of terms.slice(1)) {
+    const w = weight(term.ids.length);
+    for (const id of term.ids) {
+      if (scores.has(id)) scores.set(id, scores.get(id) + w);
+    }
   }
-  const need = Math.min(sets.length, 2);
-  let pool = [...counts.entries()].filter(([, c]) => c >= need);
-  if (!pool.length) pool = [...counts.entries()];  // union fallback: partial matches beat nothing
-  return pool
+
+  return [...scores.entries()]
     .sort((a, b) => b[1] - a[1] || a[0] - b[0])
     .slice(0, limit)
-    .map(([id, c]) => ({ slug: docs[id], score: 20 + c * 4, matched: "body" }));
+    .map(([id, sc]) => ({ slug: docs[id], score: Math.round(sc * 100) / 100, matched: "body" }));
 }
 
 function score(titleLower, tokens, queryLower) {
