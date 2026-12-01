@@ -35,14 +35,15 @@ Options: `limit` 1?50, `snippets=0` to skip article fetches, `titles=1` to searc
 cd worker
 npm install          # brings in wrangler from package.json
 npx wrangler login   # opens the browser once
-npm run deploy       # prints the workers.dev URL
+npm run deploy       # deploys to the custom domain in wrangler.toml
 ```
 
 `npm run dev` serves locally on `:8787`, `npm test` runs the harness against the live data,
 `npm run tail` streams production logs.
 
-Wrangler prints the workers.dev URL. Put it in `openapi.json` (`servers[0].url`) and, if you want
-a custom domain, in `wrangler.toml` under `routes`.
+`wrangler.toml` pins the custom domain (`osrs-wiki.benzymeshcwge.site`). Because a custom domain
+route is set, the `workers.dev` hostname stays disabled, so the Cloudflare account subdomain is
+never exposed. Point `openapi.json` (`servers[0].url`) at the domain you use.
 
 First deploy is free tier: 100k requests/day, 10 ms CPU per request. The index is a single
 2.3 MB fetch (~600 KB gzipped) per cold isolate, then kept in memory.
@@ -50,9 +51,9 @@ First deploy is free tier: 100k requests/day, 10 ms CPU per request. The index i
 ## Test
 
 ```powershell
-curl "https://<worker>.workers.dev/v1/search?q=rune%20scimitar"
-curl "https://<worker>.workers.dev/v1/page?slug=Rune_scimitar"
-curl "https://<worker>.workers.dev/v1/health"
+curl "https://osrs-wiki.benzymeshcwge.site/v1/search?q=rune%20scimitar"
+curl "https://osrs-wiki.benzymeshcwge.site/v1/page?slug=Rune_scimitar"
+curl "https://osrs-wiki.benzymeshcwge.site/v1/health"
 ```
 
 Locally, without deploying:
