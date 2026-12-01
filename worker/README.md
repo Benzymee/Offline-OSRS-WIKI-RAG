@@ -3,7 +3,7 @@
 A ~150-line Cloudflare Worker that answers wiki questions in one call. It reads the published
 Pages site, so nothing needs rebuilding when the wiki updates — the site stays the source of truth.
 
-Live: **https://osrs-wiki-search.ben-davis3-14.workers.dev**
+Live: **https://osrs-wiki.benzymeshcwge.site**
 
 Design rationale, options considered, costs and risks: [SCOPE.md](SCOPE.md).
 
@@ -16,7 +16,7 @@ GET /v1/health                           article count and cache age
 ```
 
 ```powershell
-curl "https://osrs-wiki-search.ben-davis3-14.workers.dev/v1/search?q=runite%20bars"
+curl "https://osrs-wiki.benzymeshcwge.site/v1/search?q=runite%20bars"
 ```
 
 `/v1/search` answers from titles first and then from article text, so natural questions work:

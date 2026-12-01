@@ -71,7 +71,7 @@ Note the coverage gap: the Markdown export behind the index is partial — it co
 ## One-call search worker
 
 `worker/` holds a small Cloudflare Worker that turns the site into a search API, deployed at
-**https://osrs-wiki-search.ben-davis3-14.workers.dev**, so an agent can
+**https://osrs-wiki.benzymeshcwge.site**, so an agent can
 ask a question instead of fetching a 1.6 MB index first:
 
 ```text

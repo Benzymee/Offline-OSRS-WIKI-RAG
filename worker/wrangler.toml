@@ -2,8 +2,9 @@ name = "osrs-wiki-search"
 main = "src/index.js"
 compatibility_date = "2026-01-01"
 
-# Deployed on workers.dev by default. Add a custom domain here, for example:
-# routes = [{ pattern = "wiki-search.example.com/*", custom_domain = true }]
+# Custom domain: creates the DNS record and certificate on deploy.
+# The workers.dev hostname is disabled afterwards so the account subdomain is not exposed.
+routes = [{ pattern = "osrs-wiki.benzymeshcwge.site", custom_domain = true }]
 
 [vars]
 # Set a token to require ?token= or x-api-key on every request; leave unset for public.

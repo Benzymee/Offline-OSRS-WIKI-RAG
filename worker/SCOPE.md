@@ -63,7 +63,9 @@ per isolate and cached in module scope.
 
 ### Measured
 
-Deployed at `https://osrs-wiki-search.ben-davis3-14.workers.dev`:
+Deployed at `https://osrs-wiki.benzymeshcwge.site` on a custom domain. The `workers.dev`
+hostname is disabled (`workers_dev = false` implicitly, via the custom domain route), so the
+Cloudflare account subdomain never appears in a public URL.
 
 | Path | Live latency |
 |---|---|

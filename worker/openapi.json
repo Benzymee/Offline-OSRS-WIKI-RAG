@@ -7,7 +7,7 @@
   },
   "servers": [
     {
-      "url": "https://osrs-wiki-search.ben-davis3-14.workers.dev",
+      "url": "https://osrs-wiki.benzymeshcwge.site",
       "description": "Deployed worker"
     }
   ],
