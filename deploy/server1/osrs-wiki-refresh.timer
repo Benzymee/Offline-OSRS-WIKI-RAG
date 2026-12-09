@@ -1,0 +1,12 @@
+[Unit]
+Description=Daily pull of the OSRS wiki archive
+Requires=osrs-wiki-refresh.service
+
+[Timer]
+OnCalendar=*-*-* 05:30:00
+RandomizedDelaySec=10m
+Persistent=true
+Unit=osrs-wiki-refresh.service
+
+[Install]
+WantedBy=timers.target
