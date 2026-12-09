@@ -2,17 +2,13 @@
   "openapi": "3.1.0",
   "info": {
     "title": "OSRS wiki archive search",
-    "description": "Search an offline copy of the Old School RuneScape wiki and read article text. Wiki text is CC BY-NC-SA 3.0.",
+    "description": "Search an offline copy of the Old School RuneScape wiki and read article text. Wiki text is CC BY-NC-SA 3.0. Served at https://benzymescripts.xyz/v1.",
     "version": "1.0.0"
   },
   "servers": [
     {
       "url": "https://benzymescripts.xyz",
-      "description": "Self-hosted on server1 (deploy/server1)"
-    },
-    {
-      "url": "https://osrs-wiki.benzymeshcwge.site",
-      "description": "Deployed worker"
+      "description": "Live API (self-hosted, deploy/server1)"
     }
   ],
   "paths": {
