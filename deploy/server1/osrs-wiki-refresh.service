@@ -1,0 +1,7 @@
+[Unit]
+Description=Daily pull of the OSRS wiki archive (Offline-OSRS-WIKI-RAG)
+Documentation=https://github.com/Benzymee/Offline-OSRS-WIKI-RAG/tree/main/deploy/server1
+
+[Service]
+Type=oneshot
+ExecStart=/opt/osrs-wiki-api/osrs-wiki-refresh.sh
