@@ -8,6 +8,7 @@ An offline copy of the Old School RuneScape Wiki in two shapes: a **browsable st
 | A browser | `docs/index.html` | nothing |
 | Local RAG with a local model | `rag/` | Python, torch, an embedding model |
 | One-call search for agents | `worker/` | a Cloudflare account to deploy |
+| Self-hosted search API | `deploy/server1/` | a Linux box with nginx (or use the Worker) |
 
 **Live site: [benzymee.github.io/Offline-OSRS-WIKI-RAG](https://benzymee.github.io/Offline-OSRS-WIKI-RAG/)**
 
@@ -70,9 +71,13 @@ Note the coverage gap: the Markdown export behind the index is partial — it co
 
 ## One-call search worker
 
-`worker/` holds a small Cloudflare Worker that turns the site into a search API, deployed at
-**https://osrs-wiki.benzymeshcwge.site**, so an agent can
-ask a question instead of fetching a 1.6 MB index first:
+`worker/` holds a small Cloudflare Worker that turns the site into a search API, so an agent can
+ask a question instead of fetching a 1.6 MB index first. Two hosted copies answer the same routes:
+
+- **https://benzymescripts.xyz/v1** - self-hosted on the VPS that serves my other tools, from a
+  sparse checkout of this repository at `/opt/osrs-wiki/docs`. Install, refresh and verification
+  notes: [`deploy/server1/README.md`](deploy/server1/README.md).
+- **https://osrs-wiki.benzymeshcwge.site/v1** - the Cloudflare Worker.
 
 ```text
 GET /v1/search?q=where do I get runite bars  -> matches titles, then article text
