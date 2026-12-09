@@ -51,6 +51,18 @@ systemctl status osrs-wiki-api --no-pager
 
 ## Refresh the archive
 
+`osrs-wiki-refresh.timer` pulls daily at 05:30 and restarts the service only when
+the archive changed:
+
+```bash
+install -m 0644 deploy/server1/osrs-wiki-refresh.sh /opt/osrs-wiki-api/osrs-wiki-refresh.sh
+chmod 755 /opt/osrs-wiki-api/osrs-wiki-refresh.sh
+install -m 0644 deploy/server1/osrs-wiki-refresh.service deploy/server1/osrs-wiki-refresh.timer /etc/systemd/system/
+systemctl daemon-reload && systemctl enable --now osrs-wiki-refresh.timer
+```
+
+Manual refresh:
+
 ```bash
 cd /opt/osrs-wiki && git pull
 systemctl restart osrs-wiki-api   # reloads the index on first request
