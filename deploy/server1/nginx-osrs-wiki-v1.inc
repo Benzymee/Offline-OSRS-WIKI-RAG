@@ -10,6 +10,5 @@ location ^~ /v1/ {
     proxy_set_header X-Forwarded-Proto $scheme;
     proxy_read_timeout 30s;
     limit_except GET { deny all; }
-    add_header Cache-Control "public, max-age=300" always;
     include /etc/nginx/snippets/ge-security-headers.inc;
 }
