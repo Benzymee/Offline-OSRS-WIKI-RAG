@@ -1,0 +1,28 @@
+[Unit]
+Description=OSRS wiki search API (Offline-OSRS-WIKI-RAG) on 127.0.0.1:8799
+Documentation=https://github.com/Benzymee/Offline-OSRS-WIKI-RAG
+After=network.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+Environment=WIKI_ROOT=/opt/osrs-wiki/docs
+Environment=WIKI_PORT=8799
+Environment=WIKI_HOST=127.0.0.1
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 /opt/osrs-wiki-api/osrs_wiki_api.py
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+ReadOnlyPaths=/opt/osrs-wiki
+MemoryMax=512M
+TasksMax=32
+
+[Install]
+WantedBy=multi-user.target
