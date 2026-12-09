@@ -396,6 +396,18 @@ class Handler(BaseHTTPRequestHandler):
         return self.error("unknown route: try /v1/search?q=", 404)
 
 
+def warm_up() -> None:
+    """Load the index and every shard so the first visitor does not wait."""
+    try:
+        STORE.rows()
+        STORE.docids()
+        for letter in "abcdefghijklmnopqrstuvwxyz0123456789":
+            STORE.shard(letter)
+        print("archive warmed", flush=True)
+    except Exception as exc:  # noqa: BLE001 - warm-up is best effort
+        print(f"warm-up skipped: {exc}", flush=True)
+
+
 def main() -> int:
     if not os.path.isdir(os.path.join(ROOT, "data")):
         print(f"archive not found at {ROOT}/data", flush=True)
@@ -403,6 +415,7 @@ def main() -> int:
     server = ThreadingHTTPServer((HOST, PORT), Handler)
     server.daemon_threads = True
     print(f"osrs wiki api on http://{HOST}:{PORT} serving {ROOT}", flush=True)
+    threading.Thread(target=warm_up, daemon=True).start()
     try:
         server.serve_forever()
     except KeyboardInterrupt:
