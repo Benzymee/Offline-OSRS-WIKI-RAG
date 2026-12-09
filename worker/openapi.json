@@ -7,6 +7,10 @@
   },
   "servers": [
     {
+      "url": "https://benzymescripts.xyz",
+      "description": "Self-hosted on server1 (deploy/server1)"
+    },
+    {
       "url": "https://osrs-wiki.benzymeshcwge.site",
       "description": "Deployed worker"
     }
