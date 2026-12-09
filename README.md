@@ -69,23 +69,24 @@ python rag/rag_tool.py build --root C:\path\to\wiki-markdown --out rag/index
 
 Note the coverage gap: the Markdown export behind the index is partial — it covers digits, `_`, A and B only — which is why the site is built from the database instead.
 
-## One-call search worker
+## One-call search API
 
-`worker/` holds a small Cloudflare Worker that turns the site into a search API, so an agent can
-ask a question instead of fetching a 1.6 MB index first. Two hosted copies answer the same routes:
-
-- **https://benzymescripts.xyz/v1** - self-hosted on the VPS that serves my other tools, from a
-  sparse checkout of this repository at `/opt/osrs-wiki/docs`. Install, refresh and verification
-  notes: [`deploy/server1/README.md`](deploy/server1/README.md).
-- **https://osrs-wiki.benzymeshcwge.site/v1** - the Cloudflare Worker.
+An agent can ask a question instead of fetching a 1.6 MB index first. The API is live at
+**https://benzymescripts.xyz/v1**, served from a sparse checkout of this repository at
+`/opt/osrs-wiki/docs` on the VPS, behind nginx (`osrs-wiki-api.service` on 127.0.0.1:8799).
+Install, refresh and verification notes: [`deploy/server1/README.md`](deploy/server1/README.md).
 
 ```text
 GET /v1/search?q=where do I get runite bars  -> matches titles, then article text
 GET /v1/page?slug=Runite_bar                 -> article as plain text
 ```
 
-Design, alternatives, costs and risks: `worker/SCOPE.md`. Deploy notes: `worker/README.md`.
-It is live: `/v1/health` reports 36,786 articles, warm searches answer in 245?550 ms.
+It is live: `/v1/health` reports 36,786 articles; warm searches answer in about 100 ms server-side.
+
+History: `worker/` holds the earlier Cloudflare Worker that served the same routes on
+`osrs-wiki.benzymeshcwge.site`. It still answers, but it is no longer the advertised endpoint -
+the VPS copy is canonical, and `deploy/server1/` is what to update. Design and cost notes for that
+route stay in `worker/SCOPE.md` and `worker/README.md`.
 
 ## Privacy
 
