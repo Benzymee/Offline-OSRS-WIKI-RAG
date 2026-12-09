@@ -3,7 +3,11 @@
 A ~150-line Cloudflare Worker that answers wiki questions in one call. It reads the published
 Pages site, so nothing needs rebuilding when the wiki updates — the site stays the source of truth.
 
-Live: **https://osrs-wiki.benzymeshcwge.site**
+> **The live endpoint is https://benzymescripts.xyz/v1**, the self-hosted copy of this worker on
+> server1 (see [`deploy/server1/`](../deploy/server1/README.md)). This Worker still answers on
+> `osrs-wiki.benzymeshcwge.site`, but it is a secondary deployment kept for reference.
+
+Live (secondary): **https://osrs-wiki.benzymeshcwge.site**
 
 Design rationale, options considered, costs and risks: [SCOPE.md](SCOPE.md).
 
